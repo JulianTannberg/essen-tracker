@@ -3761,6 +3761,32 @@ body{padding-bottom:78px!important}
 
       <div id="quickSectionTitle" class="section-title"><h2>Schnell eintragen</h2><small>Ich bin stolz auf dich ♡</small></div>
       <div id="quickGrid" class="quick-grid"></div>
+      <details id="morningSleepDiary" style="margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper,#fffaf4)">
+        <summary style="cursor:pointer;font-weight:800">☾ Schlaf &amp; Herz · <span id="sleepDiaryStatus">Letzte Nacht eintragen</span></summary>
+        <p style="font-size:0.85rem;color:var(--muted)">Morgens nachtragen reicht. Zeiten dürfen geschätzt oder leer bleiben.</p>
+        <form id="sleepDiaryForm" style="display:grid;gap:10px">
+          <label>Datum des Morgens<input id="sdDate" type="date" required></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label>Ins Bett (ca.)<input id="sdBed" type="time"></label>
+            <label>Eingeschlafen (ca.)<input id="sdAsleep" type="time"></label>
+            <label>Aufgewacht (ca.)<input id="sdWake" type="time"></label>
+            <label>Schlafdauer (geschätzt, Std.)<input id="sdHours" type="number" min="0" max="24" step="0.25" inputmode="decimal"></label>
+          </div>
+          <label>Schlafqualität<select id="sdQuality"><option value="">Nicht angegeben</option><option>Gut</option><option>Okay</option><option>Schlecht</option><option>Kaum geschlafen</option><option>Gar nicht geschlafen (geschätzt)</option></select></label>
+          <label style="display:flex;align-items:center;gap:8px"><input id="sdAlert" type="checkbox" style="width:auto"> Ungewöhnlich wach / Einschlafprobleme</label>
+          <label>Notizen (optional)<textarea id="sdNote" rows="2" placeholder="z. B. abendliche Aktivität, Koffein, Zyklus, Beschwerden"></textarea></label>
+          <button class="quick-btn" type="submit">Nacht speichern</button>
+          <button class="secondary-btn" type="button" id="sdDelete" hidden>Eintrag löschen</button>
+        </form>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+          <button class="quick-btn" type="button" data-heart-kind="Herzklopfen">Herzklopfen<small>jetzt</small></button>
+          <button class="quick-btn" type="button" data-heart-kind="Herzrasen">Herzrasen<small>jetzt</small></button>
+        </div>
+        <p style="font-size:0.85rem;color:var(--muted)">Weitere Angaben wie Puls, Dauer, Tätigkeit und Begleitsymptome kannst du im gespeicherten Beschwerde-Eintrag ergänzen.</p>
+        <h3>Letzte 14 Tage</h3><div id="sdHistory" style="white-space:pre-line;font-size:0.85rem"></div>
+        <button class="secondary-btn" id="sdPrint" type="button">Herz &amp; Schlaf drucken / PDF</button>
+        <p style="font-size:0.8rem;color:var(--muted)">Fehlende Einträge bedeuten nicht Beschwerdefreiheit. Das Protokoll ersetzt keine ärztliche Untersuchung.</p>
+      </details>
 
 <div id="timelineSection" class="timeline-section">
         <div class="section-title"><h2>Heute gegessen &amp; eingetragen</h2><small id="timelineDayLabel"></small></div>
@@ -4092,7 +4118,7 @@ const DEFAULT={
   wellbeingDone:{},quoteChoices:{},itemTagMemory:{},drinkHydrationMemory:{},mealPhotos:{},bowelDays:{},bowelTrackingStart:null,ingredientTagMemory:{},
   quick:[
     {label:"Wasser",sub:"700 ml",type:"drink",value:"Wasser",tag:"water",amountMl:700},
-    {label:"Bauchschmerzen",sub:"jetzt",type:"symptom",value:"Bauchschmerzen"},
+    {label:"Herzstolpern",sub:"jetzt",type:"symptom",value:"Herzstolpern"},
     {label:"Durchfall",sub:"jetzt",type:"symptom",value:"Durchfall"},
     {label:"Sodbrennen",sub:"jetzt",type:"symptom",value:"Sodbrennen"}
   ]
@@ -5103,11 +5129,11 @@ function renderQuick(){
   bowel.onclick=toggleBowelDay;
   g.appendChild(bowel);
   const qs=[
-    {label:"Bauchschmerzen",sub:"jetzt",type:"symptom",value:"Bauchschmerzen"},
+    {label:"Herzstolpern",sub:"jetzt",type:"symptom",value:"Herzstolpern"},
     {label:"Durchfall",sub:"jetzt",type:"symptom",value:"Durchfall"},
     {label:"Sodbrennen",sub:"jetzt",type:"symptom",value:"Sodbrennen"}
   ];
-  qs.forEach(q=>{const b=document.createElement("button");b.className="quick-btn";b.innerHTML=`${escapeHtml(q.label)}<small>${escapeHtml(q.sub)}</small>`;b.onclick=()=>{addEntry(q.type,q.value,{tags:q.tag?[q.tag]:[],amountMl:q.amountMl||null});save();showToast(`${q.label} gespeichert`)};g.appendChild(b)});
+  qs.forEach(q=>{const b=document.createElement("button");b.className="quick-btn";b.innerHTML=`${escapeHtml(q.label)}<small>${escapeHtml(q.sub)}</small>`;b.onclick=()=>{addEntry(q.type,q.value,{tags:q.tag?[q.tag]:[],amountMl:q.amountMl||null,...(q.value==="Herzstolpern"?{date:localDate()}: {})});save();showToast(`${q.label} gespeichert`)};g.appendChild(b)});
   const micro=document.querySelector("#quickSectionTitle small");
   if(micro){
     const sayings=["Ich bin stolz auf dich ♡","Kleine Dinge zählen ♡","Ganz in Ruhe ♡","Du darfst stolz sein ♡","Ein Schritt reicht ♡","Schön, dass du dran denkst ♡"];
@@ -6565,7 +6591,7 @@ document.querySelector("#saveCalendarSettings").onclick=()=>{const c=state.setti
 window.addEventListener("resize",()=>{if(document.querySelector("#monthView")?.classList.contains("active"))renderWeightChart();renderMoon()});
 
 async function initServiceWorker(){
-  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=106",{updateViaCache:"none"});await reg.update()}catch(e){}
+  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=107",{updateViaCache:"none"});await reg.update()}catch(e){}
 }
 async function requestPersistentStorage(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
 document.querySelector("#dailySticky")?.addEventListener("click",toggleDailyThought);
@@ -6582,5 +6608,68 @@ initServiceWorker();requestPersistentStorage();
 
 </script>
 <script src="./herb-knowledge-v64.js?v=85"></script>
+
+<script>
+(()=>{
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const form=$("sleepDiaryForm");
+  const fields={bed:"sdBed",asleep:"sdAsleep",wake:"sdWake",hours:"sdHours",quality:"sdQuality",note:"sdNote"};
+  const kinds=["Herzstolpern","Herzklopfen","Herzrasen"];
+  function diary(){
+    if(!state.sleepDiary||typeof state.sleepDiary!=="object"||Array.isArray(state.sleepDiary))state.sleepDiary={};
+    return state.sleepDiary;
+  }
+  function dateLabel(d){return parseDate(d).toLocaleDateString("de-DE")}
+  function loadDate(){
+    const d=$("sdDate").value, x=diary()[d]||{};
+    Object.entries(fields).forEach(([key,id])=>$(id).value=x[key]??"");
+    $("sdAlert").checked=!!x.alert;
+    $("sdDelete").hidden=!diary()[d];
+  }
+  function rows(){
+    const end=localDate(), start=new Date();start.setDate(start.getDate()-13);
+    const first=localDate(start), out=[];
+    for(const [d,x] of Object.entries(diary())){
+      if(d<first||d>end||!x||typeof x!=="object")continue;
+      const parts=[x.bed&&"Bett "+x.bed,x.asleep&&"eingeschlafen "+x.asleep,x.wake&&"aufgewacht "+x.wake,x.hours!==""&&x.hours!=null?"ca. "+x.hours+" Std.":"",x.quality,x.alert&&"ungewöhnlich wach",x.note].filter(Boolean);
+      out.push({date:d,time:"",line:dateLabel(d)+" · Nacht: "+(parts.join(" · ")||"keine Details")});
+    }
+    for(const e of state.entries||[]){
+      if(e.type!=="symptom"||!kinds.includes(e.value)||e.date<first||e.date>end)continue;
+      out.push({date:e.date,time:e.time||"",line:dateLabel(e.date)+" "+(e.time||"")+" · "+e.value+(e.note?" · "+e.note:"")});
+    }
+    return out.sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));
+  }
+  function refresh(){
+    $("sleepDiaryStatus").textContent=diary()[localDate()]?"Letzte Nacht erfasst":"Letzte Nacht eintragen";
+    const list=rows();$("sdHistory").textContent=list.length?list.map(x=>x.line).join("\n"):"Noch keine Einträge in diesem Zeitraum.";
+  }
+  $("sdDate").max=localDate();$("sdDate").value=localDate();loadDate();refresh();
+  $("sdDate").addEventListener("change",loadDate);
+  form.addEventListener("submit",ev=>{
+    ev.preventDefault();const d=$("sdDate").value;if(!d||d>localDate())return;
+    const x={};Object.entries(fields).forEach(([key,id])=>x[key]=$(id).value.trim());x.alert=$("sdAlert").checked;
+    if(!Object.values(x).some(Boolean)){showToast("Bitte mindestens eine Angabe eintragen");return}
+    if(x.quality==="Gar nicht geschlafen (geschätzt)"&&(x.asleep||Number(x.hours)>0)){showToast("Bitte Schlafzeit oder Schlafqualität korrigieren");return}
+    diary()[d]=x;save();loadDate();refresh();showToast("Nacht gespeichert");
+  });
+  $("sdDelete").addEventListener("click",()=>{const d=$("sdDate").value;if(confirm("Schlafeintrag löschen?")){delete diary()[d];save();loadDate();refresh();showToast("Eintrag gelöscht")}});
+  document.querySelectorAll("[data-heart-kind]").forEach(b=>b.addEventListener("click",()=>{addEntry("symptom",b.dataset.heartKind,{date:localDate()});save();refresh();showToast(b.dataset.heartKind+" gespeichert")}));
+  $("morningSleepDiary").addEventListener("toggle",()=>{if($("morningSleepDiary").open){$("sdDate").max=localDate();refresh()}});
+  window.addEventListener("pageshow",()=>{$("sdDate").max=localDate();refresh()});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){$("sdDate").max=localDate();refresh()}});
+  document.addEventListener("click",()=>{if($("morningSleepDiary").open)refresh()});
+  $("sdPrint").addEventListener("click",()=>{
+    const win=window.open("","_blank");if(!win){showToast("Bitte Pop-ups für den PDF-Druck erlauben");return}
+    const doc=win.document;doc.title="Herz- und Schlafprotokoll";
+    const style=doc.createElement("style");style.textContent="body{font:14px system-ui;margin:24px;color:#222}li{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}";doc.head.appendChild(style);
+    const heading=doc.createElement("h1");heading.textContent="Herz- und Schlafprotokoll – letzte 14 Tage";doc.body.appendChild(heading);
+    const ul=doc.createElement("ul");for(const r of rows()){const li=doc.createElement("li");li.textContent=r.line;ul.appendChild(li)}doc.body.appendChild(ul);
+    const p=doc.createElement("p");p.textContent="Selbstbericht, keine Diagnose. Fehlende Einträge bedeuten nicht Beschwerdefreiheit.";doc.body.appendChild(p);
+    win.focus();win.print();
+  });
+})();
+</script>
 </body>
 </html>
