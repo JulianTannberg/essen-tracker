@@ -3964,6 +3964,7 @@ body{padding-bottom:78px!important}
         <button class="type-btn" data-type-choice="symptom"><span class="type-icon">✚</span><b>Beschwerde</b><small>z. B. Bauchschmerz</small></button>
         <button class="type-btn" data-type-choice="medicine"><span class="type-icon">💊</span><b>Mittel</b><small>Medikament / Mittel</small></button>
         <button class="type-btn period" data-type-choice="period"><span class="type-icon">●</span><b>Periode</b><small>mit rotem Punkt</small></button>
+        <button type="button" class="type-btn" data-type-choice="bowel" style="order:1"><span class="type-icon">◉</span><b>Stuhlgang</b><small>Verdauung &amp; Beschwerden</small></button>
       </div>
     </div>
   </dialog>
@@ -3995,6 +3996,13 @@ body{padding-bottom:78px!important}
           <small>Für ungesüßten Tee. Wasser zählt immer automatisch.</small>
         </label>
         <label id="periodFlowWrap" style="display:none">Stärke<select id="periodFlow"><option value="">ohne Angabe</option><option value="leicht">leicht</option><option value="mittel">mittel</option><option value="stark">stark</option></select></label>
+        <div id="bowelFields" style="display:none;gap:12px">
+          <label>Konsistenz / Entleerung<select id="bowelForm"><option value="">Bitte auswählen</option><option>Hart / klumpig</option><option>Normal</option><option>Weich / breiig</option><option>Durchfall</option><option>Stuhldrang, aber keine Entleerung</option><option>Stuhlgang, Konsistenz nicht beurteilt</option></select></label>
+          <fieldset style="border:1px solid var(--line,#ddd);border-radius:14px;padding:10px;margin:0;min-width:0"><legend>Beschwerden (optional)</legend>
+            <div style="display:grid;gap:8px"><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Starkes Pressen" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Starkes Pressen</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Unvollständige Entleerung" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Unvollständige Entleerung</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Häufiger Stuhldrang" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Häufiger Stuhldrang</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Langes oder häufiges Abwischen" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Langes oder häufiges Abwischen</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Schmerzen" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Schmerzen</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Brennen" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Brennen</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Juckreiz" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Juckreiz</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Bauchkrämpfe" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Bauchkrämpfe</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Blähungen" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Blähungen</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Schleim" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Schleim</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Blut" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Blut</span></label><label style="display:flex;align-items:center;gap:9px;font-weight:normal"><input type="checkbox" value="Ungewollter Stuhlabgang" style="width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent-dark,#6f7b5d)"><span>Ungewollter Stuhlabgang</span></label></div>
+          </fieldset>
+          <label>Stärke der Beschwerden<select id="bowelSeverity"><option value="">Keine Angabe</option><option>Keine</option><option>Leicht</option><option>Mittel</option><option>Stark</option></select></label>
+        </div>
         <div id="entryHint" class="hint"></div>
         <div id="ingredientCategoryWrap" class="entry-category-wrap" style="display:none">
           <span>Kategorien je Bestandteil (optional)</span>
@@ -4169,7 +4177,7 @@ function localDate(d=new Date()){return `${d.getFullYear()}-${pad(d.getMonth()+1
 function localTime(d=new Date()){return `${pad(d.getHours())}:${pad(d.getMinutes())}`}
 function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random()}
 function startMonth(d){return new Date(d.getFullYear(),d.getMonth(),1)}
-function typeLabel(t){return ({food:"Essen",drink:"Getränk",symptom:"Beschwerde",medicine:"Mittel",weight:"Gewicht",period:"Periode"})[t]||t}
+function typeLabel(t){return ({food:"Essen",drink:"Getränk",symptom:"Beschwerde",medicine:"Mittel",weight:"Gewicht",period:"Periode",bowel:"Stuhlgang"})[t]||t}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function parseDate(ds){return new Date(ds+"T12:00:00")}
 function daysBetween(a,b){return Math.round((parseDate(b)-parseDate(a))/86400000)}
@@ -4456,7 +4464,7 @@ function addEntry(type,value,opts={}){
   state.entries.push({
     id:uid(),date:opts.date||selectedDate||localDate(),time:opts.time||localTime(),type,
     value:String(value||"").trim(),note:opts.note||"",mealId:opts.mealId||null,createdAt:new Date().toISOString(),
-    tags:opts.tags||[],amountMl:opts.amountMl??null,weightKg:opts.weightKg??null,periodFlow:opts.periodFlow||"",mealKind:opts.mealKind||""
+    tags:opts.tags||[],amountMl:opts.amountMl??null,weightKg:opts.weightKg??null,periodFlow:opts.periodFlow||"",mealKind:opts.mealKind||"",...(type==="bowel"?{bowelForm:opts.bowelForm||"",bowelComplaints:opts.bowelComplaints||[],bowelSeverity:opts.bowelSeverity||""}:{})
   });
 }
 const BUILTIN_ENTRY_CATEGORIES=[
@@ -4622,9 +4630,13 @@ function clearManualPeriodForecast(){
   renderMonth();
   showToast("Automatische Berechnung aktiv");
 }
+function bowelHasDetail(date){return state.entries.some(e=>e.type==="bowel"&&e.date===date&&e.bowelForm&&e.bowelForm!=="Stuhldrang, aber keine Entleerung")}
+function bowelRecorded(date){return !!state.bowelDays?.[date]||bowelHasDetail(date)}
+function bowelDescription(e){return [e.bowelForm||e.value,...(Array.isArray(e.bowelComplaints)?e.bowelComplaints:[]),e.bowelSeverity?"Stärke: "+e.bowelSeverity:"",e.note].filter(Boolean).join(" · ")}
 function toggleBowelDay(){
   if(selectedDate>localDate())return;
   state.bowelDays=state.bowelDays||{};
+  if(bowelHasDetail(selectedDate)){openNewEntry("bowel");return;}
   if(state.bowelDays[selectedDate])delete state.bowelDays[selectedDate];
   else {state.bowelDays[selectedDate]=true;if(!state.bowelTrackingStart||selectedDate<state.bowelTrackingStart)state.bowelTrackingStart=selectedDate;}
   save();
@@ -4632,17 +4644,17 @@ function toggleBowelDay(){
 function renderBowel(){
   const btn=document.querySelector("#bowelQuickButton");
   if(!btn)return;
-  const checked=!!state.bowelDays?.[selectedDate];
+  const checked=bowelRecorded(selectedDate);
   btn.disabled=selectedDate>localDate();
   btn.setAttribute("aria-pressed",String(checked));
-  btn.setAttribute("aria-label",checked?"Stuhlgang erfasst – antippen zum Rückgängigmachen":"Stuhlgang heute erfassen");
+  btn.setAttribute("aria-label",bowelHasDetail(selectedDate)?"Stuhlgang erfasst – weiteren Eintrag hinzufügen":checked?"Stuhlgang erfasst – antippen zum Rückgängigmachen":"Stuhlgang heute erfassen");
   btn.innerHTML=`Stuhlgang<small>${checked?"✓ Erfasst":"Antippen"}</small>`;
 }
 function weightEntriesSorted(){
   return state.entries.filter(e=>e.type==="weight"&&Number.isFinite(Number(e.weightKg))).slice().sort((a,b)=>(a.date+"T"+a.time).localeCompare(b.date+"T"+b.time));
 }
 function todayEntries(){return state.entries.filter(e=>e.date===selectedDate).sort((a,b)=>a.time.localeCompare(b.time))}
-function knownItems(){const m=new Map();state.entries.filter(e=>!["weight","period"].includes(e.type)).forEach(e=>m.set(e.value,(m.get(e.value)||0)+1));return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,80)}
+function knownItems(){const m=new Map();state.entries.filter(e=>!["weight","period","bowel"].includes(e.type)).forEach(e=>m.set(e.value,(m.get(e.value)||0)+1));return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,80)}
 
 
 
@@ -5262,6 +5274,7 @@ function formatWeightValue(n){
 
 function extraEntryEditLabel(e){
   const time=e.time?`${e.time} Uhr`:"Eintrag";
+  if(e.type==="bowel")return time+" · "+bowelDescription(e);
   if(e.type==="drink"){
     const amount=Number(e.amountMl);
     return `${time}${Number.isFinite(amount)&&amount>0?` · ${formatMlTotal(amount)}`:""}`;
@@ -5393,6 +5406,7 @@ const TYPE_UI={
   weight:{title:"Gewicht eintragen",valueLabel:"",placeholder:"",hint:"Gewicht in Kilogramm.",amount:true,unit:"kg",amountLabel:"Gewicht",chips:[],value:false},
   symptom:{title:"Beschwerde eintragen",valueLabel:"Welche Beschwerde?",placeholder:"z. B. Bauchschmerzen",hint:"",amount:false,value:true},
   medicine:{title:"Mittel eintragen",valueLabel:"Was genommen?",placeholder:"z. B. Sodbrennenmittel",hint:"",amount:false,value:true},
+  bowel:{title:"Stuhlgang erfassen",value:false,amount:false,hint:"Auch erfolglose Toilettengänge können erfasst werden."},
   period:{title:"Periode eintragen",valueLabel:"",placeholder:"",hint:"Der Tag wird im Kalender mit einem roten Punkt markiert.",amount:false,value:false,period:true}
 };
 
@@ -5487,10 +5501,12 @@ function categoryLabelsFromEntries(items){
 }
 
 function clearEditing(){editingIds=[];editingDate=null;document.querySelector("#deleteEntry").style.display="none"}
-function openTypeDialog(){document.querySelector("#typeDialog").showModal()}
+function openTypeDialog(){const dlg=document.querySelector("#typeDialog"),grid=dlg.querySelector(".type-grid"),b=grid.querySelector("[data-type-choice=bowel]");if(b)grid.appendChild(b);dlg.showModal()}
+function fillBowelFields(e={}){document.querySelector("#bowelForm").value=e.bowelForm||"";document.querySelector("#bowelSeverity").value=e.bowelSeverity||"";document.querySelectorAll("#bowelFields input[type=checkbox]").forEach(b=>b.checked=Array.isArray(e.bowelComplaints)&&e.bowelComplaints.includes(b.value));}
 function configureEntryForm(type){
   const cfg=TYPE_UI[type]||TYPE_UI.food;document.querySelector("#entryType").value=type;document.querySelector("#entryDialogTitle").textContent=cfg.title;
   const vw=document.querySelector("#entryValueWrap"),aw=document.querySelector("#entryAmountWrap"),hw=document.querySelector("#entryHydrationWrap"),pw=document.querySelector("#periodFlowWrap"),ph=document.querySelector("#entryPhotoWrap"),mk=document.querySelector("#mealKindWrap");
+  document.querySelector("#bowelFields").style.display=type==="bowel"?"grid":"none";document.querySelector("#bowelForm").required=type==="bowel";fillBowelFields();
   vw.style.display=cfg.value?"grid":"none";aw.style.display=cfg.amount?"grid":"none";if(hw)hw.style.display="none";pw.style.display=cfg.period?"grid":"none";
   if(ph)ph.classList.toggle("show",type==="food");
   if(mk)mk.classList.toggle("show",type==="food");
@@ -5501,6 +5517,7 @@ function configureEntryForm(type){
   renderEntryCategories(type,[]);
 }
 function openNewEntry(type){
+  if(type==="bowel"&&selectedDate>localDate()){showToast("Bitte keinen zukünftigen Tag erfassen");return;}
   clearEditing();ingredientTagDraft=new Map();mealKindTouched=false;document.querySelector("#typeDialog").close();configureEntryForm(type);
   const now=localTime();
   document.querySelector("#entryTime").value=now;
@@ -5529,6 +5546,7 @@ function openEditDialog(id){
     });
   }
   configureEntryForm(first.type);
+  if(first.type==="bowel")fillBowelFields(first);
   document.querySelector("#entryDialogTitle").textContent=items.length>1?"Mahlzeit ändern":TYPE_UI[first.type]?.title||"Eintrag ändern";
   document.querySelector("#entryTime").value=first.time;
   document.querySelector("#entryValue").value=first.type==="food"&&items.length>1?items.map(e=>e.value).join(", "):first.value||"";
@@ -5562,6 +5580,7 @@ function saveDialog(ev){
     oldItems=editingIds.length?state.entries.filter(e=>editingIds.includes(e.id)):[],
     oldMealId=oldItems.find(e=>e.mealId)?.mealId||null,
     preservedTags=oldItems.length===1?(oldItems[0].tags||[]):[];
+  if(type==="bowel"&&!document.querySelector("#bowelForm").value)return showToast("Bitte Entleerung auswählen");
   if(type==="food"&&!raw)return showToast("Bitte Essen eintragen");
   if(["drink","symptom","medicine"].includes(type)&&!raw)return showToast("Bitte etwas eintragen");
   let amount=null,weight=null;
@@ -5602,6 +5621,11 @@ function saveDialog(ev){
     rememberCategories(raw,categoryIds);
   }else if(type==="weight")addEntry("weight",`${weight.toFixed(1).replace(".",",")} kg`,{date,time,note,weightKg:weight});
   else if(type==="period")addEntry("period","Periode",{date,time,note,periodFlow:flow});
+  else if(type==="bowel"){
+    const bowelForm=document.querySelector("#bowelForm").value,bowelSeverity=document.querySelector("#bowelSeverity").value,bowelComplaints=[...document.querySelectorAll("#bowelFields input:checked")].map(b=>b.value);
+    addEntry("bowel",bowelForm,{date,time,note,bowelForm,bowelSeverity,bowelComplaints});
+    if(bowelForm!=="Stuhldrang, aber keine Entleerung"&&(!state.bowelTrackingStart||date<state.bowelTrackingStart))state.bowelTrackingStart=date;
+  }
   else addEntry(type,raw,{date,time,note,tags:preservedTags});
   clearEditing();resetPhotoField();document.querySelector("#entryDialog").close();save();showToast("Gespeichert");
 }
@@ -5624,7 +5648,7 @@ function setView(id){
 }
 function monthEntries(){const y=shownMonth.getFullYear(),m=shownMonth.getMonth();return state.entries.filter(e=>{const d=parseDate(e.date);return d.getFullYear()===y&&d.getMonth()===m})}
 function buildFilter(){
-  const s=document.querySelector("#monthFilter"),prev=s.value||"all";const opts=[["all","Alles"],["type:food","Essen"],["type:drink","Trinken"],["type:symptom","Beschwerden"],["type:medicine","Mittel"],["type:weight","Gewicht"],["type:period","Periode"],["drink:Bier","Bier"],["drink:Wasser","Wasser"]];allEntryCategories().forEach(c=>opts.push(["category:"+c.id,"Kategorie: "+c.label]));
+  const s=document.querySelector("#monthFilter"),prev=s.value||"all";const opts=[["all","Alles"],["type:food","Essen"],["type:drink","Trinken"],["type:symptom","Beschwerden"],["type:medicine","Mittel"],["type:weight","Gewicht"],["type:period","Periode"],["type:bowel","Stuhlgang"],["drink:Bier","Bier"],["drink:Wasser","Wasser"]];allEntryCategories().forEach(c=>opts.push(["category:"+c.id,"Kategorie: "+c.label]));
   const seen=new Set();knownItems().forEach(v=>opts.push(["value:"+v,v]));s.innerHTML=opts.filter(([v])=>!seen.has(v)&&seen.add(v)).map(([v,l])=>`<option value="${escapeHtml(v)}">${escapeHtml(l)}</option>`).join("");if([...s.options].some(o=>o.value===prev))s.value=prev;
 }
 function matchesFilter(e,f){if(f==="all")return true;if(f.startsWith("value:"))return e.value===f.slice(6);if(f.startsWith("type:"))return e.type===f.slice(5);if(f.startsWith("category:"))return entryHasCategory(e,f.slice(9));const i=f.indexOf(":");return e.type===f.slice(0,i)&&e.value===f.slice(i+1)}
@@ -5765,7 +5789,7 @@ function renderMonth(){
     const all=entries.filter(e=>e.date===ds),filtered=all.filter(e=>matchesFilter(e,filter));
     const period=all.some(e=>e.type==="period"),other=all.some(e=>!["period","weight"].includes(e.type));
     const predicted=!period&&!!forecast&&forecast.date===ds;
-    const bowel=!!state.bowelDays?.[ds];
+    const bowel=bowelRecorded(ds);
     const unmarked=!!state.bowelTrackingStart&&ds>=state.bowelTrackingStart&&ds<localDate()&&!bowel;
     const cell=document.createElement("div");
     cell.className="day"+(outside?" out":"")+(ds===localDate()?" today":"")+(!outside&&isFreeDay(ds)?" no-beer":"")+(filtered.length&&filter!=="all"?" filtered":"");
@@ -5773,7 +5797,7 @@ function renderMonth(){
     if(!outside){cell.tabIndex=0;cell.setAttribute("role","button");const open=()=>{selectedDate=ds;setView("todayView")};cell.onclick=open;cell.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}}
     cal.appendChild(cell);
   }
-  const filtered=entries.filter(e=>matchesFilter(e,filter)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),by={};filtered.forEach(e=>(by[e.date]??=[]).push(e));renderWeightChart();document.querySelector("#monthList").innerHTML=Object.keys(by).map(date=>`<div class="month-day"><h3>${parseDate(date).toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"})}</h3>${by[date].map(e=>`<div class="entry-card ${e.type==="period"?"period-entry":e.type==="weight"?"weight-entry":""}"><b>${e.time}</b> · ${escapeHtml(e.type==="period"?`Periode${e.periodFlow?" · "+e.periodFlow:""}`:e.value)} <span class="entry-meta">${typeLabel(e.type)}</span></div>`).join("")}</div>`).join("")||'<div class="empty">Für diesen Filter keine Einträge.</div>';
+  const filtered=entries.filter(e=>matchesFilter(e,filter)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),by={};filtered.forEach(e=>(by[e.date]??=[]).push(e));renderWeightChart();document.querySelector("#monthList").innerHTML=Object.keys(by).map(date=>`<div class="month-day"><h3>${parseDate(date).toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"})}</h3>${by[date].map(e=>`<div class="entry-card ${e.type==="period"?"period-entry":e.type==="weight"?"weight-entry":""}"><b>${e.time}</b> · ${escapeHtml(e.type==="period"?`Periode${e.periodFlow?" · "+e.periodFlow:""}`:e.type==="bowel"?bowelDescription(e):e.value)} <span class="entry-meta">${typeLabel(e.type)}</span></div>`).join("")}</div>`).join("")||'<div class="empty">Für diesen Filter keine Einträge.</div>';
 }
 // v71: Ein Nahrungsmittel wird je Tag nur einmal gezählt. Nicht abschließend
 // beobachtete 8-Stunden-Fenster werden nicht als "ohne Eintrag" gewertet.
@@ -5879,7 +5903,7 @@ function sinceStartReviewData(today=localDate()){
     .sort((a,b)=>b.days-a.days||a.label.localeCompare(b.label,"de")).slice(0,6);
   const hydration=new Map();
   entries.filter(isHydrationEntry).forEach(e=>hydration.set(e.date,(hydration.get(e.date)||0)+(Number(e.amountMl)||Number(state.settings.waterMl)||0)));
-  const bowelDates=Object.entries(state.bowelDays||{}).filter(([d,v])=>v&&d>=start&&d<=today).length;
+  const bowelDates=new Set([...Object.keys(state.bowelDays||{}),...state.entries.filter(e=>e.type==="bowel").map(e=>e.date)].filter(d=>d>=start&&d<=today&&bowelRecorded(d))).size;
   return {start,today,span,entries:entries.length,loggedDays:days(entries),
     mealDays:days(entries.filter(e=>e.type==="food")),foodParts:entries.filter(e=>e.type==="food").length,
     symptomEntries:entries.filter(e=>e.type==="symptom").length,
@@ -5908,7 +5932,7 @@ function sinceStartReviewText(d){
     lines.push("Letzte 14 Tage: "+d.lastCount+" Beschwerde-Einträge bei "+d.lastLoggedDays+" Tagen mit Einträgen");
   }
   lines.push("Tage mit Trink-Einträgen: "+d.waterLoggedDays+", davon mindestens 3 Liter dokumentiert: "+d.waterGoalDays);
-  lines.push("Stuhlgang abgehakt: "+d.bowelDates+" Tage (Funktion wurde später eingeführt)");
+  lines.push("Stuhlgang dokumentiert: "+d.bowelDates+" Tage (Funktion wurde später eingeführt)");
   lines.push("Häufig erfasste Lebensmittel (Tage): "+(d.topFoods.map(x=>x.label+" ("+x.days+")").join(", ")||"Keine"));
   lines.push("WICHTIG: Fehlende Beschwerden sind nicht gleich Beschwerdefreiheit. Zeitliche Treffer belegen keine Unverträglichkeit. Die Aufzeichnung ist keine medizinische Diagnose.");
   return lines.join("\n");
@@ -5933,7 +5957,7 @@ function renderSinceStartReview(){
   panel.innerHTML=`<h3>Mein Rückblick</h3><p>${fmt(d.start)} bis ${fmt(d.today)} · automatisch seit dem ersten Eintrag</p><div class="review-grid">${metricHtml}</div>
     <h4>Beschwerden</h4>${symptomHtml}${comparison}
     <h4>Häufig eingetragene Lebensmittel</h4><ul class="review-list">${d.topFoods.map(x=>`<li>${escapeHtml(x.label)} · ${x.days} ${x.days===1?"Tag":"Tage"}</li>`).join("")||"<li>Keine</li>"}</ul>
-    <p>Stuhlgang bisher an ${d.bowelDates} Tagen abgehakt. Die Funktion gab es zu Beginn noch nicht.</p>
+    <p>Stuhlgang bisher an ${d.bowelDates} Tagen dokumentiert. Die Funktion gab es zu Beginn noch nicht.</p>
     <p><b>Einordnung:</b> Fehlende Beschwerde-Einträge beweisen keine Beschwerdefreiheit. Die Zahlen beschreiben deine Aufzeichnungen, nicht die Ursache deiner Beschwerden.</p>
     <button type="button" id="copySinceStartReview" class="secondary-btn review-copy">Zusammenfassung kopieren</button>`;
   document.querySelector("#copySinceStartReview").onclick=async()=>{
@@ -6017,6 +6041,7 @@ function printFilterOptions(){
     ["all","Alles Relevante"],
     ["type:symptom","Beschwerden"],
     ["type:medicine","Medikamente / Mittel"],
+    ["type:bowel","Stuhlgang"],
     ["type:period","Periode"],
     ["type:weight","Gewicht"]
   ];
@@ -6089,7 +6114,7 @@ function matchesPrintFilter(e){
 }
 
 function compactPrintEntries(dayEntries){
-  const byTime=new Map();dayEntries.forEach(e=>{if(!byTime.has(e.time))byTime.set(e.time,[]);byTime.get(e.time).push(e)});return [...byTime.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([time,items])=>{const parts=[],foodMeals=new Map(),rest=[];items.forEach(e=>{if(e.type==="food"&&e.mealId){if(!foodMeals.has(e.mealId))foodMeals.set(e.mealId,[]);foodMeals.get(e.mealId).push(e.value)}else rest.push(e)});foodMeals.forEach(v=>parts.push(v.join(", ")));const counts=new Map();rest.forEach(e=>{const key=`${e.type}|${e.value}|${e.periodFlow||""}`;const x=counts.get(key)||{entry:e,count:0};x.count++;counts.set(key,x)});counts.forEach(({entry,count})=>{let value=entry.value;if(entry.type==="weight")value=`Gew. ${entry.value}`;if(entry.type==="period")value=`Periode${entry.periodFlow?" "+entry.periodFlow:""}`;if(entry.type==="drink"&&entry.amountMl)value+=` ${entry.amountMl} ml`;parts.push(value+(count>1?` ×${count}`:""))});return {time,text:parts.join("; ")}})
+  const byTime=new Map();dayEntries.forEach(e=>{if(!byTime.has(e.time))byTime.set(e.time,[]);byTime.get(e.time).push(e)});return [...byTime.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([time,items])=>{const parts=[],foodMeals=new Map(),rest=[];items.forEach(e=>{if(e.type==="food"&&e.mealId){if(!foodMeals.has(e.mealId))foodMeals.set(e.mealId,[]);foodMeals.get(e.mealId).push(e.value)}else rest.push(e)});foodMeals.forEach(v=>parts.push(v.join(", ")));const counts=new Map();rest.forEach(e=>{const key=e.type==="bowel"?`${e.type}|${e.id}`:`${e.type}|${e.value}|${e.periodFlow||""}`;const x=counts.get(key)||{entry:e,count:0};x.count++;counts.set(key,x)});counts.forEach(({entry,count})=>{let value=entry.type==="bowel"?"Stuhlgang: "+bowelDescription(entry):entry.value;if(entry.type==="weight")value=`Gew. ${entry.value}`;if(entry.type==="period")value=`Periode${entry.periodFlow?" "+entry.periodFlow:""}`;if(entry.type==="drink"&&entry.amountMl)value+=` ${entry.amountMl} ml`;parts.push(value+(count>1?` ×${count}`:""))});return {time,text:parts.join("; ")}})
 }
 
 function monthDateBounds(){
@@ -6360,6 +6385,7 @@ function renderPrintPage(){
     let dayEntries=entries.filter(e=>e.date===ds);
 
     dayEntries=dayEntries.filter(matchesPrintFilter);
+    if(!outside&&printFilterSelected("type:bowel")&&state.bowelDays?.[ds]&&!bowelHasDetail(ds))dayEntries.push({type:"bowel",id:"legacy-"+ds,time:"",value:"Stuhlgang abgehakt (keine Details)"});
 
     const compact=compactPrintEntries(dayEntries),
       period=!outside&&periodOn(ds),
@@ -6591,7 +6617,7 @@ document.querySelector("#saveCalendarSettings").onclick=()=>{const c=state.setti
 window.addEventListener("resize",()=>{if(document.querySelector("#monthView")?.classList.contains("active"))renderWeightChart();renderMoon()});
 
 async function initServiceWorker(){
-  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=107",{updateViaCache:"none"});await reg.update()}catch(e){}
+  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=108",{updateViaCache:"none"});await reg.update()}catch(e){}
 }
 async function requestPersistentStorage(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
 document.querySelector("#dailySticky")?.addEventListener("click",toggleDailyThought);
