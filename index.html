@@ -3694,6 +3694,10 @@ body{padding-bottom:78px!important}
 .weight-extreme>strong{font-size:14px;color:var(--accent-dark);font-weight:750;white-space:nowrap}
 .weight-extreme>small{display:block;width:100%;font-size:10px;color:var(--muted)}
 @media(max-width:390px){.weight-extremes{gap:8px}.weight-extreme>strong{font-size:13px}}
+/* v114: freundlicher Hinweis auf eine noch nicht erfasste Messung. */
+#weightTodayCard.weight-pending{background:#f8eedb!important;border-color:#d6bd8b!important;box-shadow:0 0 0 1px #d6bd8b inset!important}
+#weightTodayCard .weight-reminder{color:#785b30;font-size:.81rem;font-weight:650;margin-top:8px;line-height:1.35}
+#weightTodayCard .weight-reminder[hidden]{display:none!important}
 </style>
 </head>
 <body data-app-build="85">
@@ -3746,6 +3750,7 @@ body{padding-bottom:78px!important}
             <div class="label">Gewicht</div>
             <div id="weightTodayValue" class="weight-value">–</div>
             <div id="weightTodayTime" class="weight-time">–</div>
+            <div id="weightReminder" class="weight-reminder" hidden>Heute noch nicht eingetragen</div>
           </div>
           <div class="delta-list">
             <svg id="weightMiniChart" class="weight-mini-chart" viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -5068,10 +5073,18 @@ function renderSummary(){
   if(selectedDate===localDate())goals.forEach(g=>maybeCelebrateFreeGoal(g,freeGoalStreakInfo(g,selectedDate).days));
   renderHomeVisibility();
 }
+function needsWeightReminder(entries,day,today){return day===today&&!entries.some(e=>e.date===today&&e.type==="weight"&&e.weightKg!=null&&String(e.weightKg).trim()!==""&&Number.isFinite(Number(e.weightKg))&&Number(e.weightKg)>0)}
 function renderWeightToday(){
-  const all=weightEntriesSorted(),card=document.querySelector("#weightTodayCard");if(!homeVisibility().weight){card.style.display="none";return}
+  const all=weightEntriesSorted(),card=document.querySelector("#weightTodayCard"),hint=document.querySelector("#weightReminder");
+  const pending=homeVisibility().weight&&needsWeightReminder(all,selectedDate,localDate());
+  card.classList.toggle("weight-pending",pending);hint.hidden=!pending;
+  if(!homeVisibility().weight){card.style.display="none";return}
   const upto=all.filter(e=>e.date<=selectedDate);
-  if(!upto.length){card.style.display="none";return}
+  if(!upto.length){
+    card.style.display=pending?"block":"none";
+    for(const id of ["weightTodayValue","weightTodayTime","weightTodayDelta","weightTodayDeltaFirst"])document.getElementById(id).textContent="–";
+    document.getElementById("weightExtremes").hidden=true;renderWeightMiniChart([]);return;
+  }
   const latest=upto[upto.length-1],latestKey=latest.date+"T"+latest.time;
   const prev=[...upto].reverse().find(e=>(e.date+"T"+e.time)<latestKey),first=upto[0];
   card.style.display="block";
@@ -6617,7 +6630,7 @@ document.querySelector("#saveCalendarSettings").onclick=()=>{const c=state.setti
 window.addEventListener("resize",()=>{if(document.querySelector("#monthView")?.classList.contains("active"))renderWeightChart();renderMoon()});
 
 async function initServiceWorker(){
-  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=113",{updateViaCache:"none"});await reg.update()}catch(e){}
+  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=114",{updateViaCache:"none"});await reg.update()}catch(e){}
 }
 async function requestPersistentStorage(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
 document.querySelector("#dailySticky")?.addEventListener("click",toggleDailyThought);
@@ -6625,6 +6638,22 @@ document.querySelector("#dailySticky")?.addEventListener("keydown",event=>{
   if(event.key==="Enter"||event.key===" "){event.preventDefault();toggleDailyThought();}
 });
 initDayPageSwipe();renderAll();
+// Follow midnight only if the previous actual day is still being viewed.
+// Never change the date while an entry dialog is open.
+let lastObservedDay=localDate();
+function refreshOnDayChange(){
+  if(document.hidden)return;
+  const now=localDate();
+  if(now===lastObservedDay)return;
+  if(document.querySelector("dialog[open]"))return;
+  if(selectedDate===lastObservedDay&&document.getElementById("todayView").classList.contains("active")){
+    selectedDate=now;shownMonth=startMonth(new Date());lastObservedDay=now;renderAll();
+  }else{lastObservedDay=now;renderWeightToday();}
+}
+document.addEventListener("visibilitychange",refreshOnDayChange);
+window.addEventListener("pageshow",refreshOnDayChange);
+window.addEventListener("focus",refreshOnDayChange);
+setInterval(refreshOnDayChange,30000);
 // Küchenplaner kann direkt zu Heute, Monat, Muster oder Einstellungen zurückführen.
 const entryView=window.location.hash.replace(/^#/,"");
 if(["todayView","monthView","analysisView","settingsView"].includes(entryView))setView(entryView);
@@ -6697,6 +6726,6 @@ initServiceWorker();requestPersistentStorage();
   });
 })();
 </script>
-<script src="./voice-entry.js?v=113"></script>
+<script src="./voice-entry.js?v=114"></script>
 </body>
 </html>
