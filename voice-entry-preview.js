@@ -69,7 +69,7 @@
     if(rec){status.textContent="Bitte Diktat zuerst beenden.";return;}
     if(!input.value.trim()){status.textContent="Bitte zuerst etwas eingeben.";return;}
     if(rows.some(r=>r.done)&&!confirm("Neue Vorschläge erstellen? Bereits gespeicherte Einträge bleiben bestehen."))return;
-    rows=parseVoice(input.value);render();status.textContent=rows.length+" Vorschlag/Vorschläge. Bitte alle Angaben prüfen.";
+    rows=parseVoice(input.value).map(r=>({...r,chosenDate:r.date==="yesterday"?addDays(localDate(),-1):r.date==="today"?localDate():selectedDate}));render();status.textContent=rows.length+" Vorschlag/Vorschläge. Bitte alle Angaben prüfen.";
   };
   mic.onclick=()=>{
     if(rec){rec.stop();return;}
