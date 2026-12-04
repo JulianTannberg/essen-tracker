@@ -88,3 +88,8 @@ die schiefe, angeklebte Optik mit Schatten bei.
 ### Android-Praxistest v112 – 04.12.2026
 - Nutzerin bestätigt: kurzes Tippen öffnet das manuelle Auswahlmenü, langes Drücken öffnet die Spracheingabe. Screenshots bestätigen vorausgefülltes Essensformular mit Uhrzeit, Mahlzeit und drei getrennten Lebensmittelkarten. Bedienung in dieser Form beibehalten; kein Push-to-talk erforderlich.
 - Endgültiges Speichern des Eintrags und weitere Kategorien wurden in dieser Rückmeldung nicht ausdrücklich bestätigt. Keine Codeänderung aufgrund dieser Rückmeldung.
+
+### Spracheingabe v113 – 04.12.2026
+- Praxistest: Langdruck und gespeicherter Mahlzeiteintrag auf Android bestätigt. Wiederkehrende app-eigene Einwilligungsabfrage stört.
+- Nach ausdrücklicher Zustimmung zur möglichen externen Browser-Audioverarbeitung wird ausschließlich die Zustimmung lokal unter `essenceTracker.voiceConsent.v1` gespeichert, keine Audioaufnahme oder Tagebuchdaten in diesem Schlüssel. Unter Einstellungen → Spracheingabe jederzeit widerrufbar. Bei gesperrtem Browserspeicher nur Sitzungszustimmung. Browser-/OS-Mikrofonberechtigungen bleiben unabhängig; keine automatische Aufnahme beim App-Start. Zustimmung nicht nachträglich aus alter Sitzung ableiten.
+- Fünf simulierte Speicherprüfungen erfolgreich (initial, speichern, Neuladen, Widerruf, blockierter Speicher), JavaScript-Syntax geprüft. Cache v113; echte Browserprüfung der neuen Einstellung und Auslieferung noch offen. Tagebuchschema unverändert, weiterhin keine OpenAI-API.
