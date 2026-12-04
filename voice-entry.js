@@ -72,6 +72,23 @@ const $=id=>dialog.querySelector('[data-v="'+id+'"]');
 const types={"":"Bitte zuordnen",food:"Essen",drink:"Getränk",weight:"Gewicht",symptom:"Beschwerde",medicine:"Mittel",bowel:"Stuhlgang"};
 const meals={breakfast:"Frühstück",lunch:"Mittagessen",dinner:"Abendessen",snack:"Snack"};
 let rec=null,pendingCount=0,rows=[],returning=false,dictationConsent=false;
+const CONSENT_KEY="essenceTracker.voiceConsent.v1";
+function hasDictationConsent(){try{return localStorage.getItem(CONSENT_KEY)==="yes"||dictationConsent;}catch{return dictationConsent;}}
+function rememberDictationConsent(){dictationConsent=true;try{localStorage.setItem(CONSENT_KEY,"yes");return true;}catch{return false;}}
+function forgetDictationConsent(){dictationConsent=false;try{localStorage.removeItem(CONSENT_KEY);return true;}catch{return false;}}
+const settingsView=document.getElementById("settingsView");
+let consentStatus=null,consentReset=null;
+function refreshConsentStatus(){if(!consentStatus)return;const allowed=hasDictationConsent();consentStatus.textContent=allowed?"Zustimmung erteilt.":"Noch keine Zustimmung gespeichert.";consentReset.disabled=!allowed;}
+if(settingsView){
+ const card=document.createElement("div");card.className="settings-card";
+ card.innerHTML='<h3>Spracheingabe</h3><p>Beim Browser-Diktat kann Audio extern verarbeitet werden. Die App merkt sich deine Zustimmung auf diesem Gerät. Die Mikrofonfreigabe des Browsers bleibt davon unabhängig.</p><p data-consent-status role="status"></p><button type="button" class="secondary-btn" data-consent-reset>Zustimmung widerrufen</button>';
+ consentStatus=card.querySelector("[data-consent-status]");consentReset=card.querySelector("[data-consent-reset]");
+ consentReset.onclick=()=>{if(session){session.skipAuto=true;finishRecording(session,"Diktat beendet.");}const ok=forgetDictationConsent();refreshConsentStatus();if(!ok)consentStatus.textContent="Zustimmung konnte nicht dauerhaft gelöscht werden. Bitte Website-Einstellungen prüfen.";};
+ const dataCard=settingsView.querySelector("#exportData")?.closest(".settings-card");if(dataCard)dataCard.before(card);else settingsView.append(card);
+ refreshConsentStatus();
+}
+window.addEventListener("storage",e=>{if(e.key===CONSENT_KEY||e.key===null){dictationConsent=false;if(!hasDictationConsent()&&session){session.skipAuto=true;finishRecording(session,"Diktat beendet.");}refreshConsentStatus();}});
+
 function status(s){$("status").textContent=s;}
 function el(tag,txt){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n;}
 function label(txt,n){const l=el("label",txt);l.append(n);return l;}
@@ -127,7 +144,7 @@ active.onerror=e=>{if(!valid())return;finishRecording(s,e.error==="no-speech"?"K
 active.onend=()=>{if(!valid())return;rec=null;const t=[finalText,interim].filter(Boolean).join(" ");if(t)$("speech").value=t.slice(0,2000);finishRecording(s,(s.message||(t?"Diktat beendet. Jetzt Einträge erkennen.":"Keine Sprache erkannt. Erneut diktieren."))+(interim?" Vorläufigen Text bitte prüfen.":""));if(t&&finalText&&!interim&&!s.skipAuto&&dialog.open)recognizeEntries(!!s.direct);};
 try{active.start();}catch{finishRecording(s,"Diktat konnte nicht gestartet werden.");}}
 if(!Recognition){$("mic").disabled=true;recording("idle","Browser-Diktat nicht verfügbar");status("Bitte das Mikrofon der Handy-Tastatur verwenden.");}
-function startDictation(direct=false){if(session){stopRecording(session);return;}if(!Recognition){status("Bitte das Mikrofon deiner Handy-Tastatur verwenden.");return;}if(pendingCount){status("Bitte offene Vorschläge zuerst speichern oder verwerfen.");return;}if($("speech").value.trim()&&!confirm("Vorherigen Text durch neues Diktat ersetzen?"))return;if(!dictationConsent){if(!confirm("Das Browser-Diktat kann Audio extern verarbeiten. Für diese App-Sitzung erlauben?"))return;dictationConsent=true;}
+function startDictation(direct=false){if(session){stopRecording(session);return;}if(!Recognition){status("Bitte das Mikrofon deiner Handy-Tastatur verwenden.");return;}if(pendingCount){status("Bitte offene Vorschläge zuerst speichern oder verwerfen.");return;}if($("speech").value.trim()&&!confirm("Vorherigen Text durch neues Diktat ersetzen?"))return;if(!hasDictationConsent()){if(!confirm("Das Browser-Diktat kann Audio extern verarbeiten. Zustimmung auf diesem Gerät speichern? Du kannst sie in den Einstellungen jederzeit widerrufen."))return;const persisted=rememberDictationConsent();refreshConsentStatus();if(!persisted&&consentStatus)consentStatus.textContent="Nur für diese Sitzung gespeichert (Browserspeicher nicht verfügbar).";}
 const s={stopping:false,direct};session=s;$("speech").readOnly=true;$("parse").disabled=true;recording("starting","Startet …");status("");s.limit=setTimeout(()=>stopRecording(s,"Diktat nach 3 Minuten beendet. Text prüfen."),180000);beginRecognition(s);}
 $("mic").onclick=()=>startDictation(false);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&session){session.skipAuto=true;stopRecording(session,"Diktat beim Verlassen der Seite beendet.");}});
