@@ -84,3 +84,7 @@ die schiefe, angeklebte Optik mit Schatten bei.
 - Android-Rückmeldung zu v111: kurzes Tippen öffnet Auswahl inklusive redundanter Sprachkachel; langes Drücken löst nur Vibration aus, kein Diktat. Ursache nicht abschließend verifiziert; native Langdruck-Geste bzw. Pointer-Abbruch wahrscheinlich.
 - Separate Touch-Event-Behandlung mit nicht-passiven Listenern, Unterdrückung nativer Langdruck-/Klick-Gesten, Schwelle 450 ms und Bewegungstoleranz 24 px. Kurzer Touch öffnet das bestehende Auswahlmenü, langer Touch startet beim Loslassen den Sprachdialog; Mikrofon-Symbol zeigt erkannte Haltedauer an. Maus-/Stiftbedienung separat per Pointer-Events, Tastatur mit Umschalt+Enter. Sprachkachel auf Nutzerwunsch entfernt. Keine automatische Speicherung, kein neues Datenschema und keine OpenAI-API.
 - Acht simulierte Touch-/Maus-Gestentests (kurz, lang, Bewegung, Abbruch) und Syntaxprüfung erfolgreich; tatsächliches Verhalten auf Samsung sowie Pages-Auslieferung nicht verifiziert. Service-Worker-Version 112.
+
+### Android-Praxistest v112 – 04.12.2026
+- Nutzerin bestätigt: kurzes Tippen öffnet das manuelle Auswahlmenü, langes Drücken öffnet die Spracheingabe. Screenshots bestätigen vorausgefülltes Essensformular mit Uhrzeit, Mahlzeit und drei getrennten Lebensmittelkarten. Bedienung in dieser Form beibehalten; kein Push-to-talk erforderlich.
+- Endgültiges Speichern des Eintrags und weitere Kategorien wurden in dieser Rückmeldung nicht ausdrücklich bestätigt. Keine Codeänderung aufgrund dieser Rückmeldung.
