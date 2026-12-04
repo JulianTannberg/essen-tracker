@@ -55,3 +55,8 @@ die schiefe, angeklebte Optik mit Schatten bei.
 - Testoberfläche im separaten öffentlichen Repository `JulianTannberg/essence-tracker-test` (`index.html`, Branch `main`). Kein Cloudflare, keine API, keine Übernahme echter Tagebuchdaten; eigener localStorage-Schlüssel `essenceTracker.voiceTest.20261204.v1`.
 - Elf synthetische Parser-Testfälle zur Kategorie- und Mengenerkennung erfolgreich. Browser-Mikrofon, Bedienung und Speicherung auf dem tatsächlichen Gerät noch nicht praktisch geprüft. Browser-Diktat kann extern verarbeitet werden; Tastatur-Diktat und Texteingabe als Alternative.
 - GitHub Pages im Testrepository über Settings → Pages → Deploy from a branch → main / (root) aktivieren. Bereitstellung noch nicht verifiziert. Produktionscode bleibt unverändert. Nach Praxistest entscheiden, ob regelbasierte Erkennung genügt und welche Anpassungen in den Tracker übernommen werden.
+
+### Sprachtest v2 – 04.12.2026
+- Erster Android-Praxistest: Diktat liefert Text; Gewicht laut Rückmeldung vermutlich erkannt. Zwei Fehler: Text blieb nach Übernahme stehen, Präsens bei Mahlzeiten nicht erkannt.
+- Im separaten Testrepository korrigiert: Text nach Bearbeitung aller Vorschläge leeren, neues Diktat ersetzt alten Text (mit Rückfrage bei ungespeichertem Text), offene Vorschläge vor neuer Erkennung bearbeiten, Präsensformen für Essen und Trinken ergänzen.
+- 13 synthetische Parser-Tests bestanden, zusätzlicher kombinierter Essens-/Getränkesatz geprüft; Skriptsyntax geprüft. Korrektur im echten Browser und Pages-Deployment noch nicht verifiziert. Produktionsapp unverändert, weiterhin keine OpenAI-API.
