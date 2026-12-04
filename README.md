@@ -43,3 +43,10 @@ die schiefe, angeklebte Optik mit Schatten bei.
 - Qualität der Textverarbeitung und korrekte Zuordnung priorisieren; Spracherkennung separat auf Android testen. Modellwahl und Kosten vor Umsetzung prüfen.
 - API-Schlüssel ausschließlich serverseitig in einem abgesicherten, zugriffsbeschränkten Endpunkt halten; keine Schlüssel im öffentlichen Repository oder Browser. Externe Verarbeitung von Gesundheitsdaten nur nach ausdrücklicher Freigabe und Datenschutzprüfung; lokale Alternative vorsehen. Kein neues Supabase-Projekt als Voraussetzung.
 - Noch nicht implementiert; bestehende Daten, Offline-Funktion und Datensicherung schützen.
+
+### Erster Entwicklungsstand – 04.12.2026
+- Separater Entwicklungszweig `feature/voice-entry-preview`; nicht in die produktive App übernommen.
+- `voice-entry-preview.js` ergänzt auf der Startseite eine Mikrofon-/Textmaske, einfache lokale regelbasierte Vorschläge und die Weitergabe einzelner Vorschläge an die bestehenden, manuell zu bestätigenden Eingabeformulare. Unklare Sätze bleiben manuell zuzuordnen; Datum und Uhrzeit sind prüfbar. Kein automatisches Speichern, keine neue Datenbank, keine OpenAI-Verbindung.
+- Optionales Browser-Diktat mit Hinweis auf mögliche externe Audioverarbeitung; Tastatur-Diktat/Text als Alternative. Browser- und Android-Kompatibilität noch offen. Die eigentliche KI soll später kostengünstig strukturierte Daten statt ausgearbeiteter Texte liefern.
+- Sieben synthetische Parser-Beispiele im Entwicklungsdialog bestanden (Gewicht, Essen, Getränk, Beschwerden, Verneinung, zusammengesetzte Mahlzeit, Wunsch statt tatsächlicher Einnahme). Noch keine Tests im echten Browser, kein API-Test und keine Freigabe als fertig. Vorschläge derzeit einzeln bestätigen. Einkaufslisten-Sprachbefehle und Stuhlgang-Details werden noch nicht automatisch erkannt.
+- Nächster Schritt: Browser-/Gerätetest und abgesicherter serverseitiger KI-Endpunkt, Modell-/Kosten-/Datenschutzprüfung. Snyo und Corvus sind nicht Teil dieser Umsetzung.
