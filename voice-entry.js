@@ -68,11 +68,11 @@ const button=document.createElement("button");button.type="button";button.id="vo
 const dialog=document.createElement("dialog");dialog.id="voiceDialog";
 dialog.innerHTML='<div class="dialog-wrap"><div class="dialog-head"><h2>Per Sprache eintragen</h2><button type="button" class="icon-btn" data-v="close" aria-label="Schließen">×</button></div><label>Was möchtest du eintragen?<textarea data-v="speech" rows="4" maxlength="2000" placeholder="Ich habe Brot, Aufschnitt und Tomate gegessen."></textarea></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0"><button type="button" class="primary-btn" data-v="mic" data-state="idle"><span class="mic-icon" aria-hidden="true">🎙</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-v="micText">Diktieren</span></button><button type="button" class="secondary-btn" data-v="parse">Einträge erkennen</button></div><p data-v="status" role="status" aria-live="polite"></p><div data-v="results"></div><small>Keine OpenAI-API. Browser-Diktat kann Audio extern verarbeiten. Tastatur-Diktat und Texteingabe bleiben möglich.</small></div>';
 document.body.append(dialog);
-const style=document.createElement("style");style.textContent="#voiceDialog [data-v=mic]{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}#voiceDialog [data-v=mic] .wave{display:none;align-items:center;gap:3px;height:24px;flex-shrink:0}#voiceDialog [data-v=mic] .wave i{display:block;width:3px;height:6px;border-radius:4px;background:currentColor}#voiceDialog [data-v=mic][data-state=\"listening\"] .wave,#voiceDialog [data-v=mic][data-state=\"speaking\"] .wave{display:flex}#voiceDialog [data-v=mic][data-state=\"listening\"] .mic-icon,#voiceDialog [data-v=mic][data-state=\"speaking\"] .mic-icon{display:none}#voiceDialog [data-v=mic][data-state=\"listening\"] .wave i{animation:pulse .9s ease-in-out infinite alternate}#voiceDialog [data-v=mic][data-state=\"speaking\"] .wave i{animation:pulse .4s ease-in-out infinite alternate}#voiceDialog [data-v=mic] .wave i:nth-child(2){animation-delay:.15s}#voiceDialog [data-v=mic] .wave i:nth-child(3){animation-delay:.3s}#voiceDialog [data-v=mic] .wave i:nth-child(4){animation-delay:.1s}#voiceDialog [data-v=mic] .wave i:nth-child(5){animation-delay:.25s}@keyframes pulse{to{height:22px}}@media(prefers-reduced-motion:reduce){#voiceDialog [data-v=mic] .wave i{animation:none}}#voiceDialog [data-v=results] section{border:1px solid var(--line,#ddd);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:8px}#voiceDialog [hidden]{display:none!important}#voiceDialog textarea{width:100%;font:inherit}#voiceDialog [data-v=status]:empty{display:none}#voiceDialog small{display:block;line-height:1.4}#voiceDialog [data-v=mic]{font-size:inherit;min-width:0}#voiceDialog [data-v=parse]{min-width:0}" ;document.head.append(style);
+const style=document.createElement("style");style.textContent="#fab[data-voice-hold=ready]{font-size:26px;transform:scale(1.05);outline:3px solid var(--accent,#6f7b5d);outline-offset:3px}#voiceDialog [data-v=mic]{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}#voiceDialog [data-v=mic] .wave{display:none;align-items:center;gap:3px;height:24px;flex-shrink:0}#voiceDialog [data-v=mic] .wave i{display:block;width:3px;height:6px;border-radius:4px;background:currentColor}#voiceDialog [data-v=mic][data-state=\"listening\"] .wave,#voiceDialog [data-v=mic][data-state=\"speaking\"] .wave{display:flex}#voiceDialog [data-v=mic][data-state=\"listening\"] .mic-icon,#voiceDialog [data-v=mic][data-state=\"speaking\"] .mic-icon{display:none}#voiceDialog [data-v=mic][data-state=\"listening\"] .wave i{animation:pulse .9s ease-in-out infinite alternate}#voiceDialog [data-v=mic][data-state=\"speaking\"] .wave i{animation:pulse .4s ease-in-out infinite alternate}#voiceDialog [data-v=mic] .wave i:nth-child(2){animation-delay:.15s}#voiceDialog [data-v=mic] .wave i:nth-child(3){animation-delay:.3s}#voiceDialog [data-v=mic] .wave i:nth-child(4){animation-delay:.1s}#voiceDialog [data-v=mic] .wave i:nth-child(5){animation-delay:.25s}@keyframes pulse{to{height:22px}}@media(prefers-reduced-motion:reduce){#voiceDialog [data-v=mic] .wave i{animation:none}}#voiceDialog [data-v=results] section{border:1px solid var(--line,#ddd);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:8px}#voiceDialog [hidden]{display:none!important}#voiceDialog textarea{width:100%;font:inherit}#voiceDialog [data-v=status]:empty{display:none}#voiceDialog small{display:block;line-height:1.4}#voiceDialog [data-v=mic]{font-size:inherit;min-width:0}#voiceDialog [data-v=parse]{min-width:0}" ;document.head.append(style);
 const $=id=>dialog.querySelector('[data-v="'+id+'"]');
 const types={"":"Bitte zuordnen",food:"Essen",drink:"Getränk",weight:"Gewicht",symptom:"Beschwerde",medicine:"Mittel",bowel:"Stuhlgang"};
 const meals={breakfast:"Frühstück",lunch:"Mittagessen",dinner:"Abendessen",snack:"Snack"};
-let rec=null,pendingCount=0,rows=[],returning=false;
+let rec=null,pendingCount=0,rows=[],returning=false,dictationConsent=false;
 function status(s){$("status").textContent=s;}
 function el(tag,txt){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n;}
 function label(txt,n){const l=el("label",txt);l.append(n);return l;}
@@ -91,7 +91,7 @@ for(const r of rows){
  type.onchange=()=>{r.type=type.value;fields();};value.oninput=()=>{r.value=value.value;};amount.oninput=()=>{r.amount=amount.value;};date.onchange=()=>{r.chosenDate=date.value;};time.onchange=()=>{r.chosenTime=time.value;if(!mealFixed)meal.value=guessMealKind(time.value);};meal.onchange=()=>{r.meal=meal.value;mealFixed=true;};
  fields();card.append(label("Kategorie",type),vl,al,ml,label("Datum",date),label("Uhrzeit",time));
  if(r.type==="food")card.append(el("small","Kommas trennen einzelne Lebensmittel. Bitte die vorgeschlagene Trennung prüfen."));
- const next=el("button","Weiter zum Eintrag"),discard=el("button","Verwerfen");next.type=discard.type="button";next.className="primary-btn";discard.className="secondary-btn";
+ const next=el("button","Weiter zum Eintrag"),discard=el("button","Verwerfen");next.type=discard.type="button";next.dataset.voiceNext="1";next.className="primary-btn";discard.className="secondary-btn";
  next.onclick=()=>{
   const t=type.value,v=value.value.trim(),a=amount.value.trim();
   if(!t||!date.value||date.value>localDate()||!time.value){status("Bitte Kategorie, Datum und Uhrzeit prüfen.");return;}
@@ -110,7 +110,8 @@ for(const r of rows){
  discard.onclick=()=>{rows=rows.filter(x=>x!==r);if(rows.length)renderRows();else clearDraft();};
  card.append(next,discard);box.append(card);
 }}
-$("parse").onclick=()=>{if(session||pendingCount)return;if(!$("speech").value.trim()){status("Bitte etwas diktieren oder eingeben.");return;}rows=parseVoice($("speech").value).map(r=>({...r,value:r.type==="food"?formatFoods(r.value,foodWords()):r.value||(!r.type?r.source:""),chosenDate:r.date==="yesterday"?yesterday():r.date==="today"?localDate():selectedDate,chosenTime:r.time||localTime()}));renderRows();status(rows.length+(rows.length===1?" Vorschlag.":" Vorschläge.")+" Bitte prüfen.");};
+function recognizeEntries(direct=false){if(session||pendingCount||!dialog.open)return;if(!$("speech").value.trim()){status("Bitte etwas diktieren oder eingeben.");return;}rows=parseVoice($("speech").value).map(r=>({...r,value:r.type==="food"?formatFoods(r.value,foodWords()):r.value||(!r.type?r.source:""),chosenDate:r.date==="yesterday"?yesterday():r.date==="today"?localDate():selectedDate,chosenTime:r.time||localTime()}));renderRows();status(rows.length+(rows.length===1?" Vorschlag.":" Vorschläge.")+" Bitte prüfen.");if(direct&&rows.length===1&&["food","drink","weight","symptom"].includes(rows[0].type))$("results").querySelector("[data-voice-next]")?.click();}
+$("parse").onclick=()=>recognizeEntries(false);
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 let session=null;
 function recording(state,msg){$("mic").dataset.state=state;$("micText").textContent=msg;}
@@ -124,14 +125,35 @@ active.onspeechend=()=>{if(valid()&&!s.stopping)recording("starting","Wird erkan
 active.onaudioend=()=>{if(valid())recording("starting","Wird erkannt …");};
 active.onresult=e=>{if(!valid())return;finalText="";interim="";for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript.trim();if(e.results[i].isFinal)finalText+=" "+t;else interim+=" "+t;}finalText=finalText.trim();interim=interim.trim();const t=[finalText,interim].filter(Boolean).join(" ");if(t)$("speech").value=t.slice(0,2000);};
 active.onerror=e=>{if(!valid())return;finishRecording(s,e.error==="no-speech"?"Keine Sprache erkannt. Erneut diktieren.":"Diktat unterbrochen ("+e.error+"). Text prüfen oder erneut starten.");};
-active.onend=()=>{if(!valid())return;rec=null;const t=[finalText,interim].filter(Boolean).join(" ");if(t)$("speech").value=t.slice(0,2000);finishRecording(s,(s.message||(t?"Diktat beendet. Jetzt Einträge erkennen.":"Keine Sprache erkannt. Erneut diktieren."))+(interim?" Vorläufigen Text bitte prüfen.":""));};
+active.onend=()=>{if(!valid())return;rec=null;const t=[finalText,interim].filter(Boolean).join(" ");if(t)$("speech").value=t.slice(0,2000);finishRecording(s,(s.message||(t?"Diktat beendet. Jetzt Einträge erkennen.":"Keine Sprache erkannt. Erneut diktieren."))+(interim?" Vorläufigen Text bitte prüfen.":""));if(t&&finalText&&!interim&&!s.skipAuto&&dialog.open)recognizeEntries(!!s.direct);};
 try{active.start();}catch{finishRecording(s,"Diktat konnte nicht gestartet werden.");}}
 if(!Recognition){$("mic").disabled=true;recording("idle","Browser-Diktat nicht verfügbar");status("Bitte das Mikrofon der Handy-Tastatur verwenden.");}
-$("mic").onclick=()=>{if(session){stopRecording(session);return;}if(!Recognition)return;if(pendingCount){status("Bitte offene Vorschläge zuerst speichern oder verwerfen.");return;}if($("speech").value.trim()&&!confirm("Vorherigen Text durch neues Diktat ersetzen?"))return;if(!confirm("Das Browser-Diktat kann Audio extern verarbeiten. Starten?"))return;
-const s={stopping:false};session=s;$("speech").readOnly=true;$("parse").disabled=true;recording("starting","Startet …");status("");s.limit=setTimeout(()=>stopRecording(s,"Diktat nach 3 Minuten beendet. Text prüfen."),180000);beginRecognition(s);};
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&session)stopRecording(session,"Diktat beim Verlassen der Seite beendet.");});
+function startDictation(direct=false){if(session){stopRecording(session);return;}if(!Recognition){status("Bitte das Mikrofon deiner Handy-Tastatur verwenden.");return;}if(pendingCount){status("Bitte offene Vorschläge zuerst speichern oder verwerfen.");return;}if($("speech").value.trim()&&!confirm("Vorherigen Text durch neues Diktat ersetzen?"))return;if(!dictationConsent){if(!confirm("Das Browser-Diktat kann Audio extern verarbeiten. Für diese App-Sitzung erlauben?"))return;dictationConsent=true;}
+const s={stopping:false,direct};session=s;$("speech").readOnly=true;$("parse").disabled=true;recording("starting","Startet …");status("");s.limit=setTimeout(()=>stopRecording(s,"Diktat nach 3 Minuten beendet. Text prüfen."),180000);beginRecognition(s);}
+$("mic").onclick=()=>startDictation(false);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&session){session.skipAuto=true;stopRecording(session,"Diktat beim Verlassen der Seite beendet.");}});
 
 $("close").onclick=()=>dialog.close();
 dialog.addEventListener("close",()=>{if(session){const s=session;finishRecording(s,"Diktat beendet.");}if(!returning)clearDraft();});
-button.onclick=()=>{typeDialog.close();dialog.showModal();};
+function openVoice(direct=false){if(typeDialog.open)typeDialog.close();if(!dialog.open)dialog.showModal();if(direct)startDictation(true);}
+button.onclick=()=>openVoice(false);
+// Keep the native click for short presses and keyboard access. Long presses
+// use pointerup to preserve a direct user gesture for browser speech permissions.
+const fab=document.getElementById("fab");
+if(fab){
+ const HOLD=500,MOVE=14;let press=null,suppressUntil=0;
+ fab.style.touchAction="none";fab.style.userSelect="none";fab.style.webkitUserSelect="none";fab.style.webkitTouchCallout="none";
+ fab.title="Tippen: manuell · Halten: Sprache";
+ fab.setAttribute("aria-label","Eintrag hinzufügen. Kurz tippen: manuell; lang drücken: Sprache.");
+ const feedback=on=>{fab.dataset.voiceHold=on?"ready":"";fab.textContent=on?"🎙":"+";};
+ const reset=()=>{if(press)clearTimeout(press.timer);press=null;feedback(false);};
+ fab.addEventListener("pointerdown",e=>{if(!e.isPrimary||e.button!==0||press)return;suppressUntil=0;press={id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),ready:false};const p=press;try{fab.setPointerCapture(e.pointerId);}catch{}p.timer=setTimeout(()=>{if(press!==p)return;p.ready=true;feedback(true);},HOLD);});
+ fab.addEventListener("pointermove",e=>{if(!press||e.pointerId!==press.id)return;if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>MOVE){suppressUntil=performance.now()+800;reset();}});
+ fab.addEventListener("pointerup",e=>{if(!press||e.pointerId!==press.id)return;const long=press.ready||performance.now()-press.start>=HOLD;reset();if(long){suppressUntil=performance.now()+900;e.preventDefault();openVoice(true);}});
+ fab.addEventListener("pointercancel",e=>{if(press&&e.pointerId===press.id){suppressUntil=performance.now()+800;reset();}});
+ fab.addEventListener("lostpointercapture",()=>{if(press){suppressUntil=performance.now()+800;reset();}});
+ fab.addEventListener("contextmenu",e=>e.preventDefault());
+ fab.addEventListener("click",e=>{if(performance.now()<suppressUntil&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}},true);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)reset();});
+}
 })();
