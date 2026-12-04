@@ -1,5 +1,5 @@
-const CACHE="essen-tracker-pages-v113";
-const VERSION="113";
+const CACHE="essen-tracker-pages-v114";
+const VERSION="114";
 const INDEX_KEY=`./index.html?v=${VERSION}`;
 const ASSETS=[
   "./manifest.webmanifest",
