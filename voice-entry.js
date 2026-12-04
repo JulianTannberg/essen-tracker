@@ -36,7 +36,7 @@ function parseVoice(input){
  });
 }
 function formatFoods(raw,known=[]){
- const base=["Brot","Aufschnitt","Tomate","Tomaten","Brötchen","Butter","Käse","Wurst","Schinken","Salami","Gurke","Gurken","Möhre","Möhren","Karotten","Kartoffeln","Reis","Nudeln","Salat","Ei","Eier","Rührei","Apfel","Äpfel","Banane","Bananen","Joghurt","Quark","Haferflocken","Haferbrei","Hähnchen","Fisch","Matjes","Lachs","Paprika","Spaghetti Bolognese","Hähnchencurry","Kartoffel-Möhren-Stampf","Kartoffel-Möhrenstampf","Lasagne","Tomatensalat","Gurkensalat","Rührei mit Speck"];
+ const base=["Brot","Aufschnitt","Tomate","Tomaten","Brötchen","Butter","Käse","Wurst","Schinken","Salami","Gurke","Gurken","Möhre","Möhren","Karotten","Kartoffeln","Reis","Nudeln","Salat","Ei","Eier","Rührei","Apfel","Äpfel","Banane","Bananen","Joghurt","Quark","Haferflocken","Haferbrei","Hähnchen","Fisch","Matjes","Lachs","Paprika","Spaghetti Bolognese","Hähnchencurry","Kartoffel-Möhren-Stampf","Kartoffel-Möhrenstampf","Lasagne","Tomatensalat","Gurkensalat","Rührei mit Speck","Heringssalat","Nüsse","Gemischte Nüsse","Schokolade","Burger","Hähnchenschnitzel","Steak","Rindersteak","Weintrauben","Gyros","Krautsalat","Zaziki","Tsatsiki","Tzatziki","Kiwi","Obst","Süßigkeiten","Baguette","Fladenbrot"];
  const norm=s=>s.toLocaleLowerCase("de-DE");
  const dict=new Map();
  for(const x of [...base,...known]){const v=String(x||"").trim();if(v&&!v.includes(",")&&v.length<100)dict.set(norm(v),v);}

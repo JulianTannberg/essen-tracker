@@ -3663,6 +3663,7 @@ body{padding-bottom:78px!important}
 .food-sprite.water-food-photo{background-image:url("./assets/mineralwasser-neutral.webp");background-size:cover}
 .food-sprite.vegan-food-photo{background-image:url("./assets/lidl-vegan-symbolbilder.webp");background-size:200% 100%}
 .food-sprite.lidl-basics-food-photo{background-image:url("./assets/lidl-basics-4.webp");background-size:200% 200%}
+.food-sprite.atlas7-food-photo{background-image:url("./assets/kitchen-food-sprite-7.webp");background-size:400% 400%}
 .meal-food-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .meal-food-piece{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 9px 3px 3px;border:1px solid #e1e7da;background:#f7f9f4;border-radius:11px;font-size:11px;font-weight:650;line-height:1.35;color:#596752}
 .meal-food-piece .food-sprite{width:32px;height:32px}
@@ -4206,6 +4207,21 @@ function foodPhotoIndex(name,mealKind=""){
   if(/^dosenchampignons(?:\s|$)/.test(n))return 8;
   if(/^(?:gewürze und kräuter|gewürze & kräuter)$/.test(n))return 308;
   if(/\b(?:mit|und)\b|[,;&+\/]/.test(n))return -1;
+  // Bildtafel 7: 4 Spalten × 4 Zeilen, 700 + Zeilenindex.
+  if(/^(?:heringssalat|hering[s-]?salat|matjessalat)(?:\s|$)/.test(n))return 701;
+  if(/^(?:matjes|matjesfilet[s]?|matjeshering[e]?|matjesfilets? natur)(?:\s|$)/.test(n))return 700;
+  if(/^(?:gemischte nüsse|nüsse|nussmischung|nussmix|nuesse|gemischte nuesse|studentenfutter)(?:\s|$)/.test(n))return 702;
+  if(/^(?:aufschnitt|wurstaufschnitt|wurstplatte|putenaufschnitt|hähnchenaufschnitt|hähnchenbrustaufschnitt)(?:\s|$)/.test(n))return 703;
+  if(/^(?:(?:weiße|weisse|dunkle|zartbitter|vollmilch|milch) schokolade|schokolade|vollmilchschokolade|zartbitterschokolade|weiß[e]?schokolade|weiss[e]?schokolade)(?:\s|$)/.test(n))return 704;
+  if(/^(?:burger|hamburger|cheeseburger|chickenburger|veggieburger|veggie burger|hähnchenburger|vegetarischer burger|veganer burger)(?:\s|$)/.test(n))return 705;
+  if(/^(?:hähnchen[- ]?schnitzel|haehnchen[- ]?schnitzel|hühnchen[- ]?schnitzel|hühnerschnitzel|chickenschnitzel)(?:\s|$)/.test(n))return 706;
+  if(/^(?:steak[s]?|rindersteak[s]?|rind[er]?[- ]steak[s]?|rumpsteak[s]?|hüftsteak[s]?|filetsteak[s]?|rib[- ]?eye[- ]?steak[s]?|schweinesteak[s]?|nackensteak[s]?)(?:\s|$)/.test(n))return 707;
+  if(/^(?:weintrauben?|trauben?|rote trauben|grüne trauben|rote weintrauben|grüne weintrauben)(?:\s|$)/.test(n))return 708;
+  if(/^(?:gyros|gyrosfleisch|hähnchengyros|putengyros)(?:\s|$)/.test(n))return 709;
+  if(/^(?:krautsalat|weißkrautsalat|weisskrautsalat|coleslaw)(?:\s|$)/.test(n))return 710;
+  if(/^(?:zaziki|tsatsiki|tzatziki|tzaziki|tsaziki|zatziki)(?:\s|$)/.test(n))return 711;
+  if(/^(?:kiwi[s]?|goldkiwi[s]?)(?:\s|$)/.test(n))return 712;
+  if(/^(?:baguette[s]?|fladenbrot[e]?|ciabatta|vollkornbrot|roggenbrot|weißbrot|weissbrot|toastbrot|mischbrot|schwarzbrot|dinkelbrot|sauerteigbrot|pita[- ]?brot)(?:\s|$)/.test(n))return 143;
   if(/\bkroketten\b/.test(n))return 0;
   if(n==="schnitzel"||/^schnitzel\b/.test(n))return 1;
   if(n==="lachs"||/^lachsfilet\b/.test(n))return 2;
@@ -4338,22 +4354,25 @@ function foodPhotoIndex(name,mealKind=""){
   if(/^(?:vegane sahne)(?:\s|$)/.test(n))return 337;
   if(/^(?:hafermilch|haferdrink)(?:\s|$)/.test(n))return 338;
   if(/^(?:sojamilch|sojadrink)(?:\s|$)/.test(n))return 339;
+  // Nur bekannte Bezeichnungen als allgemeine Symbolbilder; spezifische Bilder haben Vorrang.
+  if(/^(?:obst|obstsalat|gemischtes obst|frisches obst|früchte|fruechte|bananen?|birnen?|orangen?|mandarinen?|clementinen?|erdbeeren?|himbeeren?|heidelbeeren?|blaubeeren?|brombeeren?|johannisbeeren?|kirschen?|pfirsiche?|nektarinen?|pflaumen?|zwetschgen?|aprikosen?|mango[s]?|ananas|melonen?|wassermelonen?|granatapfel|granatäpfel|feigen?|beeren|stachelbeeren?)(?:\s|$)/.test(n))return 713;
+  if(/^(?:süßigkeiten|suessigkeiten|naschzeug|naschkram|süßkram|suesskram|gummibärchen|gummibaerchen|fruchtgummi|weingummi|lakritz[e]?|bonbons?|pralinen?|schokoriegel|kekse?|cookies?|marshmallows?|toffifee|haribo)(?:\s|$)/.test(n))return 714;
   return -1;
 }
 function foodPhotoTag(name,extraClass="",mealKind=""){
   const i=foodPhotoIndex(name,mealKind);
   if(i<0)return "";
-  const water=i===400,vegan=i>=500&&i<=501,lidl=i>=600&&i<=603;
+  const water=i===400,vegan=i>=500&&i<=501,lidl=i>=600&&i<=603,atlas7=i>=700&&i<=715;
   const atlas6=i>=300&&i<400,atlas5=i>=200&&i<300,atlas=i>=100&&i<200;
   const third=i>=18&&i<100;
   const cell=atlas6?i-300:atlas5?i-200:atlas?i-100:third?i-18:(i>=9?i-9:i);
-  const position=water?"center":lidl?((i-600)%2*100)+"% "+(Math.floor((i-600)/2)*100)+"%":
+  const position=atlas7?((i-700)%4)/3*100+"% "+Math.floor((i-700)/4)/3*100+"%":water?"center":lidl?((i-600)%2*100)+"% "+(Math.floor((i-600)/2)*100)+"%":
     vegan?((i-500)*100)+"% 0%":
     atlas6?(cell%10)/9*100+"% "+Math.floor(cell/10)/3*100+"%":
     atlas5?(cell%8)/7*100+"% "+Math.floor(cell/8)/5*100+"%":
     atlas?(cell%9)/8*100+"% "+Math.floor(cell/9)/4*100+"%":
     (cell%3)*50+"% "+Math.floor(cell/3)*(third?100:50)+"%";
-  const cls=water?" water-food-photo":lidl?" lidl-basics-food-photo":vegan?" vegan-food-photo":atlas6?" atlas6-food-photo":atlas5?" atlas5-food-photo":atlas?" atlas-food-photo":third?" third-food-photo":i>=9?" new-food-photo":"";
+  const cls=atlas7?" atlas7-food-photo":water?" water-food-photo":lidl?" lidl-basics-food-photo":vegan?" vegan-food-photo":atlas6?" atlas6-food-photo":atlas5?" atlas5-food-photo":atlas?" atlas-food-photo":third?" third-food-photo":i>=9?" new-food-photo":"";
   return '<span class="food-sprite'+cls+' '+escapeHtml(extraClass)+'" style="background-position:'+position+'" role="img" aria-label="'+escapeHtml(String(name).trim())+'"></span>';
 }
 
@@ -6630,7 +6649,7 @@ document.querySelector("#saveCalendarSettings").onclick=()=>{const c=state.setti
 window.addEventListener("resize",()=>{if(document.querySelector("#monthView")?.classList.contains("active"))renderWeightChart();renderMoon()});
 
 async function initServiceWorker(){
-  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=115",{updateViaCache:"none"});await reg.update()}catch(e){}
+  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=116",{updateViaCache:"none"});await reg.update()}catch(e){}
 }
 async function requestPersistentStorage(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
 document.querySelector("#dailySticky")?.addEventListener("click",toggleDailyThought);
@@ -6726,6 +6745,6 @@ initServiceWorker();requestPersistentStorage();
   });
 })();
 </script>
-<script src="./voice-entry.js?v=115"></script>
+<script src="./voice-entry.js?v=116"></script>
 </body>
 </html>

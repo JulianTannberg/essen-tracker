@@ -1,5 +1,5 @@
-const CACHE="essen-tracker-pages-v115";
-const VERSION="115";
+const CACHE="essen-tracker-pages-v116";
+const VERSION="116";
 const INDEX_KEY=`./index.html?v=${VERSION}`;
 const ASSETS=[
   "./manifest.webmanifest",
@@ -21,6 +21,7 @@ const ASSETS=[
   "./assets/kitchen-food-sprite-4.webp",
   "./assets/kitchen-food-sprite-5.webp",
   "./assets/kitchen-food-sprite-6.webp",
+  "./assets/kitchen-food-sprite-7.webp",
   `./sleep-mode.js?v=${VERSION}`,
   `./v63-weight-start.js?v=${VERSION}`,
   `./herb-knowledge-v64.js?v=${VERSION}`,
