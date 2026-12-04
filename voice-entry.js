@@ -65,7 +65,7 @@ function formatFoods(raw,known=[]){
 const typeDialog=document.getElementById("typeDialog"),grid=typeDialog?.querySelector(".type-grid");
 if(!grid||document.getElementById("voiceDialog"))return;
 const dialog=document.createElement("dialog");dialog.id="voiceDialog";
-dialog.innerHTML='<div class="dialog-wrap"><div class="dialog-head"><h2>Per Sprache eintragen</h2><button type="button" class="icon-btn" data-v="close" aria-label="Schließen">×</button></div><label>Was möchtest du eintragen?<textarea data-v="speech" rows="4" maxlength="2000" placeholder="Ich habe Brot, Aufschnitt und Tomate gegessen."></textarea></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0"><button type="button" class="primary-btn" data-v="mic" data-state="idle"><span class="mic-icon" aria-hidden="true">🎙</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-v="micText">Diktieren</span></button><button type="button" class="secondary-btn" data-v="parse">Einträge erkennen</button></div><p data-v="status" role="status" aria-live="polite"></p><div data-v="results"></div><small>Keine OpenAI-API. Browser-Diktat kann Audio extern verarbeiten. Tastatur-Diktat und Texteingabe bleiben möglich.</small></div>';
+dialog.innerHTML='<div class="dialog-wrap"><div class="dialog-head"><h2>Per Sprache eintragen</h2><button type="button" class="icon-btn" data-v="close" aria-label="Schließen">×</button></div><label>Was möchtest du eintragen?<textarea data-v="speech" inputmode="text" rows="4" maxlength="2000" placeholder="Ich habe Brot, Aufschnitt und Tomate gegessen."></textarea></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0"><button type="button" class="primary-btn" data-v="mic" data-state="idle"><span class="mic-icon" aria-hidden="true">🎙</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-v="micText">Diktieren</span></button><button type="button" class="secondary-btn" data-v="parse">Einträge erkennen</button></div><p data-v="status" role="status" aria-live="polite"></p><div data-v="results"></div><small>Keine OpenAI-API. Browser-Diktat kann Audio extern verarbeiten. Tastatur-Diktat und Texteingabe bleiben möglich.</small></div>';
 document.body.append(dialog);
 const style=document.createElement("style");style.textContent="#fab[data-voice-hold=ready]{font-size:26px;transform:scale(1.05);outline:3px solid var(--accent,#6f7b5d);outline-offset:3px}#voiceDialog [data-v=mic]{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}#voiceDialog [data-v=mic] .wave{display:none;align-items:center;gap:3px;height:24px;flex-shrink:0}#voiceDialog [data-v=mic] .wave i{display:block;width:3px;height:6px;border-radius:4px;background:currentColor}#voiceDialog [data-v=mic][data-state=\"listening\"] .wave,#voiceDialog [data-v=mic][data-state=\"speaking\"] .wave{display:flex}#voiceDialog [data-v=mic][data-state=\"listening\"] .mic-icon,#voiceDialog [data-v=mic][data-state=\"speaking\"] .mic-icon{display:none}#voiceDialog [data-v=mic][data-state=\"listening\"] .wave i{animation:pulse .9s ease-in-out infinite alternate}#voiceDialog [data-v=mic][data-state=\"speaking\"] .wave i{animation:pulse .4s ease-in-out infinite alternate}#voiceDialog [data-v=mic] .wave i:nth-child(2){animation-delay:.15s}#voiceDialog [data-v=mic] .wave i:nth-child(3){animation-delay:.3s}#voiceDialog [data-v=mic] .wave i:nth-child(4){animation-delay:.1s}#voiceDialog [data-v=mic] .wave i:nth-child(5){animation-delay:.25s}@keyframes pulse{to{height:22px}}@media(prefers-reduced-motion:reduce){#voiceDialog [data-v=mic] .wave i{animation:none}}#voiceDialog [data-v=results] section{border:1px solid var(--line,#ddd);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:8px}#voiceDialog [hidden]{display:none!important}#voiceDialog textarea{width:100%;font:inherit}#voiceDialog [data-v=status]:empty{display:none}#voiceDialog small{display:block;line-height:1.4}#voiceDialog [data-v=mic]{font-size:inherit;min-width:0}#voiceDialog [data-v=parse]{min-width:0}" ;document.head.append(style);
 const $=id=>dialog.querySelector('[data-v="'+id+'"]');
@@ -96,11 +96,11 @@ function select(options,value){const s=el("select");for(const [v,t] of Object.en
 function clearDraft(){rows=[];pendingCount=0;$("results").replaceChildren();$("speech").value="";$("speech").readOnly=false;status("");}
 function foodWords(){return state.entries.filter(e=>e.type==="food").map(e=>e.value);}
 function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return localDate(d);}
-function renderRows(){const box=$("results");box.replaceChildren();pendingCount=rows.length;$("speech").readOnly=!!pendingCount;
+function renderRows(){const box=$("results");box.replaceChildren();pendingCount=rows.length;$("speech").readOnly=!!session;
 for(const r of rows){
  const card=el("section");card.append(el("small",r.source));
  const type=select(types,r.type),value=el("input"),amount=el("input"),date=el("input"),time=el("input"),meal=select(meals,r.meal||guessMealKind(r.chosenTime));
- value.value=r.value;value.maxLength=1000;amount.type="number";amount.step="any";amount.min="0";amount.value=r.amount;date.type="date";date.value=r.chosenDate;date.max=localDate();time.type="time";time.value=r.chosenTime;
+ value.type="text";value.inputMode="text";value.readOnly=false;value.value=r.value;value.maxLength=1000;amount.type="number";amount.step="any";amount.min="0";amount.value=r.amount;date.type="date";date.value=r.chosenDate;date.max=localDate();time.type="time";time.value=r.chosenTime;
  let mealFixed=!!r.meal;
  const vl=label("Was?",value),al=label("Menge",amount),ml=label("Mahlzeit",meal);
  function fields(){vl.hidden=["weight","bowel"].includes(type.value);al.hidden=!["weight","drink"].includes(type.value);al.firstChild.textContent=type.value==="weight"?"Gewicht (kg)":"Menge (ml, optional)";ml.hidden=type.value!=="food";}
@@ -118,16 +118,27 @@ for(const r of rows){
   openNewEntry(t);const entry=document.getElementById("entryDialog");
   if(!entry.open){returning=false;selectedDate=oldDate;renderAll();dialog.showModal();status("Eintrag konnte nicht geöffnet werden.");return;}
   const entryValue=document.getElementById("entryValue");entryValue.value=v;document.getElementById("entryAmount").value=a;document.getElementById("entryTime").value=time.value;
+  // A plain editable field during voice handoff avoids Android datalist/IME conflicts.
+  const previousList=entryValue.getAttribute("list");
+  entryValue.removeAttribute("list");entryValue.readOnly=false;entryValue.disabled=false;entryValue.inputMode="text";
+  const correctionTarget=t==="weight"?document.getElementById("entryAmount"):entryValue;
+  let editButton=null;
+  if(["food","drink","weight","symptom","medicine"].includes(t)){
+   editButton=el("button","✎ "+(t==="weight"?"Gewicht korrigieren":"Text korrigieren"));editButton.type="button";editButton.className="secondary-btn";editButton.style.marginTop="6px";
+   correctionTarget.closest("label")?.after(editButton);
+   editButton.onclick=()=>{correctionTarget.readOnly=false;correctionTarget.disabled=false;correctionTarget.focus();if(correctionTarget.type==="text"){try{correctionTarget.setSelectionRange(correctionTarget.value.length,correctionTarget.value.length);}catch{}}};
+  }
   if(t==="food")setMealKind(meal.value,true);
   entryValue.dispatchEvent(new Event("input",{bubbles:true}));entryValue.dispatchEvent(new Event("change",{bubbles:true}));
-  entry.addEventListener("close",()=>{returning=false;const saved=state.entries.some(e=>!oldIds.has(e.id));if(saved)rows=rows.filter(x=>x!==r);else{selectedDate=oldDate;renderAll();}
+  entry.addEventListener("close",()=>{editButton?.remove();if(previousList!==null)entryValue.setAttribute("list",previousList);returning=false;const saved=state.entries.some(e=>!oldIds.has(e.id));if(saved){rows=rows.filter(x=>x!==r);$("speech").value=rows.map(x=>x.source).join(". ");}else{selectedDate=oldDate;renderAll();}
    if(!rows.length){clearDraft();return;}renderRows();dialog.showModal();status(saved?"Gespeichert. Weitere Vorschläge prüfen.":"Nicht gespeichert. Vorschlag bleibt erhalten.");},{once:true});
  };
- discard.onclick=()=>{rows=rows.filter(x=>x!==r);if(rows.length)renderRows();else clearDraft();};
+ discard.onclick=()=>{rows=rows.filter(x=>x!==r);if(rows.length){$("speech").value=rows.map(x=>x.source).join(". ");renderRows();}else clearDraft();};
  card.append(next,discard);box.append(card);
 }}
 function recognizeEntries(direct=false){if(session||pendingCount||!dialog.open)return;if(!$("speech").value.trim()){status("Bitte etwas diktieren oder eingeben.");return;}rows=parseVoice($("speech").value).map(r=>({...r,value:r.type==="food"?formatFoods(r.value,foodWords()):r.value||(!r.type?r.source:""),chosenDate:r.date==="yesterday"?yesterday():r.date==="today"?localDate():selectedDate,chosenTime:r.time||localTime()}));renderRows();status(rows.length+(rows.length===1?" Vorschlag.":" Vorschläge.")+" Bitte prüfen.");if(direct&&rows.length===1&&rows[0].chosenDate===selectedDate&&["food","drink","weight","symptom"].includes(rows[0].type))$("results").querySelector("[data-voice-next]")?.click();}
 $("parse").onclick=()=>recognizeEntries(false);
+$("speech").addEventListener("input",()=>{if(session||!pendingCount)return;rows=[];pendingCount=0;$("results").replaceChildren();status("Text geändert. Bitte Einträge erneut erkennen.");});
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 let session=null;
 function recording(state,msg){$("mic").dataset.state=state;$("micText").textContent=msg;}
