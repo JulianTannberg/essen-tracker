@@ -1,8 +1,9 @@
-const CACHE="essen-tracker-pages-v108";
-const VERSION="108";
+const CACHE="essen-tracker-pages-v110";
+const VERSION="110";
 const INDEX_KEY=`./index.html?v=${VERSION}`;
 const ASSETS=[
   "./manifest.webmanifest",
+  `./voice-entry.js?v=${VERSION}`,
   "./icon.svg",
   "./top-branch.png",
   "./kueche.html",
