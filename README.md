@@ -36,3 +36,10 @@ Bei relevanten Entwicklungsentscheidungen diese README.md mit Datum aktualisiere
 ## Historische Notiz
 Version 35 entfernt den unerwünschten Rahmen-Effekt am Notizzettel, behält aber
 die schiefe, angeklebte Optik mit Schatten bei.
+
+## Geplante Spracheingabe (04.12.2026)
+- Umfang: ausschließlich Essence Tracker; Änderungen an anderen Projekten separat behandeln.
+- Vorschlag: optionale Mikrofon-Eingabe für freie Sätze; Sprache in Text umwandeln und mit einem geeigneten OpenAI-Textmodell in strukturierte, überprüfbare Eintragsvorschläge überführen (Tagebuch, Getränke, Gewicht, Beschwerden, Einkaufsliste). Keine Mengen, Zeitpunkte oder Angaben erfinden; bei Unklarheiten nachfragen. Vor dem Speichern bestätigen bzw. bearbeiten können; manuelle Eingabe bleibt erhalten.
+- Qualität der Textverarbeitung und korrekte Zuordnung priorisieren; Spracherkennung separat auf Android testen. Modellwahl und Kosten vor Umsetzung prüfen.
+- API-Schlüssel ausschließlich serverseitig in einem abgesicherten, zugriffsbeschränkten Endpunkt halten; keine Schlüssel im öffentlichen Repository oder Browser. Externe Verarbeitung von Gesundheitsdaten nur nach ausdrücklicher Freigabe und Datenschutzprüfung; lokale Alternative vorsehen. Kein neues Supabase-Projekt als Voraussetzung.
+- Noch nicht implementiert; bestehende Daten, Offline-Funktion und Datensicherung schützen.
