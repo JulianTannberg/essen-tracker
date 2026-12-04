@@ -110,7 +110,7 @@ for(const r of rows){
  discard.onclick=()=>{rows=rows.filter(x=>x!==r);if(rows.length)renderRows();else clearDraft();};
  card.append(next,discard);box.append(card);
 }}
-function recognizeEntries(direct=false){if(session||pendingCount||!dialog.open)return;if(!$("speech").value.trim()){status("Bitte etwas diktieren oder eingeben.");return;}rows=parseVoice($("speech").value).map(r=>({...r,value:r.type==="food"?formatFoods(r.value,foodWords()):r.value||(!r.type?r.source:""),chosenDate:r.date==="yesterday"?yesterday():r.date==="today"?localDate():selectedDate,chosenTime:r.time||localTime()}));renderRows();status(rows.length+(rows.length===1?" Vorschlag.":" Vorschläge.")+" Bitte prüfen.");if(direct&&rows.length===1&&["food","drink","weight","symptom"].includes(rows[0].type))$("results").querySelector("[data-voice-next]")?.click();}
+function recognizeEntries(direct=false){if(session||pendingCount||!dialog.open)return;if(!$("speech").value.trim()){status("Bitte etwas diktieren oder eingeben.");return;}rows=parseVoice($("speech").value).map(r=>({...r,value:r.type==="food"?formatFoods(r.value,foodWords()):r.value||(!r.type?r.source:""),chosenDate:r.date==="yesterday"?yesterday():r.date==="today"?localDate():selectedDate,chosenTime:r.time||localTime()}));renderRows();status(rows.length+(rows.length===1?" Vorschlag.":" Vorschläge.")+" Bitte prüfen.");if(direct&&rows.length===1&&rows[0].chosenDate===selectedDate&&["food","drink","weight","symptom"].includes(rows[0].type))$("results").querySelector("[data-voice-next]")?.click();}
 $("parse").onclick=()=>recognizeEntries(false);
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 let session=null;
@@ -153,7 +153,7 @@ if(fab){
  fab.addEventListener("pointercancel",e=>{if(press&&e.pointerId===press.id){suppressUntil=performance.now()+800;reset();}});
  fab.addEventListener("lostpointercapture",()=>{if(press){suppressUntil=performance.now()+800;reset();}});
  fab.addEventListener("contextmenu",e=>e.preventDefault());
- fab.addEventListener("click",e=>{if(performance.now()<suppressUntil&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}},true);
+ fab.addEventListener("click",e=>{if(performance.now()<suppressUntil&&(e.detail!==0||!!e.pointerType)){e.preventDefault();e.stopImmediatePropagation();}},true);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)reset();});
 }
 })();
