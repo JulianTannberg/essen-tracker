@@ -64,7 +64,6 @@ function formatFoods(raw,known=[]){
 }
 const typeDialog=document.getElementById("typeDialog"),grid=typeDialog?.querySelector(".type-grid");
 if(!grid||document.getElementById("voiceDialog"))return;
-const button=document.createElement("button");button.type="button";button.id="voiceEntryButton";button.className="type-btn";button.style.order="2";button.innerHTML='<span class="type-icon" aria-hidden="true">🎙</span><b>Sprache</b><small>Eintrag diktieren</small>';grid.append(button);
 const dialog=document.createElement("dialog");dialog.id="voiceDialog";
 dialog.innerHTML='<div class="dialog-wrap"><div class="dialog-head"><h2>Per Sprache eintragen</h2><button type="button" class="icon-btn" data-v="close" aria-label="Schließen">×</button></div><label>Was möchtest du eintragen?<textarea data-v="speech" rows="4" maxlength="2000" placeholder="Ich habe Brot, Aufschnitt und Tomate gegessen."></textarea></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0"><button type="button" class="primary-btn" data-v="mic" data-state="idle"><span class="mic-icon" aria-hidden="true">🎙</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-v="micText">Diktieren</span></button><button type="button" class="secondary-btn" data-v="parse">Einträge erkennen</button></div><p data-v="status" role="status" aria-live="polite"></p><div data-v="results"></div><small>Keine OpenAI-API. Browser-Diktat kann Audio extern verarbeiten. Tastatur-Diktat und Texteingabe bleiben möglich.</small></div>';
 document.body.append(dialog);
@@ -136,24 +135,41 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&session){s
 $("close").onclick=()=>dialog.close();
 dialog.addEventListener("close",()=>{if(session){const s=session;finishRecording(s,"Diktat beendet.");}if(!returning)clearDraft();});
 function openVoice(direct=false){if(typeDialog.open)typeDialog.close();if(!dialog.open)dialog.showModal();if(direct)startDictation(true);}
-button.onclick=()=>openVoice(false);
-// Keep the native click for short presses and keyboard access. Long presses
-// use pointerup to preserve a direct user gesture for browser speech permissions.
+// Explicit touch handling prevents native Android long-press/context gestures.
 const fab=document.getElementById("fab");
 if(fab){
- const HOLD=500,MOVE=14;let press=null,suppressUntil=0;
- fab.style.touchAction="none";fab.style.userSelect="none";fab.style.webkitUserSelect="none";fab.style.webkitTouchCallout="none";
- fab.title="Tippen: manuell · Halten: Sprache";
- fab.setAttribute("aria-label","Eintrag hinzufügen. Kurz tippen: manuell; lang drücken: Sprache.");
+ const HOLD=450,MOVE=24;let press=null,suppressUntil=0;
+ fab.style.touchAction="none";fab.style.userSelect="none";fab.style.webkitUserSelect="none";fab.style.webkitTouchCallout="none";fab.style.webkitTapHighlightColor="transparent";
+ fab.removeAttribute("title");
+ fab.setAttribute("aria-label","Eintrag hinzufügen. Kurz tippen: manuell; lange drücken: Sprache. Tastatur: Umschalt+Enter für Sprache.");
  const feedback=on=>{fab.dataset.voiceHold=on?"ready":"";fab.textContent=on?"🎙":"+";};
  const reset=()=>{if(press)clearTimeout(press.timer);press=null;feedback(false);};
- fab.addEventListener("pointerdown",e=>{if(!e.isPrimary||e.button!==0||press)return;suppressUntil=0;press={id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),ready:false};const p=press;try{fab.setPointerCapture(e.pointerId);}catch{}p.timer=setTimeout(()=>{if(press!==p)return;p.ready=true;feedback(true);},HOLD);});
- fab.addEventListener("pointermove",e=>{if(!press||e.pointerId!==press.id)return;if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>MOVE){suppressUntil=performance.now()+800;reset();}});
- fab.addEventListener("pointerup",e=>{if(!press||e.pointerId!==press.id)return;const long=press.ready||performance.now()-press.start>=HOLD;reset();if(long){suppressUntil=performance.now()+900;e.preventDefault();openVoice(true);}});
- fab.addEventListener("pointercancel",e=>{if(press&&e.pointerId===press.id){suppressUntil=performance.now()+800;reset();}});
- fab.addEventListener("lostpointercapture",()=>{if(press){suppressUntil=performance.now()+800;reset();}});
- fab.addEventListener("contextmenu",e=>e.preventDefault());
+ function begin(kind,id,x,y){
+  if(press)return false;
+  press={kind,id,x,y,start:performance.now(),ready:false};
+  const p=press;p.timer=setTimeout(()=>{if(press===p){p.ready=true;feedback(true);}},HOLD);
+  return true;
+ }
+ function moved(kind,id,x,y){if(press&&press.kind===kind&&press.id===id&&Math.hypot(x-press.x,y-press.y)>MOVE){suppressUntil=performance.now()+900;reset();}}
+ function release(kind,id){
+  if(!press||press.kind!==kind||press.id!==id)return;
+  const long=press.ready||performance.now()-press.start>=HOLD;
+  reset();suppressUntil=performance.now()+1100;
+  if(long)openVoice(true);else if(!typeDialog.open&&!dialog.open)openTypeDialog();
+ }
+ function cancel(kind,id){if(press&&press.kind===kind&&press.id===id){reset();suppressUntil=performance.now()+900;}}
+ fab.addEventListener("touchstart",e=>{if(e.cancelable)e.preventDefault();if(e.touches.length!==1){reset();return;}const t=e.changedTouches[0];if(t)begin("touch",t.identifier,t.clientX,t.clientY);},{passive:false});
+ fab.addEventListener("touchmove",e=>{if(e.cancelable)e.preventDefault();for(const t of e.changedTouches)moved("touch",t.identifier,t.clientX,t.clientY);},{passive:false});
+ fab.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();for(const t of e.changedTouches)release("touch",t.identifier);},{passive:false});
+ fab.addEventListener("touchcancel",e=>{for(const t of e.changedTouches)cancel("touch",t.identifier);},{passive:false});
+ fab.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"||!e.isPrimary||e.button!==0)return;if(begin("pointer",e.pointerId,e.clientX,e.clientY)){try{fab.setPointerCapture(e.pointerId);}catch{}}});
+ fab.addEventListener("pointermove",e=>{if(e.pointerType!=="touch")moved("pointer",e.pointerId,e.clientX,e.clientY);});
+ fab.addEventListener("pointerup",e=>{if(e.pointerType!=="touch"){if(press?.kind==="pointer"&&press.id===e.pointerId)e.preventDefault();release("pointer",e.pointerId);}});
+ fab.addEventListener("pointercancel",e=>cancel("pointer",e.pointerId));
+ fab.addEventListener("lostpointercapture",e=>cancel("pointer",e.pointerId));
+ fab.addEventListener("contextmenu",e=>{e.preventDefault();});
  fab.addEventListener("click",e=>{if(performance.now()<suppressUntil&&(e.detail!==0||!!e.pointerType)){e.preventDefault();e.stopImmediatePropagation();}},true);
+ fab.addEventListener("keydown",e=>{if(e.shiftKey&&e.key==="Enter"&&!e.repeat){e.preventDefault();openVoice(true);}});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)reset();});
 }
 })();
