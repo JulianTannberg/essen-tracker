@@ -983,6 +983,76 @@ db.blocks=Array.isArray(db.blocks)?db.blocks:[];db.menus=Array.isArray(db.menus)
  db.decemberCookieImagesV1=true;
  save();
 })();
+// Universal-Mürbeteig aus dem bereitgestellten ZauberTopf-Rezept.
+(function installUniversalCookieDoughV1(){
+ if(db.universalCookieDoughV1)return;
+ const spec={
+  "id": "muerbeteig-universal-ohne-kuehlen",
+  "name": "Universal-Mürbeteig ohne Kühlzeit",
+  "shortName": "Universal-Mürbeteig",
+  "method": "Thermomix / Backofen",
+  "card": {
+    "subtitle": "Grundrezept für Ausstechplätzchen, Stempelkekse, Plätzchen von der Rolle, Tarteboden und Streusel",
+    "servings": "Ca. 50 Plätzchen",
+    "time": "5 Minuten Mixen/Kneten + Formen + 12 Minuten Backzeit (Plätzchen)",
+    "category": "Grundrezept · Backen",
+    "ingredients": [
+      {
+        "title": "Teig",
+        "items": [
+          "200 g weiche Butter, in Stücken",
+          "200 g Zucker",
+          "2 Eier",
+          "2 TL Vanilleextrakt",
+          "500 g Weizenmehl Type 405",
+          "1 Prise Salz"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "Thermomix – Teig zubereiten",
+        "steps": [
+          "Butter und Zucker im Mixtopf 2 Min. / Stufe 3 aufschlagen. Mit dem Spatel nach unten schieben.",
+          "Eier und Vanilleextrakt zugeben und 1 Min. / Stufe 3 unterheben. Mit dem Spatel nach unten schieben.",
+          "Mehl und Salz in den Mixtopf geben und 2 Min. / Teigmodus kneten. Der Teig kann ohne vorheriges Kühlen weiterverarbeitet werden."
+        ]
+      },
+      {
+        "title": "Ausstechplätzchen backen",
+        "steps": [
+          "Backofen auf 200 °C Ober-/Unterhitze vorheizen. Backblech mit Backpapier belegen.",
+          "Teig auf einer bemehlten Arbeitsfläche ausrollen und mit Förmchen ausstechen oder mit einem Keksstempel verzieren.",
+          "Mit etwas Abstand auf das Backblech legen und 12 Minuten backen."
+        ]
+      },
+      {
+        "title": "Weitere Verwendungsmöglichkeiten",
+        "steps": [
+          "Plätzchen von der Rolle: Teig zur Rolle formen und in Scheiben schneiden. Im Video wird die Rolle in gehackten Pistazien gewälzt.",
+          "Tarteboden: Teig in die Backform drücken und einen Rand formen.",
+          "Streusel für Crumble: Teigmodus nur 1 Minute statt 2 Minuten einstellen."
+        ]
+      }
+    ],
+    "notes": [
+      "Laut Originalbeitrag ist keine Kühlzeit erforderlich und auch feine Stempelmuster bleiben erhalten.",
+      "Die Backtemperatur und 12 Minuten Backzeit beziehen sich auf die Ausstechplätzchen. Für Tarte und Crumble sind keine gesonderten Backzeiten angegeben.",
+      "Quelle: bereitgestellte Screenshots, mein ZauberTopf / ZauberTopf Club, Beitrag vom 22. Oktober."
+    ]
+  }
+};
+ if(!db.recipes.some(r=>r.id===spec.id||nkey(r.name)===nkey(spec.name))){
+  const parts=[["Butter","Kochzutaten & Soßen"],["Zucker","Vorrat & Backen"],["Eier","Fleisch, Fisch & Ei"],["Vanilleextrakt","Vorrat & Backen"],["Mehl","Vorrat & Backen"],["Salz","Kräuter & Gewürze"]].map(([name,category])=>{
+   let b=db.blocks.find(row=>nkey(row.name)===nkey(name));
+   if(!b){b={id:id(),name,category,store:"Offen",stock:"unbekannt",pantry:"normal",note:"",pinned:false,lastUsed:0,origin:"universal-dough-2026"};db.blocks.push(b);}
+   return b.id;
+  });
+  db.recipes.push({...spec,parts:[...new Set(parts)],ratings:{},count:0,origin:"universal-dough-2026"});
+ }
+ db.universalCookieDoughV1=true;
+ save();
+})();
 function weekCart(){const k=iso(focus);if(!db.shopWeeks[k])db.shopWeeks[k]={status:{},manual:[]};return db.shopWeeks[k];}
 function menuSignature(parts){return JSON.stringify([...(Array.isArray(parts)?parts:[])].sort());}
 let view="week",focus=weekStart(new Date()),planEditing="",planParts=[],planManualParts=[],planRecipeIds=[],menuParts=[],editingBlock="",editingMenu="",ratings={},menuPhotoFile=null,blockPhotoFile=null;
