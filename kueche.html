@@ -969,6 +969,20 @@ db.blocks=Array.isArray(db.blocks)?db.blocks:[];db.menus=Array.isArray(db.menus)
  db.decemberCheesecakeV1=true;
  save();
 })();
+// Rezeptbilder auch für bereits lokal gespeicherte Plätzchenrezepte nachtragen.
+(function attachDecemberCookieImagesV1(){
+ if(db.decemberCookieImagesV1)return;
+ const images={"mini-franzbroetchen-plaetzchen":"./assets/recipe-mini-franzbroetchen.webp","spaghetti-eis-plaetzchen":"./assets/recipe-spaghetti-eis.webp"};
+ for(const recipe of db.recipes){
+  const image=images[recipe.id];
+  if(image&&recipe.card&&!recipe.card.image){
+   recipe.card.image=image;
+   recipe.card.imageCredit="KI-generiertes Beispielbild";
+  }
+ }
+ db.decemberCookieImagesV1=true;
+ save();
+})();
 function weekCart(){const k=iso(focus);if(!db.shopWeeks[k])db.shopWeeks[k]={status:{},manual:[]};return db.shopWeeks[k];}
 function menuSignature(parts){return JSON.stringify([...(Array.isArray(parts)?parts:[])].sort());}
 let view="week",focus=weekStart(new Date()),planEditing="",planParts=[],planManualParts=[],planRecipeIds=[],menuParts=[],editingBlock="",editingMenu="",ratings={},menuPhotoFile=null,blockPhotoFile=null;
