@@ -877,6 +877,98 @@ db.blocks=Array.isArray(db.blocks)?db.blocks:[];db.menus=Array.isArray(db.menus)
  db.decemberCookieRecipesV1=true;
  save();
 })();
+// Weihnachts-Cheesecake aus dem Instagram-Screenshot, mit eigenem KI-Beispielbild.
+(function installDecemberCheesecakeV1(){
+ if(db.decemberCheesecakeV1)return;
+ const spec={
+  "id": "gluehwein-spekulatius-kaesekuchen",
+  "name": "Glühwein-Käsekuchen mit Spekulatiusboden",
+  "shortName": "Glühwein-Käsekuchen",
+  "method": "Ohne Backen",
+  "card": {
+    "subtitle": "Weihnachtlicher No-Bake-Cheesecake mit Glühwein- oder Kinderpunschspiegel",
+    "servings": "12 Stück · Springform Ø 26 cm",
+    "time": "30 Min. Boden + 4–6 Std. Creme + 30–60 Min. Guss kühlen",
+    "category": "Kuchen · Ohne Backen",
+    "image": "./assets/recipe-gluehwein-spekulatius.webp",
+    "imageCredit": "KI-generiertes Beispielbild",
+    "ingredients": [
+      {
+        "title": "Spekulatiusboden",
+        "items": [
+          "250 g Spekulatius",
+          "80 g Butter"
+        ]
+      },
+      {
+        "title": "Cheesecake-Creme",
+        "items": [
+          "500 g Magerquark",
+          "400 g Exquisa Fitline 0,1 %",
+          "200 ml ungesüßte Mandelmilch",
+          "60 g More Protein (vorzugsweise Kochsahne Style)",
+          "12–15 g Chunky Flavour Vanilla Perfection oder Morezipan White Chocolate",
+          "1 TL Zimt oder Spekulatiusgewürz",
+          "10–12 Blatt Gelatine (alternativ vegetarisches Geliermittel nach Packungsangabe)"
+        ]
+      },
+      {
+        "title": "Glühweinspiegel",
+        "items": [
+          "250 ml Glühwein oder Kinderpunsch",
+          "1 Päckchen roter Tortenguss",
+          "Optional Zerup oder Chunky Flavour zum Süßen"
+        ]
+      },
+      {
+        "title": "Dekoration",
+        "items": [
+          "Nach Belieben"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "Boden",
+        "steps": [
+          "Spekulatius fein zerbröseln und mit geschmolzener Butter vermengen. In die 26-cm-Springform drücken und 30 Minuten kalt stellen."
+        ]
+      },
+      {
+        "title": "Creme",
+        "steps": [
+          "Alle Zutaten der Creme außer der Gelatine glatt rühren.",
+          "Gelatine in kaltem Wasser einweichen, ausdrücken und im Topf vorsichtig auflösen. 3 EL Creme zum Temperaturangleich einrühren, dann zügig unter die restliche Creme rühren.",
+          "Creme auf dem Boden verteilen und 4–6 Stunden oder über Nacht kalt stellen."
+        ]
+      },
+      {
+        "title": "Glühweinspiegel und Dekoration",
+        "steps": [
+          "Glühwein oder Kinderpunsch mit dem Tortenguss und optionaler Süße nach Packungsangabe aufkochen. Kurz abkühlen lassen und auf der festen Creme verteilen.",
+          "Weitere 30–60 Minuten kalt stellen und nach Belieben dekorieren."
+        ]
+      }
+    ],
+    "notes": [
+      "Nährwerte pro Stück laut Originalbeitrag (nicht nachgerechnet): ca. 230 kcal, 14 g Protein, 20 g Kohlenhydrate, 10 g Fett.",
+      "Mit Kinderpunsch alkoholfrei zubereiten; Aufkochen von Glühwein entfernt Alkohol nicht vollständig.",
+      "Mit vegetarischem Geliermittel dessen eigene Packungsanleitung befolgen. Das Rezept ist nicht vegan.",
+      "Quelle: bereitgestellter Instagram-Screenshot von bienesfitlife / morenutrition.de."
+    ]
+  }
+};
+ if(!db.recipes.some(r=>r.id===spec.id||nkey(r.name)===nkey(spec.name))){
+  const parts=[["Spekulatius","Vorrat & Backen"],["Butter","Kochzutaten & Soßen"],["Magerquark","Milchprodukte & Alternativen"],["Exquisa Fitline 0,1 %","Milchprodukte & Alternativen"],["Mandelmilch","Milchprodukte & Alternativen"],["More Protein","Vorrat & Backen"],["Chunky Flavour","Vorrat & Backen"],["Zimt","Kräuter & Gewürze"],["Gelatine","Vorrat & Backen"],["Glühwein oder Kinderpunsch","Getränke"],["Roter Tortenguss","Vorrat & Backen"]].map(([name,category])=>{
+   let b=db.blocks.find(row=>nkey(row.name)===nkey(name));
+   if(!b){b={id:id(),name,category,store:"Offen",stock:"unbekannt",pantry:"normal",note:"",pinned:false,lastUsed:0,origin:"cheesecake-2026"};db.blocks.push(b);}
+   return b.id;
+  });
+  db.recipes.push({...spec,parts:[...new Set(parts)],ratings:{},count:0,origin:"cheesecake-2026"});
+ }
+ db.decemberCheesecakeV1=true;
+ save();
+})();
 function weekCart(){const k=iso(focus);if(!db.shopWeeks[k])db.shopWeeks[k]={status:{},manual:[]};return db.shopWeeks[k];}
 function menuSignature(parts){return JSON.stringify([...(Array.isArray(parts)?parts:[])].sort());}
 let view="week",focus=weekStart(new Date()),planEditing="",planParts=[],planManualParts=[],planRecipeIds=[],menuParts=[],editingBlock="",editingMenu="",ratings={},menuPhotoFile=null,blockPhotoFile=null;

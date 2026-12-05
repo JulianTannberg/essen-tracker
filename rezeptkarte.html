@@ -173,7 +173,7 @@ function displayRecipePhoto(src,example=false,sourceUrl="",credit=""){
    const link=document.createElement("a");link.href=sourceUrl;
    link.target="_blank";link.rel="noopener noreferrer";link.textContent=credit||"Fotoquelle";
    info.append(link);
-  }
+  }else if(credit){info.append(document.createTextNode(credit));}
   photo.onerror=()=>{
    photo.style.display="none";el("placeholder").style.display="";
    info.textContent="Beispielfoto derzeit nicht verfügbar";
@@ -187,9 +187,9 @@ if(!name){
  el("print").disabled=true;el("photoCardSave").disabled=true;return;
 }
 const photoCard=(r
- ?menus.find(x=>Array.isArray(x.recipeIds)&&x.recipeIds[0]===r.id)?.card
+ ?(r.card?.image?r.card:menus.find(x=>Array.isArray(x.recipeIds)&&x.recipeIds[0]===r.id)?.card)
  :(m||photoMenu)?.card)||{};
-const sampleUrl=(typeof photoCard.image==="string"&&/^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(photoCard.image))
+const sampleUrl=(typeof photoCard.image==="string"&&(/^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(photoCard.image)||/^\.\/assets\/recipe-[a-z0-9-]+\.webp$/.test(photoCard.image)))
  ?photoCard.image:"";
 let card;
 if(r)card=r.card||{};
