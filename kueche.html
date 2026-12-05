@@ -697,6 +697,186 @@ db.blocks=Array.isArray(db.blocks)?db.blocks:[];db.menus=Array.isArray(db.menus)
   db.novemberMenuRevisionVersion=103;
   save();
 })();
+// Zwei Plätzchenrezepte aus den bereitgestellten Instagram-Screenshots.
+(function installDecemberCookieRecipesV1(){
+ if(db.decemberCookieRecipesV1)return;
+ const recipes=[
+  {
+    "id": "mini-franzbroetchen-plaetzchen",
+    "name": "Mini-Franzbrötchen-Plätzchen",
+    "shortName": "Franzbrötchen-Plätzchen",
+    "method": "Backofen",
+    "ingredients": [
+      "Mehl",
+      "Backpulver",
+      "Butter",
+      "Zucker",
+      "Vanillezucker",
+      "Salz",
+      "Milch",
+      "Essig",
+      "Brauner Zucker",
+      "Zimt",
+      "Ahornsirup"
+    ],
+    "card": {
+      "subtitle": "Kleine Zimt-Franzbrötchen · auch vegan möglich",
+      "servings": "Ca. 50 Stück",
+      "time": "16 Minuten Backzeit + mindestens 30 Minuten Kühlzeit",
+      "category": "Backofen · Plätzchen",
+      "ingredients": [
+        {
+          "title": "Teig",
+          "items": [
+            "250 g Mehl",
+            "½ TL Backpulver",
+            "80 g weiche Butter (oder vegane Alternative)",
+            "50 g Zucker",
+            "1 Päckchen Vanillezucker",
+            "1 Prise Salz",
+            "60 ml Milch (oder Pflanzenmilch)",
+            "1 TL Apfelessig oder Zitronensaft (für Geschmeidigkeit)"
+          ]
+        },
+        {
+          "title": "Füllung",
+          "items": [
+            "75 g weiche Butter (oder vegane Alternative)",
+            "75 g feiner brauner Zucker oder Vollrohrzucker",
+            "1–2 EL Zimt"
+          ]
+        },
+        {
+          "title": "Zum Bepinseln",
+          "items": [
+            "1 EL Milch (oder Pflanzenmilch)",
+            "1 EL Ahornsirup, Agaven-, Reis- oder Dattelsirup; alternativ brauner Zucker, vorher in der Milch auflösen"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Teig und Füllung",
+          "steps": [
+            "Teigzutaten zu einem geschmeidigen Teig kneten. Mindestens 30 Minuten in den Kühlschrank stellen.",
+            "Füllungszutaten zu einer cremigen, streichfähigen Masse verrühren. Falls sie zu flüssig ist, nochmals kühlen."
+          ]
+        },
+        {
+          "title": "Formen",
+          "steps": [
+            "Teig in zwei Portionen teilen. Eine Hälfte auf bemehlter Fläche länglich auf 20 × 30 cm (2–3 mm dick) ausrollen.",
+            "Die Hälfte der Füllung darauf verstreichen. Teig halbieren und von den langen Seiten aus fest aufrollen. Mit der zweiten Teigportion und restlichen Füllung wiederholen.",
+            "Abwechselnd schräg Stücke abschneiden, sodass kleine Trapeze entstehen. Die schmale Seite sollte etwa 1 cm breit sein.",
+            "Mit einem dickeren Holzstäbchen an der schmalen Stelle eindrücken; mit dem Finger etwas in die Mitte drücken."
+          ]
+        },
+        {
+          "title": "Backen",
+          "steps": [
+            "Milch und Sirup verrühren und die Franzbrötchen damit bepinseln.",
+            "Bei 180 °C Ober-/Unterhitze 16 Minuten backen."
+          ]
+        }
+      ],
+      "notes": [
+        "Bei normaler Butter 1–2 EL mehr Milch zum Teig geben. Butter muss wirklich weich sein (Zimmertemperatur).",
+        "Für die vegane Variante Butter und Milch durch vegane Alternativen ersetzen.",
+        "Quelle: bereitgestellter Instagram-Screenshot von miss_gruenkern."
+      ]
+    }
+  },
+  {
+    "id": "spaghetti-eis-plaetzchen",
+    "name": "Spaghetti-Eis-Plätzchen",
+    "shortName": "Spaghetti-Eis-Plätzchen",
+    "method": "Backofen",
+    "ingredients": [
+      "Butter",
+      "Zucker",
+      "Sojamilch",
+      "Mehl",
+      "Speisestärke",
+      "Vanille",
+      "Konfitüre oder Gelee",
+      "Weiße Schokolade"
+    ],
+    "card": {
+      "subtitle": "Plätzchen mit Gelee und weißer Schokolade · auch vegan möglich",
+      "servings": "Ca. 20 Stück",
+      "time": "12 Minuten Backzeit + 30–60 Minuten Kühlzeit",
+      "category": "Backofen · Plätzchen",
+      "ingredients": [
+        {
+          "title": "Teig",
+          "items": [
+            "90 g weiche (vegane) Butter",
+            "100 g feiner Zucker",
+            "20 ml Sojamilch",
+            "160 g Mehl",
+            "15 g Speisestärke",
+            "1 Msp. Vanille"
+          ]
+        },
+        {
+          "title": "Dekoration",
+          "items": [
+            "Himbeer- oder Erdbeerkonfitüre ohne Stücke / Gelee",
+            "(Vegane) weiße Schokolade"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Teig",
+          "steps": [
+            "Butter und Zucker cremig rühren. Milch, danach Mehl, Speisestärke und Vanille dazugeben und kurz zu einem homogenen Teig kneten.",
+            "30–60 Minuten kühl stellen, bis der Teig fest genug zum Ausrollen ist."
+          ]
+        },
+        {
+          "title": "Formen",
+          "steps": [
+            "Teig dünn ausrollen, etwa 20 Kreise (4 cm Durchmesser) ausstechen und auf ein Backblech mit Backpapier legen.",
+            "Jeweils einen kleinen Klecks Gelee in die Mitte geben.",
+            "Den restlichen Teig ohne erneutes Kühlen nacheinander durch eine möglichst gut gefüllte Knoblauchpresse auf die Kekse pressen.",
+            "Den Teig mit einem scharfen Messer an der Presse abschneiden; die Presse zwischendurch von Teigresten säubern.",
+            "Eine möglichst tiefe kleine Mulde in die Mitte drücken und etwas Gelee hineingeben."
+          ]
+        },
+        {
+          "title": "Backen und Verzieren",
+          "steps": [
+            "Bei vorgeheizten 180 °C Ober-/Unterhitze etwa 12 Minuten backen.",
+            "Leicht abkühlen lassen und weiße Schokolade auf die noch lauwarmen Plätzchen raspeln."
+          ]
+        }
+      ],
+      "notes": [
+        "Feiner Zucker funktioniert am besten. Normaler Haushaltszucker kann die Presse verstopfen; Puderzucker macht die Plätzchen sehr sandig.",
+        "Keinen Vanillezucker verwenden (zu körnig). Speisestärke genau abwiegen und keinesfalls weglassen, damit die Kekse nicht zerlaufen.",
+        "Sojamilch ist am besten, andere Milch ist möglich.",
+        "Am besten schmecken die Plätzchen, wenn sie einen Tag durchgezogen sind.",
+        "Für die vegane Variante vegane Butter, Pflanzenmilch, vegane weiße Schokolade und veganes Gelee verwenden.",
+        "Quelle: bereitgestellter Instagram-Screenshot, Beitrag vom 14. November."
+      ]
+    }
+  }
+];
+ const categoryOf=name=>name==="Zimt"||name==="Vanille"?"Kräuter & Gewürze":"Vorrat & Backen";
+ for(const spec of recipes){
+  if(db.recipes.some(r=>r.id===spec.id||nkey(r.name)===nkey(spec.name)))continue;
+  const parts=spec.ingredients.map(name=>{
+   let b=db.blocks.find(row=>nkey(row.name)===nkey(name));
+   if(!b){b={id:id(),name,category:categoryOf(name),store:"Offen",stock:"unbekannt",pantry:"normal",note:"",pinned:false,lastUsed:0,origin:"cookie-recipes-2026"};db.blocks.push(b);}
+   return b.id;
+  });
+  const {ingredients,...recipe}=spec;
+  db.recipes.push({...recipe,parts:[...new Set(parts)],ratings:{},count:0,origin:"cookie-recipes-2026"});
+ }
+ db.decemberCookieRecipesV1=true;
+ save();
+})();
 function weekCart(){const k=iso(focus);if(!db.shopWeeks[k])db.shopWeeks[k]={status:{},manual:[]};return db.shopWeeks[k];}
 function menuSignature(parts){return JSON.stringify([...(Array.isArray(parts)?parts:[])].sort());}
 let view="week",focus=weekStart(new Date()),planEditing="",planParts=[],planManualParts=[],planRecipeIds=[],menuParts=[],editingBlock="",editingMenu="",ratings={},menuPhotoFile=null,blockPhotoFile=null;
