@@ -3644,6 +3644,20 @@ body{padding-bottom:78px!important}
 .bowel-indicator.recorded{color:var(--accent)}
 .bowel-indicator.missing{color:var(--muted);opacity:.8}
 .dot.period-forecast{background:transparent;border:1.5px dashed var(--period);width:9px;height:9px;opacity:.65}
+.day.fertile-window:not(.no-beer){background:#eee5f5}
+.day.fertile-peak:not(.no-beer){background:#d9c6eb}
+.day.fertile-ovulation:not(.no-beer){background:#eee5f5}
+.day.fertile-window .day-num,.day.fertile-ovulation .day-num{color:#634481}
+.day.fertile-peak .day-num{color:#51336c}
+.day.fertile-window,.day.fertile-peak,.day.fertile-ovulation{border-bottom:3px solid #b9a1d3}
+.day.fertile-peak{border-bottom-color:#79519f}
+.day.fertile-ovulation::after{content:"✦";position:absolute;right:5px;top:5px;font-size:12px;color:#68418c;line-height:1}
+.fertile-key{display:inline-block;width:10px;height:10px;border-radius:3px;background:#eee5f5;border:1px solid #b9a1d3}
+.fertile-key.peak{background:#d9c6eb;border-color:#79519f}
+.fertile-key-star{font-style:normal;color:#68418c}
+#fertilityLegend[hidden],#fertilityCalendarNote[hidden]{display:none}
+#fertilityLegend{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+#fertilityCalendarNote{font-size:11px;color:var(--muted);margin:7px 2px 0;line-height:1.45}
 .period-forecast-note{font-size:12px;color:var(--muted);padding:9px 12px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;margin:8px 0 3px}
 .period-forecast-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:9px 0 12px}
 .period-forecast-tools button,.period-manual button{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700}
@@ -3815,10 +3829,12 @@ body{padding-bottom:78px!important}
       <div class="calendar-legend">
         <span><i class="dot period"></i> Periode eingetragen</span>
         <span><i class="dot period-forecast"></i> Periode voraussichtlich</span>
+        <div id="fertilityLegend" hidden><span><i class="fertile-key"></i> Fruchtbare Tage (geschätzt)</span><span><i class="fertile-key peak"></i> Vermutlich besonders fruchtbar</span><span><i class="fertile-key-star">✦</i> Eisprung (geschätzt)</span></div>
         <span><i class="bowel-indicator recorded">✓</i> Stuhlgang</span>
         <span><i class="bowel-indicator missing">–</i> kein Eintrag seit Beginn</span>
         <span><i style="width:10px;height:10px;border-radius:3px;background:#e9f4ec;border:1px solid #bfd9c6"></i> <span id="calendarFreeLegend">bierfreier Tag</span></span>
       </div>
+      <p id="fertilityCalendarNote" hidden></p>
       <div class="weight-month-card">
         <div class="weight-month-head">
           <div><h3>Gewichtsverlauf</h3><small id="weightMonthSummary">Nur Morgenmessungen vor 12:00 Uhr.</small></div>
@@ -3883,6 +3899,8 @@ body{padding-bottom:78px!important}
         <h3>Periode &amp; Prognose</h3>
         <p>Die Vorhersage basiert auf deinen tatsächlich erfassten Periodenbeginnen. Sie ist nur eine ungefähre Orientierung.</p>
   <div id="periodForecastNotice" class="period-forecast-note" aria-live="polite"></div>
+  <label class="setting-check"><input id="showFertilityForecast" type="checkbox"> Fruchtbare Tage im Kalender anzeigen</label>
+  <p>Kalenderschätzung, kein Nachweis eines Eisprungs. Bei unregelmäßigen Zyklen besonders unsicher; nicht zur Verhütung geeignet.</p>
   <div class="period-forecast-tools"><button type="button" id="jumpPeriodForecast" hidden>Zum geschätzten Termin</button></div>
   <details class="period-manual">
     <summary>Periodenprognose: Datum selbst festlegen</summary>
@@ -4123,7 +4141,7 @@ const CELEBRATION_KEY="essenTracker.celebrations.v1";
 const DEFAULT={
   entries:[],
   settings:{
-    waterLabel:"Wasser",waterMl:700,beerStart:"2026-09-10",periodManualForecastDate:"",
+    waterLabel:"Wasser",waterMl:700,beerStart:"2026-09-10",periodManualForecastDate:"",showFertilityForecast:true,
     freeDays:{label:"Bierfreie Tage",start:"2026-09-10",mode:"beer"},
     freeGoals:[{id:"beer-free",label:"Bierfreie Tage",start:"2026-09-10",categoryId:"beer",enabled:true}],
     homeVisibility:{moon:true,weight:true,water:true,freeDays:true,calendarSpecial:true,quick:true,wellbeing:true,sticky:true},
@@ -4637,6 +4655,19 @@ function periodForecast(){
   while(predicted<localDate()&&skipped<2){predicted=addDays(predicted,cycle);skipped++;}
   if(predicted<localDate())return null;
   return {date:predicted,cycle,source:"automatic",skipped,uncertain:starts.length<3||skipped>0||recent.length>1&&(Math.max(...recent)-Math.min(...recent)>7)};
+}
+function fertilityForecast(forecast, starts, addDays){
+  if(!forecast||forecast.skipped>0)return null;
+  const ovulation=addDays(forecast.date,-14);
+  const from=addDays(ovulation,-5);
+  const last=starts[starts.length-1];
+  if(last&&ovulation<=last)return null;
+  return {from:last&&from<=last?addDays(last,1):from,peakFrom:addDays(ovulation,-2),peakTo:addDays(ovulation,-1),ovulation};
+}
+function fertilityDay(ds,fertility){
+  if(!fertility||ds<fertility.from||ds>fertility.ovulation)return "";
+  if(ds===fertility.ovulation)return "ovulation";
+  return ds>=fertility.peakFrom&&ds<=fertility.peakTo?"peak":"window";
 }
 function saveManualPeriodForecast(){
   const input=document.querySelector("#manualPeriodForecastDate"),ds=input?.value||"";
@@ -5797,6 +5828,7 @@ function renderWeightChart(){
 function renderPeriodForecastSettings(){
   const forecast=periodForecast(),notice=document.querySelector("#periodForecastNotice");
   const jump=document.querySelector("#jumpPeriodForecast"),manualInput=document.querySelector("#manualPeriodForecastDate");
+  document.querySelector("#showFertilityForecast").checked=state.settings.showFertilityForecast!==false;
   if(manualInput&&document.activeElement!==manualInput)manualInput.value=state.settings.periodManualForecastDate||"";
   if(jump){jump.hidden=!forecast;jump.onclick=()=>{if(forecast){shownMonth=startMonth(parseDate(forecast.date));setView("monthView");}};}
   if(notice){
@@ -5815,16 +5847,27 @@ function renderPeriodForecastSettings(){
 function renderMonth(){
   buildFilter();const y=shownMonth.getFullYear(),m=shownMonth.getMonth(),filter=document.querySelector("#monthFilter").value||"all";document.querySelector("#monthLabel").textContent=shownMonth.toLocaleDateString("de-DE",{month:"long",year:"numeric"});const first=new Date(y,m,1),shift=(first.getDay()+6)%7,start=new Date(y,m,1-shift),entries=monthEntries(),cal=document.querySelector("#calendar");cal.innerHTML="";
   const forecast=periodForecast();
+  const enabled=state.settings.showFertilityForecast!==false;
+  const fertility=enabled?fertilityForecast(forecast,confirmedPeriodStarts(),addDays):null;
+  const legend=document.querySelector("#fertilityLegend"),note=document.querySelector("#fertilityCalendarNote");
+  legend.hidden=!enabled||!fertility;
+  note.hidden=!enabled;
+  note.textContent=fertility?"Nur Kalenderschätzung: Eisprung etwa 14 Tage vor der erwarteten Periode. Er kann abweichen oder ausbleiben. Nicht zur Verhütung.": "Keine Fruchtbarkeitsschätzung ohne aktuelle Periodenprognose oder bei übersprungenen Zyklen.";
   for(let i=0;i<42;i++){
     const d=new Date(start);d.setDate(start.getDate()+i);
     const ds=localDate(d),outside=d.getMonth()!==m;
     const all=entries.filter(e=>e.date===ds),filtered=all.filter(e=>matchesFilter(e,filter));
     const period=all.some(e=>e.type==="period"),other=all.some(e=>!["period","weight"].includes(e.type));
     const predicted=!period&&!!forecast&&forecast.date===ds;
+    const fertile=!outside&&!period?fertilityDay(ds,fertility):"";
     const bowel=bowelRecorded(ds);
     const unmarked=!!state.bowelTrackingStart&&ds>=state.bowelTrackingStart&&ds<localDate()&&!bowel;
     const cell=document.createElement("div");
     cell.className="day"+(outside?" out":"")+(ds===localDate()?" today":"")+(!outside&&isFreeDay(ds)?" no-beer":"")+(filtered.length&&filter!=="all"?" filtered":"");
+    if(fertile){
+      cell.classList.add("fertile-"+fertile);
+      cell.title=({"window":"Voraussichtlich fruchtbar","peak":"Vermutlich besonders fruchtbar","ovulation":"Geschätzter Eisprung"})[fertile];
+    }
     cell.innerHTML=`<div class="day-num">${d.getDate()}</div><div class="day-count">${filtered.length?filtered.length+" Eintr.":""}</div><div class="day-dot-row">${period?'<i class="dot period" title="Periode eingetragen"></i>':""}${predicted?'<i class="dot period-forecast" title="Periodenbeginn voraussichtlich"></i>':""}${other?'<i class="dot entry"></i>':""}${bowel?'<i class="bowel-indicator recorded" title="Stuhlgang eingetragen">✓</i>':""}${unmarked?'<i class="bowel-indicator missing" title="Stuhlgang nicht dokumentiert">–</i>':""}</div>`;
     if(!outside){cell.tabIndex=0;cell.setAttribute("role","button");const open=()=>{selectedDate=ds;setView("todayView")};cell.onclick=open;cell.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}}
     cal.appendChild(cell);
@@ -6498,6 +6541,7 @@ document.querySelector("#waterQuickButton").onclick=()=>{
 };
 document.querySelector("#saveManualPeriodForecast").onclick=saveManualPeriodForecast;
 document.querySelector("#clearManualPeriodForecast").onclick=clearManualPeriodForecast;
+document.querySelector("#showFertilityForecast").onchange=e=>{state.settings.showFertilityForecast=e.target.checked;save();};
 document.querySelector("#fab").onclick=openTypeDialog;document.querySelector("#closeTypeDialog").onclick=()=>document.querySelector("#typeDialog").close();document.querySelectorAll("[data-type-choice]").forEach(b=>b.onclick=()=>openNewEntry(b.dataset.typeChoice));
 
 const entryPhotoInput=document.querySelector("#entryPhotoInput");
