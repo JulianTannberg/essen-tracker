@@ -697,6 +697,432 @@ db.blocks=Array.isArray(db.blocks)?db.blocks:[];db.menus=Array.isArray(db.menus)
   db.novemberMenuRevisionVersion=103;
   save();
 })();
+// Neue Standardrezepte ohne Änderung bestehender persönlicher Daten.
+(function installRecipeSelectionDecember2026(){
+ if(db.recipeSelectionDecember2026)return;
+ const specs=[
+  {
+    "id": "dez-2026-tofu-kartoffelbowl",
+    "name": "Kartoffel-Bowl mit Knuspertofu (vegan)",
+    "shortName": "Kartoffel-Bowl mit Knuspertofu (vegan)",
+    "method": "Airfryer · Dual Zone",
+    "ingredients": [
+      "Kartoffeln",
+      "Tofu",
+      "Zucchini",
+      "Gurken",
+      "Veganer Joghurt",
+      "Öl",
+      "Paprikapulver",
+      "Salz",
+      "Pfeffer"
+    ],
+    "source": "https://www.rewe.de/rezepte/bratkartoffel-bowl/",
+    "card": {
+      "subtitle": "Eigene Rezeptvariante · noch nicht persönlich getestet",
+      "servings": "2 Portionen",
+      "time": "35–45 Minuten",
+      "category": "Airfryer · Dual Zone",
+      "ingredients": [
+        {
+          "title": "Zutaten",
+          "items": [
+            "400 g Kartoffeln",
+            "250 g fester Tofu",
+            "1 kleine Zucchini",
+            "½ Gurke",
+            "120 g ungesüßter veganer Joghurt",
+            "2 TL Öl, mildes Paprikapulver, Salz, Pfeffer"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Zubereitung",
+          "steps": [
+            "Kartoffeln in kleine Würfel schneiden und mit 1 TL Öl würzen. In einem Korb bei 190 °C etwa 20–25 Minuten garen; zwischendurch schütteln.",
+            "Tofu trocken tupfen, würfeln und mit restlichem Öl und Gewürzen mischen. Im zweiten Korb bei 190 °C etwa 12–16 Minuten garen. Zucchinistücke in den letzten 8–10 Minuten zu den Kartoffeln geben.",
+            "SYNC verwenden, sofern am Gerät verfügbar; Gargrad beider Körbe kontrollieren. Gurke schneiden und Joghurt würzen. Alles getrennt oder als Bowl anrichten."
+          ]
+        }
+      ],
+      "notes": [
+        "Garzeiten sind Richtwerte, abhängig von Menge und Würfelgröße. Rohkost und Dressing können separat serviert werden."
+      ]
+    }
+  },
+  {
+    "id": "dez-2026-knuspertofu",
+    "name": "Paprika-Knuspertofu (vegan)",
+    "shortName": "Paprika-Knuspertofu (vegan)",
+    "method": "Airfryer",
+    "ingredients": [
+      "Tofu",
+      "Öl",
+      "Paprikapulver",
+      "Salz",
+      "Pfeffer",
+      "Mehl"
+    ],
+    "source": "https://www.rewe.de/rezepte/crunchy-tofu-heissluftfritteuse/",
+    "card": {
+      "subtitle": "Eigene Rezeptvariante · noch nicht persönlich getestet",
+      "servings": "2 Portionen",
+      "time": "20–25 Minuten",
+      "category": "Airfryer",
+      "ingredients": [
+        {
+          "title": "Zutaten",
+          "items": [
+            "300 g fester Tofu",
+            "1 TL Öl",
+            "1 EL Mehl",
+            "½ TL Paprikapulver, Salz, Pfeffer"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Zubereitung",
+          "steps": [
+            "Tofu trocknen und in Würfel schneiden. Mit Öl, Gewürzen und Mehl dünn ummanteln.",
+            "Locker im Korb verteilen und bei 190 °C etwa 12–16 Minuten garen. Nach der Hälfte schütteln und gegen Ende die Bräunung prüfen."
+          ]
+        }
+      ],
+      "notes": [
+        "Passt zu Kartoffeln, Reis, Wraps oder einem Dip."
+      ]
+    }
+  },
+  {
+    "id": "dez-2026-rosmarinkartoffeln",
+    "name": "Rosmarinkartoffeln (vegan)",
+    "shortName": "Rosmarinkartoffeln (vegan)",
+    "method": "Airfryer",
+    "ingredients": [
+      "Kartoffeln",
+      "Öl",
+      "Rosmarin",
+      "Salz"
+    ],
+    "source": "https://www.rewe.de/rezepte/rosmarin-kartoffeln-heissluftfritteuse/",
+    "card": {
+      "subtitle": "Eigene Rezeptvariante · noch nicht persönlich getestet",
+      "servings": "2 Portionen",
+      "time": "30–35 Minuten",
+      "category": "Airfryer",
+      "ingredients": [
+        {
+          "title": "Zutaten",
+          "items": [
+            "500 g Kartoffeln",
+            "2 TL Öl",
+            "1 TL Rosmarin, Salz"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Zubereitung",
+          "steps": [
+            "Kartoffeln waschen und in gleich große Spalten schneiden. Trocknen, mit Öl und Rosmarin mischen.",
+            "Bei 190 °C ungefähr 22–28 Minuten garen, mehrfach schütteln und mit einer Gabel auf weichen Kern prüfen."
+          ]
+        }
+      ],
+      "notes": [
+        "Bei größerer Menge in mehreren Durchgängen garen."
+      ]
+    }
+  },
+  {
+    "id": "dez-2026-pilze-airfryer",
+    "name": "Kräuterchampignons (vegan)",
+    "shortName": "Kräuterchampignons (vegan)",
+    "method": "Airfryer",
+    "ingredients": [
+      "Champignons",
+      "Öl",
+      "Petersilie",
+      "Salz",
+      "Pfeffer"
+    ],
+    "source": "https://www.rewe.de/rezepte/champignons-heissluftfritteuse/",
+    "card": {
+      "subtitle": "Eigene Rezeptvariante · noch nicht persönlich getestet",
+      "servings": "2 Portionen",
+      "time": "15–20 Minuten",
+      "category": "Airfryer",
+      "ingredients": [
+        {
+          "title": "Zutaten",
+          "items": [
+            "350 g Champignons",
+            "1 TL Öl",
+            "Petersilie, Salz, Pfeffer"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Zubereitung",
+          "steps": [
+            "Pilze putzen, große Exemplare halbieren und mit wenig Öl mischen.",
+            "Bei 180 °C etwa 10–14 Minuten garen. Zwischendurch schütteln und vor dem Servieren würzen."
+          ]
+        }
+      ],
+      "notes": [
+        "Als Beilage oder Bowl-Baustein geeignet."
+      ]
+    }
+  },
+  {
+    "id": "dez-2026-tofu-wraps",
+    "name": "Knuspertofu-Wraps mit Gurke (vegan)",
+    "shortName": "Knuspertofu-Wraps mit Gurke (vegan)",
+    "method": "Airfryer / kalte Küche",
+    "ingredients": [
+      "Wraps",
+      "Tofu",
+      "Gurken",
+      "Blattsalat",
+      "Veganer Joghurt",
+      "Öl",
+      "Paprikapulver",
+      "Salz"
+    ],
+    "source": "https://www.rewe.de/rezepte/wraps-vegan-raeuchertofu/",
+    "card": {
+      "subtitle": "Eigene Rezeptvariante · noch nicht persönlich getestet",
+      "servings": "2 Portionen",
+      "time": "25 Minuten",
+      "category": "Airfryer / kalte Küche",
+      "ingredients": [
+        {
+          "title": "Zutaten",
+          "items": [
+            "2 große vegane Wraps",
+            "250 g fester Tofu",
+            "½ Gurke",
+            "1 Handvoll Blattsalat",
+            "100 g ungesüßter veganer Joghurt",
+            "1 TL Öl, Paprikapulver, Salz"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Zubereitung",
+          "steps": [
+            "Tofu würfeln, würzen und mit Öl vermengen. Bei 190 °C im Airfryer etwa 12–16 Minuten garen; einmal schütteln.",
+            "Gurke und Salat vorbereiten, Joghurt würzen und Wraps damit bestreichen. Mit Tofu und Gemüse belegen und fest aufrollen."
+          ]
+        }
+      ],
+      "notes": [
+        "Wraps und Joghurt auf vegane Zutaten prüfen; Gemüse nach Wunsch gegart verwenden."
+      ]
+    }
+  },
+  {
+    "id": "dez-2026-pilz-pasta",
+    "name": "Spaghetti mit Pilz-Tomaten-Ragout (vegan)",
+    "shortName": "Spaghetti mit Pilz-Tomaten-Ragout (vegan)",
+    "method": "Topf / AMC",
+    "ingredients": [
+      "Spaghetti",
+      "Champignons",
+      "Zwiebeln",
+      "Passierte Tomaten",
+      "Tomatenmark",
+      "Öl",
+      "Oregano",
+      "Salz",
+      "Pfeffer"
+    ],
+    "source": "https://www.rewe.de/rezepte/linguine-pilz-bolognese/",
+    "card": {
+      "subtitle": "Eigene Rezeptvariante · noch nicht persönlich getestet",
+      "servings": "2 Portionen",
+      "time": "30–35 Minuten",
+      "category": "Topf / AMC",
+      "ingredients": [
+        {
+          "title": "Zutaten",
+          "items": [
+            "180 g eifreie Spaghetti",
+            "300 g Champignons",
+            "1 kleine Zwiebel",
+            "300 ml passierte Tomaten",
+            "1 EL Tomatenmark",
+            "1 TL Öl, Oregano, Salz, Pfeffer"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Zubereitung",
+          "steps": [
+            "Nudeln nach Packung kochen. Pilze fein schneiden, Zwiebel würfeln.",
+            "Zwiebel und Pilze im Topf mit wenig Öl anbraten, Tomatenmark einrühren. Passierte Tomaten ergänzen und 12–15 Minuten leise köcheln. Mit den Nudeln servieren."
+          ]
+        }
+      ],
+      "notes": [
+        "Bei Bedarf Tofu als zusätzliche Eiweißbeilage ergänzen. AMC hier als normaler Topf, kein Druckprogramm."
+      ]
+    }
+  },
+  {
+    "id": "dez-2026-tofu-reis",
+    "name": "Tofu-Gyros mit Tomatenreis (vegan)",
+    "shortName": "Tofu-Gyros mit Tomatenreis (vegan)",
+    "method": "Pfanne / AMC",
+    "ingredients": [
+      "Tofu",
+      "Reis",
+      "Passierte Tomaten",
+      "Paprikapulver",
+      "Oregano",
+      "Öl",
+      "Salz",
+      "Pfeffer"
+    ],
+    "source": "https://www.rewe.de/rezepte/raeuchertofu-gyros-tomaten-reis/",
+    "card": {
+      "subtitle": "Eigene Rezeptvariante · noch nicht persönlich getestet",
+      "servings": "2 Portionen",
+      "time": "30 Minuten",
+      "category": "Pfanne / AMC",
+      "ingredients": [
+        {
+          "title": "Zutaten",
+          "items": [
+            "250 g Tofu, gern geräuchert",
+            "150 g Reis",
+            "150 ml passierte Tomaten",
+            "2 TL Öl",
+            "Paprikapulver, Oregano, Salz, Pfeffer"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Zubereitung",
+          "steps": [
+            "Reis nach Packung kochen. Passierte Tomaten separat erhitzen und unter den fertigen Reis heben.",
+            "Tofu in Streifen schneiden, mit Gewürzen und Öl mischen und in einer Pfanne rundum goldbraun braten. Zum Reis servieren."
+          ]
+        }
+      ],
+      "notes": [
+        "Gemeinsame Reisgrundlage lässt sich mit getrennt zubereiteten Eiweißbeilagen kombinieren."
+      ]
+    }
+  },
+  {
+    "id": "dez-2026-lachs-airfryer",
+    "name": "Lachsfilet mit Kräuterkartoffeln",
+    "shortName": "Lachsfilet mit Kräuterkartoffeln",
+    "method": "Airfryer · Dual Zone",
+    "ingredients": [
+      "Lachs",
+      "Kartoffeln",
+      "Öl",
+      "Petersilie",
+      "Salz",
+      "Pfeffer"
+    ],
+    "source": null,
+    "card": {
+      "subtitle": "Eigene Rezeptvariante · noch nicht persönlich getestet",
+      "servings": "2 Portionen",
+      "time": "30–40 Minuten",
+      "category": "Airfryer · Dual Zone",
+      "ingredients": [
+        {
+          "title": "Zutaten",
+          "items": [
+            "2 aufgetaute Lachsfilets à 125–150 g",
+            "450 g Kartoffeln",
+            "2 TL Öl",
+            "Petersilie, Salz, Pfeffer"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Zubereitung",
+          "steps": [
+            "Kartoffeln würfeln und mit Öl und Salz mischen. Bei 190 °C etwa 22–28 Minuten garen, zwischendurch schütteln.",
+            "Lachs trocken tupfen, würzen und mit der Hautseite nach unten in den zweiten Korb legen. Bei 180 °C je nach Dicke etwa 10–15 Minuten garen; Kerntemperatur prüfen (mindestens 63 °C).",
+            "SYNC für gleichzeitiges Ende nutzen, wenn verfügbar. Mit Petersilie servieren."
+          ]
+        }
+      ],
+      "notes": [
+        "Garzeiten sind Richtwerte. Bei veganer Parallelzubereitung getrennte Körbe und Utensilien verwenden."
+      ]
+    }
+  },
+  {
+    "id": "dez-2026-garnelen-reis",
+    "name": "Garnelen-Zucchini-Reis",
+    "shortName": "Garnelen-Zucchini-Reis",
+    "method": "Topf / AMC / Pfanne",
+    "ingredients": [
+      "Garnelen",
+      "Zucchini",
+      "Reis",
+      "Öl",
+      "Petersilie",
+      "Salz",
+      "Pfeffer"
+    ],
+    "source": null,
+    "card": {
+      "subtitle": "Eigene Rezeptvariante · noch nicht persönlich getestet",
+      "servings": "2 Portionen",
+      "time": "25–30 Minuten",
+      "category": "Topf / AMC / Pfanne",
+      "ingredients": [
+        {
+          "title": "Zutaten",
+          "items": [
+            "250 g rohe, aufgetaute geschälte Garnelen",
+            "150 g Reis",
+            "1 Zucchini",
+            "2 TL Öl",
+            "Petersilie, Salz, Pfeffer"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Zubereitung",
+          "steps": [
+            "Reis nach Packung garen. Zucchini klein schneiden und in wenig Öl anbraten.",
+            "Garnelen separat in der heißen Pfanne vollständig durchgaren, bis sie innen undurchsichtig sind. Gemüse und Reis vermengen, Garnelen auflegen und würzen."
+          ]
+        }
+      ],
+      "notes": [
+        "AMC als normalen Topf nutzen. Für eine vegane Portion Garnelen separat lassen."
+      ]
+    }
+  }
+];
+ for(const spec of specs){
+  if(db.recipes.some(r=>r.id===spec.id||nkey(r.name)===nkey(spec.name)))continue;
+  const {ingredients,...recipe}=spec;
+  const parts=ingredients.map(name=>db.blocks.find(b=>nkey(b.name)===nkey(name))?.id).filter(Boolean);
+  db.recipes.push({...recipe,parts:[...new Set(parts)],ratings:{},count:0,origin:"recipe-selection-december-2026"});
+ }
+ db.recipeSelectionDecember2026=true;
+ save();
+})();
 // Zwei Plätzchenrezepte aus den bereitgestellten Instagram-Screenshots.
 (function installDecemberCookieRecipesV1(){
  if(db.decemberCookieRecipesV1)return;
@@ -1537,6 +1963,334 @@ $("#deleteBlock").onclick=()=>{if(!editingBlock)return;const b=block(editingBloc
 const stars=arr=>{const x=Object.values(arr||{}).filter(v=>v>=1&&v<=5);return x.length?(x.reduce((a,b)=>a+b,0)/x.length):0};
 
 const recipeIdeas=[{"id":"reis-huhn","name":"Gebratener Reis mit Hühnerbrust, Ei und Gemüse","site":"Chefkoch","rating":"4,7","reviews":136,"parts":["Reis","Hähnchen","Eier","Möhren frisch","Champignons","Sojasoße","Erbsen"],"extras":"Paprika, Knoblauch und Würzung; für die Tochter vegane Variante ohne Ei und Fleisch","url":"https://www.chefkoch.de/rezepte/3716051562425483/Gebratener-Reis-mit-Huehnerbrust-Ei-und-Gemuese.html"},{"id":"vegan-curry","name":"Blitzschnelle vegane Curry-Reispfanne","site":"Chefkoch","rating":"4,8","reviews":24,"parts":["Reis","Champignons","Möhren frisch","Zwiebeln","Gemüsebrühe","Sojasoße","Erbsen"],"extras":"Currypaste, Currygewürze, ggf. Mais und Sojajoghurt","url":"https://www.chefkoch.de/rezepte/4076881637276599/Blitzschnelle-vegane-Curry-Reispfanne.html"},{"id":"huhn-pilz","name":"Hähnchen-Champignon-Pfanne","site":"Chefkoch","rating":"4,4","reviews":16,"parts":["Hähnchen","Champignons","Reis"],"extras":"Lauch und Original-Soßenzutaten; Hafersahne wäre unsere eigene Variante","url":"https://www.chefkoch.de/rezepte/1185031224502996/Haehnchen-Champignon-Pfanne.html"},{"id":"lachs-spinat","name":"Lachs, Spinat und Kartoffeln im Thermomix","site":"Rezeptwelt","rating":null,"reviews":null,"parts":["Lachs","Spinat","Kartoffeln"],"extras":"Kräuterfrischkäse, Senf, Zitrone, Stärke; ursprünglich für TM31, Gerät und Garzeiten vor Verwendung prüfen","url":"https://www.rezeptwelt.de/hauptgerichte-mit-fisch-meeresfruechten-rezepte/lachs-spinat-kartoffeln/mpwevt44-81360-160257-cfcd2-3lbwfa7w"}];
+recipeIdeas.push(...[
+  {
+    "id": "rewe-202612-wraps",
+    "name": "Wraps vegan mit krossem Räuchertofu",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Wraps",
+      "Tofu",
+      "Blattsalat"
+    ],
+    "extras": "Vegan · Pfanne · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/wraps-vegan-raeuchertofu/"
+  },
+  {
+    "id": "rewe-202612-burger",
+    "name": "Veganer Tofu-Burger mit Avocado",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Tofu",
+      "Avocado",
+      "Brötchen"
+    ],
+    "extras": "Vegan · Burger · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/veganer-tofu-burger-mit-avocado/"
+  },
+  {
+    "id": "rewe-202612-sticky",
+    "name": "Sticky Tofu mit Reis und Edamame",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Tofu",
+      "Reis",
+      "Edamame"
+    ],
+    "extras": "Vegan · Reisgericht · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/sticky-tofu-reis-edamame/"
+  },
+  {
+    "id": "rewe-202612-pilze",
+    "name": "Veganes Pilzragout mit Räuchertofu & Wildreis",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Champignons",
+      "Tofu",
+      "Reis"
+    ],
+    "extras": "Vegan · Topf · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/veganes-pilzragout-raeuchertofu-wildreis/"
+  },
+  {
+    "id": "rewe-202612-doener",
+    "name": "Tofu Döner",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Tofu",
+      "Gurken",
+      "Tomaten"
+    ],
+    "extras": "Vegan · Streetfood · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/tofu-doener/"
+  },
+  {
+    "id": "rewe-202612-gyros",
+    "name": "Räuchertofu-Gyros mit Tomaten-Reis",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Tofu",
+      "Reis",
+      "Tomaten"
+    ],
+    "extras": "Vegan · Pfanne · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/raeuchertofu-gyros-tomaten-reis/"
+  },
+  {
+    "id": "rewe-202612-dill",
+    "name": "Crispy Tofu mit Dillsoße",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Tofu",
+      "Dill"
+    ],
+    "extras": "Vegan · Dill optional separat anbieten · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/crispy-tofu-dill-sauce/"
+  },
+  {
+    "id": "rewe-202612-nuggets",
+    "name": "Tofu-Nuggets",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Tofu"
+    ],
+    "extras": "Vegan · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/tofu-nuggets/"
+  },
+  {
+    "id": "rewe-202612-kokos",
+    "name": "Kokos-Curry mit krossem Tofu",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Kokosmilch",
+      "Tofu"
+    ],
+    "extras": "Vegan · Kokos · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/kokos-curry-krosser-tofu/"
+  },
+  {
+    "id": "rewe-202612-rosmarin",
+    "name": "Rosmarin-Kartoffeln aus dem Airfryer",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Kartoffeln",
+      "Rosmarin"
+    ],
+    "extras": "Vegan · Airfryer · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/rosmarin-kartoffeln-heissluftfritteuse/"
+  },
+  {
+    "id": "rewe-202612-crunchy",
+    "name": "Crunchy Tofu aus dem Airfryer",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Tofu"
+    ],
+    "extras": "Vegan · Airfryer · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/crunchy-tofu-heissluftfritteuse/"
+  },
+  {
+    "id": "rewe-202612-champignons",
+    "name": "Champignons aus der Heißluftfritteuse",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Champignons"
+    ],
+    "extras": "Vegan · Airfryer · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/champignons-heissluftfritteuse/"
+  },
+  {
+    "id": "rewe-202612-bratkartoffeln",
+    "name": "Deftige vegane Bratkartoffeln",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Kartoffeln",
+      "Tofu"
+    ],
+    "extras": "Vegan · Pfanne · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/deftige-vegane-bratkartoffeln/"
+  },
+  {
+    "id": "rewe-202612-bolo",
+    "name": "Vegane Spaghetti Bolognese",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Spaghetti",
+      "Möhren frisch",
+      "Tomatenmark"
+    ],
+    "extras": "Vegan · Soja-Schnetzel · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/vegane-spaghetti-bolognese/"
+  },
+  {
+    "id": "rewe-202612-pilzbolo",
+    "name": "Linguine mit Pilz-Bolognese",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Champignons",
+      "Spaghetti"
+    ],
+    "extras": "Vegan · Nudeln · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/linguine-pilz-bolognese/"
+  },
+  {
+    "id": "rewe-202612-kartoffelbowl",
+    "name": "Bratkartoffel-Bowl",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Kartoffeln",
+      "Zucchini",
+      "Tomaten",
+      "Blattsalat"
+    ],
+    "extras": "Vegan · Eiweißbeilage ergänzen · Bausteine als Orientierung, vollständige Zutaten im Original.",
+    "url": "https://www.rewe.de/rezepte/bratkartoffel-bowl/"
+  },
+  {
+    "id": "rewe-202612-medbowl",
+    "name": "Mediterrane Bowl",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [],
+    "extras": "Vegan · Bowl · Zutaten im Original prüfen.",
+    "url": "https://www.rewe.de/rezepte/mediterrane-bowl/"
+  },
+  {
+    "id": "rewe-202612-proteinbowl",
+    "name": "Vegane Protein-Bowl",
+    "site": "REWE",
+    "rating": null,
+    "reviews": null,
+    "parts": [],
+    "extras": "Vegan · Bowl · Zutaten im Original prüfen.",
+    "url": "https://www.rewe.de/rezepte/vegane-protein-bowl/"
+  },
+  {
+    "id": "ideen-202612-amc-lachs",
+    "name": "Gebratenes Lachsfilet",
+    "site": "AMC Cook & Go",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Lachs"
+    ],
+    "extras": "AMC · vollständige Anleitung in der Hersteller-App · Bausteine als Orientierung.",
+    "url": "https://recipes.cookandgo.amc.info/de-de/gebratenes-lachsfilet"
+  },
+  {
+    "id": "ideen-202612-amc-risotto",
+    "name": "Gebratenes Lachsfilet auf buntem Risotto",
+    "site": "AMC Cook & Go",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Lachs",
+      "Reis"
+    ],
+    "extras": "AMC · vollständige Anleitung in der Hersteller-App · Bausteine als Orientierung.",
+    "url": "https://recipes.cookandgo.amc.info/de-de/gebratenes-lachsfilet-auf-buntem-risotto/"
+  },
+  {
+    "id": "ideen-202612-amc-kartoffelsalat",
+    "name": "Kartoffelsalat mit Nussöl",
+    "site": "AMC Cook & Go",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Kartoffeln"
+    ],
+    "extras": "AMC · vollständige Anleitung in der Hersteller-App · Bausteine als Orientierung.",
+    "url": "https://recipes.cookandgo.amc.info/de-de/kartoffelsalat-mit-nussoel/"
+  },
+  {
+    "id": "ideen-202612-tm-tomate",
+    "name": "Tomatensoße vegan",
+    "site": "Thermomix Rezeptwelt",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Passierte Tomaten"
+    ],
+    "extras": "Vegan · Thermomix · Modell und Mengen im Original prüfen · Bausteine als Orientierung.",
+    "url": "https://www.rezeptwelt.de/saucendipsbrotaufstriche-rezepte/tomatensosse-vegan/03hdjw8i-e537f-025316-4a364-ty2ctmmy"
+  },
+  {
+    "id": "ideen-202612-tm-suppe",
+    "name": "Vegane Kartoffelsuppe",
+    "site": "Thermomix Rezeptwelt",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Kartoffeln",
+      "Möhren frisch",
+      "Sellerie",
+      "Porree"
+    ],
+    "extras": "Vegan · Thermomix · Modell und Mengen im Original prüfen · Bausteine als Orientierung.",
+    "url": "https://www.rezeptwelt.de/suppen-rezepte/vegane-kartoffelsuppe/xtcl78nl-840b8-054236-cfcd2-ytplrrqm"
+  },
+  {
+    "id": "ideen-202612-tm-bolo",
+    "name": "Mediterrane Bolognese mit Karotten",
+    "site": "Thermomix Rezeptwelt",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Tofu",
+      "Möhren frisch",
+      "Zucchini",
+      "Aubergine"
+    ],
+    "extras": "Vegan · Thermomix · Modell und Mengen im Original prüfen · Bausteine als Orientierung.",
+    "url": "https://www.rezeptwelt.de/hauptgerichte-mit-gemuese-rezepte/mediterrane-bolognese-sosse-mit-karotten-frisch-und-vegan/lteht06z-6330c-720648-4a364-cbyixw76"
+  },
+  {
+    "id": "ideen-202612-tm-quinoa",
+    "name": "Tomatensuppe mit Quinoa",
+    "site": "Thermomix Rezeptwelt",
+    "rating": null,
+    "reviews": null,
+    "parts": [
+      "Quinoa",
+      "Tomaten"
+    ],
+    "extras": "Vegan · Thermomix · Modell und Mengen im Original prüfen · Bausteine als Orientierung.",
+    "url": "https://www.rezeptwelt.de/suppen-rezepte/tomatensuppe-mit-quinoa-vegan/0lz9tym5-8c0e2-426891-cfcd2-ksd1xmwl"
+  }
+]);
 function renderIdeas(){
   const box=$("#recipeIdeas");
   if(!box)return;
