@@ -1999,6 +1999,18 @@ db.blocks=Array.isArray(db.blocks)?db.blocks:[];db.menus=Array.isArray(db.menus)
  db.printableRecipesDecember2026=true;
  save();
 })();
+// Standardbilder für neue und bereits lokal vorhandene Rezeptkarten; eigene Fotos bleiben unverändert.
+(function attachDecemberRecipePhotosV1(){
+ const ids=new Set(["dez-2026-tofu-kartoffelbowl","dez-2026-knuspertofu","dez-2026-rosmarinkartoffeln","dez-2026-pilze-airfryer","dez-2026-tofu-wraps","dez-2026-pilz-pasta","dez-2026-tofu-reis","dez-2026-lachs-airfryer","dez-2026-garnelen-reis"]);
+ let changed=false;
+ for(const recipe of db.recipes){
+  if(!ids.has(recipe.id)||!recipe.card||recipe.card.image)continue;
+  recipe.card.image="./assets/recipe-"+recipe.id+".webp";
+  recipe.card.imageCredit="KI-generiertes Beispielbild";
+  changed=true;
+ }
+ if(changed)save();
+})();
 // Zwei Plätzchenrezepte aus den bereitgestellten Instagram-Screenshots.
 (function installDecemberCookieRecipesV1(){
  if(db.decemberCookieRecipesV1)return;
