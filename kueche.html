@@ -2001,7 +2001,7 @@ db.blocks=Array.isArray(db.blocks)?db.blocks:[];db.menus=Array.isArray(db.menus)
 })();
 // Standardbilder für neue und bereits lokal vorhandene Rezeptkarten; eigene Fotos bleiben unverändert.
 (function attachDecemberRecipePhotosV1(){
- const ids=new Set(["dez-2026-tofu-kartoffelbowl","dez-2026-knuspertofu","dez-2026-rosmarinkartoffeln","dez-2026-pilze-airfryer","dez-2026-tofu-wraps","dez-2026-pilz-pasta","dez-2026-tofu-reis","dez-2026-lachs-airfryer","dez-2026-garnelen-reis"]);
+ const ids=new Set(["dez-2026-tofu-kartoffelbowl","dez-2026-knuspertofu","dez-2026-rosmarinkartoffeln","dez-2026-pilze-airfryer","dez-2026-tofu-wraps","dez-2026-pilz-pasta","dez-2026-tofu-reis","dez-2026-lachs-airfryer","dez-2026-garnelen-reis","dez-2026-print-burger","dez-2026-print-sticky","dez-2026-print-pilze","dez-2026-print-doener","dez-2026-print-dill","dez-2026-print-nuggets","dez-2026-print-kokos","dez-2026-print-bratkartoffeln","dez-2026-print-bolo"]);
  let changed=false;
  for(const recipe of db.recipes){
   if(!ids.has(recipe.id)||!recipe.card||recipe.card.image)continue;
