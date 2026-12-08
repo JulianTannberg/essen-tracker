@@ -2569,6 +2569,7 @@ function closeDialog(sel){$(sel).close();}
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeDialog("#"+b.dataset.close)));
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id===view));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===view));render();window.scrollTo(0,0);}));
 function render(){
+ ensureCompleteDishMenusV1();
  const tasks=[["Woche",renderWeek],["Wochenvorschläge",renderWeekIdeas],["Bausteine",renderBlocks],["Kochbuch",renderMenus],["Ideen",renderIdeas],["Einkauf",renderShopping],["Angebote",renderOfferNotes],["Bilder",applyPhotos]];
  for(const [section,fn] of tasks){
    try{fn()}catch(err){
@@ -2651,13 +2652,15 @@ function showPlanPicture(img,date,p,menu){
  if(!p?.name)return;
  const diary=findDiaryMenuPhoto(date,p.name)||(menu?findDiaryMenuPhoto(null,p.name):"");
  if(diary){img.src=diary;img.style.display="block";return;}
- if(!menu)return;
- const example=menu?.card?.image;
- if(typeof example==="string"&&/^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(example)){
+ if(!menu||menu.photoSig&&menu.photoSig!==menuSignature(menu.parts)||menuSignature(p.parts)!==menuSignature(menu.parts))return;
+ const recipe=exactRecipeForMenu(menu);
+ const example=menu?.card?.image||recipe?.card?.image;
+ if(validRecipeImage(example)){
   img.src=example;img.style.display="block";
-  img.addEventListener("error",()=>{if(img.src===example)img.style.display="none";},{once:true});
+  img.addEventListener("error",()=>{if(img.getAttribute("src")===example)img.style.display="none";},{once:true});
  }
- getImage("menu:"+menu.id).then(url=>{
+ getImage("menu:"+menu.id).then(async url=>{
+  if(!url&&recipe)url=await getImage("recipe:"+recipe.id);
   if(img.isConnected&&url){img.src=url;img.style.display="block";}
  });
 }
@@ -3186,17 +3189,38 @@ function renderIdeas(){
     '<div class="card"><h3>'+esc(r.name)+'</h3><p class="muted">'+esc(r.site)+(r.rating?' · '+esc(r.rating)+' / 5 ★ ('+r.reviews+' Bewertungen)':' · Bewertung nicht verifiziert')+'</p><p class="small"><strong>Bausteine:</strong> '+esc(r.parts.join(", "))+'</p><p class="muted">'+esc(r.extras)+'</p><a class="btn alt tiny" target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'" style="text-decoration:none;color:#334e3c">Originalrezept lesen</a></div>'
   ).join("");
 }
-function menuCover(m){
- const image=m.card?.image;
- if(typeof image!=="string"||!/^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(image)){
-  return pict({name:m.name,id:"menu:"+m.id,noPhoto:!!m.photoSig&&m.photoSig!==menuSignature(m.parts)});
+// Vollständige Gerichte sind zusätzlich Menüs, einzelne Bausteine bleiben Einzelrezepte.
+const completeDishIdsV1=new Set(["hf-sesam-suesskartoffelbowl","hf-miso-auberginenbowl","hf-cheesy-spinach-melt","hf-skandi-seelachs","hf-teriyaki-rindburger","dez-2026-tofu-kartoffelbowl","dez-2026-tofu-wraps","dez-2026-pilz-pasta","dez-2026-tofu-reis","dez-2026-lachs-airfryer","dez-2026-garnelen-reis","dez-2026-print-burger","dez-2026-print-sticky","dez-2026-print-pilze","dez-2026-print-doener","dez-2026-print-dill","dez-2026-print-kokos","dez-2026-print-bratkartoffeln","dez-2026-print-bolo","dez-2026-print-medbowl","dez-2026-print-proteinbowl","dez-2026-print-amc-risotto","dez-2026-print-tm-suppe","dez-2026-print-tm-bolo","dez-2026-print-tm-quinoa"]);
+function ensureCompleteDishMenusV1(){
+ let changed=false;
+ for(const r of db.recipes){
+  if(!completeDishIdsV1.has(r.id)||!r.card||!Array.isArray(r.parts)||!r.parts.length)continue;
+  if(db.menus.some(m=>m.id==="dish-"+r.id||nkey(m.name)===nkey(r.name)||(m.recipeIds?.length===1&&m.recipeIds[0]===r.id)))continue;
+  db.menus.push({id:"dish-"+r.id,name:r.name,recipeIds:[r.id],parts:[...r.parts],ratings:{},count:0,status:"confirmed",origin:"complete-recipe-menu-v1",recipe:"",sourceLinks:r.source?[{label:"Rezeptidee",url:r.source}]:[]});
+  changed=true;
  }
- const photoTag=(!m.photoSig||m.photoSig===menuSignature(m.parts))
-  ?'<img data-photo="menu:'+esc(m.id)+'" alt="Eigenes Menüfoto">':"";
- return '<span class="foodicon" aria-label="Beispielfoto zum Menü">'+emoji(m.name)+
-  '<img data-example-photo="1" src="'+esc(image)+'" alt="Beispielfoto" loading="lazy" style="display:block">'+photoTag+'</span>';
+ if(changed)save();
+}
+function exactRecipeForMenu(m){
+ if(!m||m.recipeIds?.length!==1||m.photoSig&&m.photoSig!==menuSignature(m.parts))return null;
+ const r=db.recipes.find(r=>r.id===m.recipeIds[0]);
+ return r&&menuSignature(r.parts)===menuSignature(m.parts)?r:null;
+}
+function exactMenuForRecipe(r){return db.menus.find(m=>exactRecipeForMenu(m)?.id===r.id);}
+function validRecipeImage(url){return typeof url==="string"&&(/^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(url)||/^\.\/assets\/recipe-[a-z0-9-]+\.webp$/.test(url));}
+function cardCover(name,key,image,allowPhoto=true){
+ const example=validRecipeImage(image)?'<img data-example-photo="1" src="'+esc(image)+'" alt="Beispielfoto" loading="lazy" style="display:block">':"";
+ const personal=allowPhoto?'<img data-photo="'+esc(key)+'" alt="">':"";
+ return '<span class="foodicon" aria-label="Gerichtsfoto">'+emoji(name)+example+personal+'</span>';
+}
+function recipeCover(r){const m=exactMenuForRecipe(r);return cardCover(r.name,"recipe:"+r.id,r.card?.image||m?.card?.image);}
+function menuCover(m){
+ const recipe=exactRecipeForMenu(m);
+ const valid=!m.photoSig||m.photoSig===menuSignature(m.parts);
+ return cardCover(m.name,"menu:"+m.id,valid?(m.card?.image||recipe?.card?.image):null,valid);
 }
 function renderMenus(){
+ ensureCompleteDishMenusV1();
  const sort=$("#menuSort").value;
  const cmp=(a,b)=>sort==="count"?(b.count||0)-(a.count||0):
    sort==="rated"?stars(b.ratings)-stars(a.ratings):
@@ -3204,7 +3228,7 @@ function renderMenus(){
    a.name.localeCompare(b.name,"de");
  const rs=[...db.recipes].sort(cmp);
  $("#recipeList").innerHTML='<div class="card">'+rs.map(r=>'<div class="recipe-entry">'+
-  '<span class="foodicon">'+emoji(r.name)+'</span>'+
+  recipeCover(r)+
   '<div class="entrymain"><b>'+esc(r.name)+'</b><small>'+esc(r.method||"")+' · '+esc(r.card?.time||"")+' · '+(r.count||0)+'× gekocht</small></div>'+
   '<button class="btn alt tiny" data-recipecard="'+esc(r.id)+'">Ansehen</button></div>').join("")+'</div>';
  $("#recipeList").querySelectorAll("[data-recipecard]").forEach(b=>b.onclick=()=>{location.href="./rezeptkarte.html?recipe="+encodeURIComponent(b.dataset.recipecard);});
@@ -3216,7 +3240,8 @@ function renderMenus(){
   '<button class="btn alt tiny" data-menu="'+esc(m.id)+'">Ansehen</button></div>').join("")||
   '<div class="card empty">Noch keine gespeicherten Menüs.</div>';
  $("#menuList").querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{location.href="./rezeptkarte.html?menu="+encodeURIComponent(b.dataset.menu);});
- $("#menuList").querySelectorAll("[data-example-photo]").forEach(img=>img.addEventListener("error",()=>{img.style.display="none";},{once:true}));
+ document.querySelectorAll("#recipeList [data-example-photo], #menuList [data-example-photo]").forEach(img=>img.addEventListener("error",()=>{img.style.display="none";},{once:true}));
+ applyPhotos();
 }
 $("#menuSort").onchange=renderMenus;
 function editMenu(key){
@@ -3479,16 +3504,25 @@ function getImage(key){if(photoCache.has(key))return Promise.resolve(photoCache.
 async function applyPhotos(){
  document.querySelectorAll("img[data-photo]").forEach(async el=>{
   const key=el.dataset.photo;
-  const photo=await getImage(key);
+  let photo=await getImage(key);
   if(!el.isConnected)return;
-  if(photo){el.src=photo;el.style.display="block";return;}
-  if(key?.startsWith("menu:")){
-   const m=db.menus.find(x=>x.id===key.slice(5));
-   const existing=m?findDiaryMenuPhoto(null,m.name):"";
-   if(existing){el.src=existing;el.style.display="block";}
+  if(!photo&&key?.startsWith("recipe:")){
+   const recipe=db.recipes.find(r=>r.id===key.slice(7));
+   const menu=recipe&&exactMenuForRecipe(recipe);
+   if(menu)photo=await getImage("menu:"+menu.id);
   }
+  if(!photo&&key?.startsWith("menu:")){
+   const m=db.menus.find(x=>x.id===key.slice(5));
+   if(m&&(!m.photoSig||m.photoSig===menuSignature(m.parts))){
+    photo=findDiaryMenuPhoto(null,m.name)||"";
+    const recipe=exactRecipeForMenu(m);
+    if(!photo&&recipe)photo=await getImage("recipe:"+recipe.id);
+   }
+  }
+  if(el.isConnected&&photo){el.src=photo;el.style.display="block";}
  });
 }
+
 render();
 })();
 </script>
