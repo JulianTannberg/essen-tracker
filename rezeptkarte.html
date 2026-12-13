@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-memyo-page="recipe">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f9f7ee"><title>Rezeptkarte · Mein Kochbuch</title>
+<meta name="theme-color" content="#f9f7ee">
+<script src="./memyo-theme.js?v=1"></script><title>Rezeptkarte · Mein Kochbuch</title>
 <style>
 :root{--dark:#2c4936;--sage:#758c70;--paper:#fcfaf2;--pale:#eef2e7;--line:#cbd5c5;--ink:#303d33;--gold:#d2bd7e}
 *{box-sizing:border-box}
@@ -106,6 +107,7 @@ li::marker{color:var(--sage);font-weight:800}
  .notice{margin-top:9px;padding:6px 11px;font-size:10px}
 }
 </style>
+<link rel="stylesheet" href="./memyo-theme.css?v=1">
 </head>
 <body>
 <div class="toolbar"><a href="./kueche.html">← Zurück zum Kochbuch</a><span class="hint">Fotokärtchen für die Wochenübersicht oder vollständiges Rezept drucken</span><button id="photoCardSave" type="button">Fotokärtchen 10 × 15 mit QR speichern</button><button id="print" type="button">A4-Rezept drucken / PDF</button><small id="photoCardStatus" role="status" aria-live="polite"></small></div>
