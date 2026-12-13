@@ -132,13 +132,13 @@ const qs=new URLSearchParams(location.search);
 const tools=window.MemyoRecipeCards;
 const standard=qs.get("standard")||"";
 let menuKey=qs.get("menu"),recipeKey=qs.get("recipe"),planKey=qs.get("plan"),publicOnly=false;
-let db={};try{db=JSON.parse(localStorage.getItem("essenTracker.kitchen.v1")||"{}");}catch(e){}
+let db={};try{const data=JSON.parse(localStorage.getItem("essenTracker.kitchen.v1")||"{}");if(data&&typeof data==="object")db=data;}catch(e){}
 const explicit=/^(recipe|menu):([a-z0-9-]+)$/.exec(standard);
 if(standard){
  if(explicit){menuKey=explicit[1]==="menu"?explicit[2]:null;recipeKey=explicit[1]==="recipe"?explicit[2]:null;planKey=null;}
  else{menuKey=recipeKey=planKey=null;}
  db=tools.catalog;publicOnly=true;
-}else if(!planKey&&((recipeKey&&!(db.recipes||[]).some(x=>x.id===recipeKey)&&tools.catalog.recipes.some(x=>x.id===recipeKey))||(menuKey&&!(db.menus||[]).some(x=>x.id===menuKey)&&tools.catalog.menus.some(x=>x.id===menuKey)))){
+}else if(!planKey&&((recipeKey&&!(Array.isArray(db.recipes)?db.recipes:[]).some(x=>x.id===recipeKey)&&tools.catalog.recipes.some(x=>x.id===recipeKey))||(menuKey&&!(Array.isArray(db.menus)?db.menus:[]).some(x=>x.id===menuKey)&&tools.catalog.menus.some(x=>x.id===menuKey)))){
  db=tools.catalog;publicOnly=true;
 }
 const el=id=>document.getElementById(id);
@@ -446,7 +446,6 @@ function localPhoto(key){
  });
 }
 const photoReady=(async()=>{
- const sources=[];
  if(!publicOnly){
   for(const key of [photoKey,fallbackPhotoKey].filter(Boolean)){
    const src=await localPhoto(key);
