@@ -124,7 +124,7 @@ li::marker{color:var(--sage);font-weight:800}
 </div></main>
 <script src="./qrcode.min.js"></script>
 <script src="./memyo-recipe-catalog.js?v=1"></script>
-<script src="./memyo-recipe-cards.js?v=1"></script>
+<script src="./memyo-recipe-cards.js?v=2"></script>
 <script>
 (function(){
 "use strict";
@@ -203,7 +203,8 @@ if(!name){
 const partsSig=v=>JSON.stringify([...(v||[])].sort());
 const exactSingleRecipe=(!r&&found.length===1&&photoMenu?.recipeIds?.length===1&&(!photoMenu.photoSig||photoMenu.photoSig===partsSig(photoMenu.parts))&&partsSig(photoMenu.parts)===partsSig(found[0].parts))?found[0]:null;
 const exactMenuForRecipe=r?menus.find(x=>x.recipeIds?.length===1&&x.recipeIds[0]===r.id&&(!x.photoSig||x.photoSig===partsSig(x.parts))&&partsSig(x.parts)===partsSig(r.parts)):null;
-const photoCard=(r?(r.card?.image?r.card:exactMenuForRecipe?.card):((m||photoMenu)?.card?.image?(m||photoMenu).card:exactSingleRecipe?.card))||{};
+let photoCard=(r?(r.card?.image?r.card:exactMenuForRecipe?.card):((m||photoMenu)?.card?.image?(m||photoMenu).card:exactSingleRecipe?.card))||{};
+if(!photoCard.image){const generated=tools.generatedImage(db,r?"recipe":"menu",r||m||photoMenu);if(generated)photoCard={...photoCard,image:generated,imageCredit:"KI-Beispielfoto"};}
 const fallbackPhotoKey=exactSingleRecipe?"recipe:"+exactSingleRecipe.id:exactMenuForRecipe?"menu:"+exactMenuForRecipe.id:"";
 const sampleUrl=(typeof photoCard.image==="string"&&(/^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(photoCard.image)||/^\.\/assets\/recipe-[a-z0-9-]+\.webp$/.test(photoCard.image)))
  ?photoCard.image:"";
