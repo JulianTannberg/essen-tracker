@@ -78,11 +78,16 @@ async function spritePhoto(id){
 }
 const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
 function crc32(bytes){let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
-async function zip(files){
+async function zip(files,onProgress=()=>{},isCancelled=()=>false){
  if(files.length>65535)throw Error("Zu viele Dateien");
  const enc=new TextEncoder(),locals=[],centrals=[];let offset=0,centralSize=0;
- for(const f of files){
-  const n=enc.encode(f.name),bytes=new Uint8Array(await f.blob.arrayBuffer()),size=bytes.length,crc=crc32(bytes);
+ for(const [i,f] of files.entries()){
+  if(isCancelled())throw Error("Abgebrochen");
+  onProgress(i+1,files.length);
+  await new Promise(resolve=>setTimeout(resolve,0));
+  let timer;let buffer;
+  try{buffer=await Promise.race([f.blob.arrayBuffer(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Datei nicht lesbar: "+f.name)),15000)})]);}finally{clearTimeout(timer);}
+  const n=enc.encode(f.name),bytes=new Uint8Array(buffer),size=bytes.length,crc=crc32(bytes);
   if(n.length>65535||offset+size+30+n.length>0xffffffff)throw Error("ZIP zu groß");
   const l=new Uint8Array(30+n.length),v=new DataView(l.buffer);
   v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,0x21,true);v.setUint32(14,crc,true);v.setUint32(18,size,true);v.setUint32(22,size,true);v.setUint16(26,n.length,true);l.set(n,30);
