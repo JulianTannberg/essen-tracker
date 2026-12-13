@@ -1,7 +1,9 @@
-const CACHE="essen-tracker-pages-v117";
-const VERSION="117";
+const CACHE="essen-tracker-pages-v118";
+const VERSION="118";
 const INDEX_KEY=`./index.html?v=${VERSION}`;
 const ASSETS=[
+  "./memyo-theme.css?v=1",
+  "./memyo-theme.js?v=1",
   "./manifest.webmanifest",
   `./voice-entry.js?v=${VERSION}`,
   "./icon.svg",
