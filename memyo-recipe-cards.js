@@ -25,6 +25,19 @@ function standardId(db,kind,entry){
  }
  return "";
 }
+// Generated food photos v1; referenced only for matching standard recipes.
+const generatedRecipeIds=new Set(["curry-veg-kokos","rosenkohl-tk","linsensuppe-mild","kartoffel-gemuese-pfanne","fertiger-dip","dez-2026-print-medbowl","dez-2026-print-proteinbowl","dez-2026-print-amc-risotto","dez-2026-print-amc-kartoffelsalat","dez-2026-print-tm-tomate","dez-2026-print-tm-suppe","dez-2026-print-tm-bolo","dez-2026-print-tm-quinoa","muerbeteig-universal-ohne-kuehlen","knoblauch-chili-erdnuesse-airfryer"]);
+function generatedImage(db,kind,entry){
+ const id=standardId(db,kind,entry);
+ if(kind==="recipe"&&generatedRecipeIds.has(id))return "./assets/recipe-"+id+".webp";
+ if(kind==="menu"){
+  if(id==="classic-schnitzel-kroketten-gurkensalat")return "./assets/recipe-"+id+".webp";
+  const m=catalog.menus.find(x=>x.id===id);
+  const rid=m?.recipeIds?.length===1?m.recipeIds[0]:"";
+  if(generatedRecipeIds.has(rid))return "./assets/recipe-"+rid+".webp";
+ }
+ return "";
+}
 function qrTarget(db,kind,entry,explicitStandard=""){
  const id=explicitStandard||standardId(db,kind,entry);
  const u=new URL(base);u.search="";
@@ -152,5 +165,5 @@ function importTransfer(db,input,newId,cats){
  }
  return {db:next,added,skipped,conflicts};
 }
-window.MemyoRecipeCards={catalog,preview,standardId,qrTarget,loadImage,spritePhoto,crc32,zip,download,safeName,transfer,importTransfer};
+window.MemyoRecipeCards={catalog,preview,standardId,generatedImage,qrTarget,loadImage,spritePhoto,crc32,zip,download,safeName,transfer,importTransfer};
 })();
