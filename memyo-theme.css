@@ -103,3 +103,52 @@
   :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #weightTodayCard .weight-reminder{color:var(--memyo-warn-ink)!important}
   :root[data-memyo-theme="petrol"][data-memyo-page="kitchen"] .app-bottom-nav a.active{background:var(--memyo-active);color:var(--memyo-on-active)}
 }
+
+/* Preview feedback 13.12: highest-specificity legacy light surfaces.
+   Screen only; no changes to artwork, canvas, layout or print. */
+@media screen{
+  :root[data-memyo-theme="petrol"]:not([data-memyo-page="recipe"]),
+  :root[data-memyo-theme="petrol"]:not([data-memyo-page="recipe"]) body{
+    background:var(--memyo-bg)!important;color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] main{
+    background-color:transparent!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard{
+    background:var(--memyo-card)!important;border-color:var(--memyo-line)!important;color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard :is(h3,.wellbeing-label,.wellbeing-item){
+    color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard .wellbeing-item{background:transparent!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard :is(.wellbeing-streak,.wellbeing-empty),
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard .wellbeing-item.done .wellbeing-label{
+    color:var(--memyo-muted)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard .wellbeing-check{
+    background:var(--memyo-control)!important;border-color:var(--memyo-control-line)!important;color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard .wellbeing-item.done .wellbeing-check{
+    background:var(--memyo-active)!important;border-color:var(--memyo-active)!important;color:var(--memyo-on-active)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky{
+    background:var(--memyo-control)!important;color:var(--memyo-ink)!important;
+    box-shadow:0 10px 24px var(--memyo-shadow)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky::before{
+    background:var(--memyo-gold)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky #stickyTitle{color:var(--memyo-active)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky #dailyQuote{color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky #thoughtTapHint{color:var(--memyo-muted)!important;opacity:1!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #thoughtDetails{background:var(--memyo-card)!important;color:var(--memyo-ink)!important;border-color:var(--memyo-line)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #thoughtDetailsText{color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #moonChip{
+    background:var(--memyo-card)!important;border-color:var(--memyo-line)!important;color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #moonChip #moonPhaseName{color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #moonChip #moonSignName,
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #todayActualDate,
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] .section-title small{color:var(--memyo-muted)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] .section-title h2{color:var(--memyo-ink)!important}
+}
