@@ -26,7 +26,7 @@ function standardId(db,kind,entry){
  return "";
 }
 // Generated food photos v1; referenced only for matching standard recipes.
-const generatedRecipeIds=new Set(["curry-veg-kokos","rosenkohl-tk","linsensuppe-mild","kartoffel-gemuese-pfanne","fertiger-dip","dez-2026-print-medbowl","dez-2026-print-proteinbowl","dez-2026-print-amc-risotto","dez-2026-print-amc-kartoffelsalat","dez-2026-print-tm-tomate","dez-2026-print-tm-suppe","dez-2026-print-tm-bolo","dez-2026-print-tm-quinoa","muerbeteig-universal-ohne-kuehlen","knoblauch-chili-erdnuesse-airfryer"]);
+const generatedRecipeIds=new Set(["curry-veg-kokos","rosenkohl-tk","linsensuppe-mild","kartoffel-gemuese-pfanne","fertiger-dip","dez-2026-print-medbowl","dez-2026-print-proteinbowl","dez-2026-print-amc-risotto","dez-2026-print-amc-kartoffelsalat","dez-2026-print-tm-tomate","dez-2026-print-tm-suppe","dez-2026-print-tm-bolo","dez-2026-print-tm-quinoa","muerbeteig-universal-ohne-kuehlen","knoblauch-chili-erdnuesse-airfryer","tk-schnitzel-airfryer","tk-kroketten-airfryer","gurkensalat-suess-sauer","reis-beilage","rumpsteak-pfanne","pellkartoffeln","bratwurst-getrennt","lachs-airfryer-einzeln","riesengarnelen-pfanne-einzeln","dez-2026-print-amc-lachs"]);
 function generatedImage(db,kind,entry){
  const id=standardId(db,kind,entry);
  if(kind==="recipe"&&generatedRecipeIds.has(id))return "./assets/recipe-"+id+".webp";
