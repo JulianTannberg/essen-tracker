@@ -38,6 +38,7 @@
     --memyo-red-line:#A16C70;
     --memyo-purple-ink:#D7BFEF;
     --memyo-purple-bg:#352D42;
+    --memyo-purple-peak:#4E3B61;
     --memyo-purple-line:#8976A1;
     --memyo-green-ink:#B4D3B0;
     --memyo-green-bg:#293D35;
@@ -95,8 +96,9 @@
   }
   :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.entry-hydration-line,#thoughtDetailsCategory,#thoughtDetailsSpecial){color:var(--memyo-muted)!important}
   :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-window:not(.no-beer),.day.fertile-ovulation:not(.no-beer),.fertile-key){background-color:var(--memyo-purple-bg)!important;border-color:var(--memyo-purple-line)!important}
-  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-peak:not(.no-beer),.fertile-key.peak){background-color:var(--memyo-purple-bg)!important;border-color:var(--memyo-purple-ink)!important}
-  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-window .day-num,.day.fertile-ovulation .day-num,.day.fertile-peak .day-num,.fertile-key-star,.day.fertile-ovulation::after){color:var(--memyo-purple-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-peak:not(.no-beer),.fertile-key.peak){background-color:var(--memyo-purple-peak)!important;border-color:var(--memyo-purple-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-window .day-num,.day.fertile-ovulation .day-num,.day.fertile-peak .day-num,.fertile-key-star ){color:var(--memyo-purple-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] .day.fertile-ovulation::after{color:var(--memyo-purple-ink)!important}
   :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #weightTodayCard.weight-pending{background:var(--memyo-warn-bg)!important;border-color:var(--memyo-warn-line)!important}
   :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #weightTodayCard .weight-reminder{color:var(--memyo-warn-ink)!important}
   :root[data-memyo-theme="petrol"][data-memyo-page="kitchen"] .app-bottom-nav a.active{background:var(--memyo-active);color:var(--memyo-on-active)}
