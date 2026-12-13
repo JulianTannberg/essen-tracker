@@ -2367,6 +2367,69 @@ db.blocks=Array.isArray(db.blocks)?db.blocks:[];db.menus=Array.isArray(db.menus)
  db.universalCookieDoughV1=true;
  save();
 })();
+// Einzelrezept: Knoblauch-Chili-Erdnüsse aus dem Airfryer.
+(function installGarlicChiliPeanutsV1(){
+ if(db.garlicChiliPeanutsV1)return;
+ const spec={
+  "id": "knoblauch-chili-erdnuesse-airfryer",
+  "name": "Knusprige Knoblauch-Chili-Erdnüsse",
+  "shortName": "Knoblauch-Chili-Erdnüsse",
+  "method": "Airfryer",
+  "card": {
+    "subtitle": "Asiatisch inspiriert · dünne, würzige Knusperkruste",
+    "servings": "1 Ansatz (200 g Erdnüsse)",
+    "time": "15–20 Minuten Röstzeit + Abkühlen",
+    "category": "Snack · Airfryer",
+    "ingredients": [
+      {
+        "title": "Erdnüsse und Gewürzkruste",
+        "items": [
+          "200 g ungeröstete Erdnusskerne mit roter Haut",
+          "2 TL neutrales Öl",
+          "2 TL Speisestärke",
+          "1 TL Zucker",
+          "1 TL Knoblauchpulver",
+          "1 TL Paprikapulver",
+          "½ TL Zwiebelpulver",
+          "½ TL Salz",
+          "Chili nach Geschmack",
+          "2 TL Wasser"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "Gewürzkruste vorbereiten",
+        "steps": [
+          "Wasser, Öl, Stärke und Gewürze vermischen.",
+          "Erdnüsse darin wenden, bis sie vollständig dünn überzogen sind."
+        ]
+      },
+      {
+        "title": "Im Airfryer rösten",
+        "steps": [
+          "Bei 150 °C etwa 15–20 Minuten rösten, zwischendurch mehrfach durchschütteln. Gegen Ende regelmäßig prüfen, damit die Gewürze nicht verbrennen und die Erdnüsse vollständig durchgeröstet sind.",
+          "Vollständig auskühlen lassen. Dabei wird die Kruste knuspriger."
+        ]
+      }
+    ],
+    "notes": [
+      "Experimentelles, noch nicht erprobtes Rezept. Zuerst eine halbe Portion (100 g Erdnüsse, alle übrigen Mengen halbieren) testen.",
+      "Ungeschälte Erdnusskerne ohne äußere Schale werden im Asia-Shop auch als Red Skin Peanuts angeboten."
+    ]
+  }
+};
+ if(!db.recipes.some(r=>r.id===spec.id||nkey(r.name)===nkey(spec.name))){
+  const parts=[["Erdnüsse","Obst & Snacks"],["Öl","Kochzutaten & Soßen"],["Speisestärke","Vorrat & Backen"],["Zucker","Vorrat & Backen"],["Knoblauchpulver","Kräuter & Gewürze"],["Paprikapulver","Kräuter & Gewürze"],["Zwiebelpulver","Kräuter & Gewürze"],["Salz","Kräuter & Gewürze"],["Chili","Kräuter & Gewürze"]].map(([name,category])=>{
+   let b=db.blocks.find(row=>nkey(row.name)===nkey(name));
+   if(!b){b={id:id(),name,category,store:"Offen",stock:"unbekannt",pantry:"normal",note:"",pinned:false,lastUsed:0,origin:"garlic-chili-peanuts-2026"};db.blocks.push(b);}
+   return b.id;
+  });
+  db.recipes.push({...spec,parts:[...new Set(parts)],ratings:{},count:0,origin:"garlic-chili-peanuts-2026"});
+ }
+ db.garlicChiliPeanutsV1=true;
+ save();
+})();
 function weekCart(){const k=iso(focus);if(!db.shopWeeks[k])db.shopWeeks[k]={status:{},manual:[]};return db.shopWeeks[k];}
 function menuSignature(parts){return JSON.stringify([...(Array.isArray(parts)?parts:[])].sort());}
 let view="week",focus=weekStart(new Date()),planEditing="",planParts=[],planManualParts=[],planRecipeIds=[],menuParts=[],editingBlock="",editingMenu="",ratings={},menuPhotoFile=null,blockPhotoFile=null;
