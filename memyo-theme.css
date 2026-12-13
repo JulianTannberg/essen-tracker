@@ -76,3 +76,28 @@
   :root[data-memyo-theme="petrol"][data-memyo-page="recipe"] .toolbar button{background:var(--memyo-active);color:var(--memyo-on-active)}
   :root[data-memyo-theme="petrol"][data-memyo-page="recipe"] .toolbar #photoCardSave{background:var(--memyo-control);color:var(--memyo-ink);border-color:var(--memyo-control-line)}
 }
+
+/* Legacy cascade: scoped overrides for late, high-specificity UI rules only. */
+@media screen{
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"]{
+    --bg:var(--memyo-bg)!important;--paper:var(--memyo-secondary)!important;--card:var(--memyo-card)!important;
+    --ink:var(--memyo-ink)!important;--muted:var(--memyo-muted)!important;--line:var(--memyo-line)!important;--soft:var(--memyo-control)!important;
+    --accent:var(--memyo-gold)!important;--accent-dark:var(--memyo-active)!important;--accent-soft:var(--memyo-control)!important;
+    --sage:var(--memyo-gold)!important;--sage-soft:var(--memyo-secondary)!important;--cream-card:var(--memyo-card)!important;
+    --cream-card-2:var(--memyo-secondary)!important;--cream-border:var(--memyo-line)!important;
+    --period:var(--memyo-red-ink)!important;--period-soft:var(--memyo-red-bg)!important;--beer:var(--memyo-green-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.settings-card,.planner-card,.summary-card>div,.entry-card,.weight-card,.achievement-card,.pattern-card,.filter-card,.quick-btn,.review-panel,.herb-card,.entry-hydration-wrap){
+    background-color:var(--memyo-card)!important;border-color:var(--memyo-line)!important;color:var(--memyo-ink)
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.type-btn,.icon-btn,.secondary-btn,.file-label,.print-filter-option,.period-forecast-tools button,.period-manual button){
+    background-color:var(--memyo-control)!important;color:var(--memyo-ink)!important;border-color:var(--memyo-control-line)!important
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.entry-hydration-line,#thoughtDetailsCategory,#thoughtDetailsSpecial){color:var(--memyo-muted)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-window:not(.no-beer),.day.fertile-ovulation:not(.no-beer),.fertile-key){background-color:var(--memyo-purple-bg)!important;border-color:var(--memyo-purple-line)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-peak:not(.no-beer),.fertile-key.peak){background-color:var(--memyo-purple-bg)!important;border-color:var(--memyo-purple-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-window .day-num,.day.fertile-ovulation .day-num,.day.fertile-peak .day-num,.fertile-key-star,.day.fertile-ovulation::after){color:var(--memyo-purple-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #weightTodayCard.weight-pending{background:var(--memyo-warn-bg)!important;border-color:var(--memyo-warn-line)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #weightTodayCard .weight-reminder{color:var(--memyo-warn-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="kitchen"] .app-bottom-nav a.active{background:var(--memyo-active);color:var(--memyo-on-active)}
+}
