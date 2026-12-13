@@ -3715,7 +3715,7 @@ body{padding-bottom:78px!important}
 #weightTodayCard .weight-reminder{color:var(--memyo-ink,#785b30);font-size:.81rem;font-weight:650;margin-top:8px;line-height:1.35}
 #weightTodayCard .weight-reminder[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="./memyo-theme.css?v=1">
+<link rel="stylesheet" href="./memyo-theme.css?v=2">
 </head>
 <body data-app-build="85">
   <header class="topbar">
@@ -6696,7 +6696,7 @@ document.querySelector("#saveCalendarSettings").onclick=()=>{const c=state.setti
 window.addEventListener("resize",()=>{if(document.querySelector("#monthView")?.classList.contains("active"))renderWeightChart();renderMoon()});
 
 async function initServiceWorker(){
-  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=118",{updateViaCache:"none"});await reg.update()}catch(e){}
+  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=119",{updateViaCache:"none"});await reg.update()}catch(e){}
 }
 async function requestPersistentStorage(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
 document.querySelector("#dailySticky")?.addEventListener("click",toggleDailyThought);
