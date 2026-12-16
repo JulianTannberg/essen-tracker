@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-memyo-page="recipe">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f9f7ee"><title>Rezeptkarte · Mein Kochbuch</title>
+<meta name="theme-color" content="#f9f7ee">
+<script src="./memyo-theme.js?v=1"></script><title>Rezeptkarte · Mein Kochbuch</title>
 <style>
 :root{--dark:#2c4936;--sage:#758c70;--paper:#fcfaf2;--pale:#eef2e7;--line:#cbd5c5;--ink:#303d33;--gold:#d2bd7e}
 *{box-sizing:border-box}
@@ -106,6 +107,7 @@ li::marker{color:var(--sage);font-weight:800}
  .notice{margin-top:9px;padding:6px 11px;font-size:10px}
 }
 </style>
+<link rel="stylesheet" href="./memyo-theme.css?v=2">
 </head>
 <body>
 <div class="toolbar"><a href="./kueche.html">← Zurück zum Kochbuch</a><span class="hint">Fotokärtchen für die Wochenübersicht oder vollständiges Rezept drucken</span><button id="photoCardSave" type="button">Fotokärtchen 10 × 15 mit QR speichern</button><button id="print" type="button">A4-Rezept drucken / PDF</button><small id="photoCardStatus" role="status" aria-live="polite"></small></div>
@@ -121,12 +123,24 @@ li::marker{color:var(--sage);font-weight:800}
  <aside class="notice" id="notice" hidden></aside><div class="sources" id="recipeSources" style="margin:14px 4px;font-size:12px;color:var(--sage)"></div>
 </div></main>
 <script src="./qrcode.min.js"></script>
+<script src="./memyo-recipe-catalog.js?v=1"></script>
+<script src="./memyo-recipe-cards.js?v=4"></script>
 <script>
 (function(){
 "use strict";
 const qs=new URLSearchParams(location.search);
-const menuKey=qs.get("menu"),recipeKey=qs.get("recipe"),planKey=qs.get("plan");
-let db={};try{db=JSON.parse(localStorage.getItem("essenTracker.kitchen.v1")||"{}");}catch(e){}
+const tools=window.MemyoRecipeCards;
+const standard=qs.get("standard")||"";
+let menuKey=qs.get("menu"),recipeKey=qs.get("recipe"),planKey=qs.get("plan"),publicOnly=false;
+let db={};try{const data=JSON.parse(localStorage.getItem("essenTracker.kitchen.v1")||"{}");if(data&&typeof data==="object")db=data;}catch(e){}
+const explicit=/^(recipe|menu):([a-z0-9-]+)$/.exec(standard);
+if(standard){
+ if(explicit){menuKey=explicit[1]==="menu"?explicit[2]:null;recipeKey=explicit[1]==="recipe"?explicit[2]:null;planKey=null;}
+ else{menuKey=recipeKey=planKey=null;}
+ db=tools.catalog;publicOnly=true;
+}else if(!planKey&&((recipeKey&&!(Array.isArray(db.recipes)?db.recipes:[]).some(x=>x.id===recipeKey)&&tools.catalog.recipes.some(x=>x.id===recipeKey))||(menuKey&&!(Array.isArray(db.menus)?db.menus:[]).some(x=>x.id===menuKey)&&tools.catalog.menus.some(x=>x.id===menuKey)))){
+ db=tools.catalog;publicOnly=true;
+}
 const el=id=>document.getElementById(id);
 const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const list=items=>"<ul>"+items.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
@@ -183,19 +197,21 @@ function displayRecipePhoto(src,example=false,sourceUrl="",credit=""){
  }
 }
 if(!name){
- el("content").innerHTML='<p class="error">Dieses Rezept wurde auf diesem Gerät nicht gefunden. Öffne es zuerst aus dem Kochbuch.</p>';
+ el("content").innerHTML='<p class="error">Dieses persönliche Rezept ist auf diesem Gerät nicht vorhanden. Öffne das Kochbuch und importiere die mit dem ZIP-Export bereitgestellte Rezepttransfer-Datei. Standardrezepte sind ohne Import abrufbar.</p>';
  el("print").disabled=true;el("photoCardSave").disabled=true;return;
 }
 const partsSig=v=>JSON.stringify([...(v||[])].sort());
 const exactSingleRecipe=(!r&&found.length===1&&photoMenu?.recipeIds?.length===1&&(!photoMenu.photoSig||photoMenu.photoSig===partsSig(photoMenu.parts))&&partsSig(photoMenu.parts)===partsSig(found[0].parts))?found[0]:null;
 const exactMenuForRecipe=r?menus.find(x=>x.recipeIds?.length===1&&x.recipeIds[0]===r.id&&(!x.photoSig||x.photoSig===partsSig(x.parts))&&partsSig(x.parts)===partsSig(r.parts)):null;
-const photoCard=(r?(r.card?.image?r.card:exactMenuForRecipe?.card):((m||photoMenu)?.card?.image?(m||photoMenu).card:exactSingleRecipe?.card))||{};
+let photoCard=(r?(r.card?.image?r.card:exactMenuForRecipe?.card):((m||photoMenu)?.card?.image?(m||photoMenu).card:exactSingleRecipe?.card))||{};
+if(!photoCard.image){const generated=tools.generatedImage(db,r?"recipe":"menu",r||m||photoMenu);if(generated)photoCard={...photoCard,image:generated,imageCredit:"KI-Beispielfoto"};}
 const fallbackPhotoKey=exactSingleRecipe?"recipe:"+exactSingleRecipe.id:exactMenuForRecipe?"menu:"+exactMenuForRecipe.id:"";
 const sampleUrl=(typeof photoCard.image==="string"&&(/^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(photoCard.image)||/^\.\/assets\/recipe-[a-z0-9-]+\.webp$/.test(photoCard.image)))
  ?photoCard.image:"";
 let card;
 if(r)card=r.card||{};
 else if((m?.card?.sections||photoMenu?.card?.sections)?.length)card=(m||photoMenu).card;
+else if(exactSingleRecipe)card=exactSingleRecipe.card||{};
 else if(found.length){
  const groups=[],sections=[],notes=[];
  for(const recipe of found){
@@ -268,37 +284,35 @@ function wrapPhotoText(g,text,x,y,maxWidth,lineHeight,maxLines){
 function loadPhotoForCard(){
  // Bei persönlichen Fotos wird die geladene Objekt-URL übernommen.
  // Fremde Beispielfotos nur mit CORS verwenden, sonst keine Canvas-Freigabe.
- const src=el("photo").getAttribute("src");
- if(!src||el("photo").style.display==="none")return Promise.resolve(null);
- return new Promise(resolve=>{
-   const img=new Image();
-   if(/^https?:/i.test(src))img.crossOrigin="anonymous";
-   img.onload=()=>resolve(img);
-   img.onerror=()=>resolve(null);
-   img.src=src;
- });
+ return photoReady;
 }
-function personalRecipeUrl(){
- // Rezepte ändern sich im Wochenplan; feste Rezept-/Menükennung hat deshalb Vorrang.
- const u=new URL("./rezeptkarte.html",location.href);
- u.search="";
- if(r)u.searchParams.set("recipe",r.id);
- else if(m)u.searchParams.set("menu",m.id);
- else if(photoMenu)u.searchParams.set("menu",photoMenu.id);
- else if(planKey)u.searchParams.set("plan",planKey);
- else throw Error("QR-Rezeptkennung fehlt");
- return u.href;
+const targetKind=r?"recipe":m||photoMenu?"menu":"";
+const targetEntry=r||m||photoMenu;
+const targetStandard=publicOnly?(targetEntry?.id||""):tools.standardId(db,targetKind,targetEntry);
+function qrInfo(){
+ if(!targetKind)throw Error("Bitte dieses Tagesgericht zuerst als festes Menü speichern.");
+ return tools.qrTarget(db,targetKind,targetEntry,targetStandard);
 }
-function recipeQrCanvas(){
+function recipeQrCanvas(info){
  if(typeof QRCode!=="function")throw Error("QR-Bibliothek nicht geladen");
  const holder=document.createElement("div");
- new QRCode(holder,{text:personalRecipeUrl(),width:320,height:320,
-  colorDark:"#193b28",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+ new QRCode(holder,{text:info.url,width:320,height:320,colorDark:"#193b28",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
  const qr=holder.querySelector("canvas");
  if(!qr)throw Error("QR-Code nicht gezeichnet");
  return qr;
 }
-function photoCardCanvas(photo,qr){
+function prepLines(){
+ const sourceId=targetStandard&&targetKind==="recipe"?targetStandard:targetStandard&&exactSingleRecipe?exactSingleRecipe.id:"";
+ if(sourceId==="tk-schnitzel-airfryer")return ["TK-Schnitzel mit Abstand in den Korb legen.","AIR FRY: 180 °C, ca. 20 Min. (Erfahrungswert); zwischendurch wenden.","Packungsangaben beachten; innen vollständig durchgaren."];
+ if(sourceId==="tk-kroketten-airfryer")return ["Gefrorene Kroketten locker in den Korb legen.","AIR FRY: 200 °C, ca. 12 Min.; nach 6–7 Min. schütteln.","Ab 10 Min. Bräunung prüfen; Packungsangaben beachten."];
+ if(sourceId==="dez-2026-tofu-kartoffelbowl")return ["Kartoffelwürfel würzen: Korb 1, 190 °C, 20–25 Min.; schütteln.","Tofu würfeln und würzen: Korb 2, 190 °C, 12–16 Min.","Zucchini zu den Kartoffeln in den letzten 8–10 Min. SYNC ggf. nutzen.","Gurke schneiden, Joghurt würzen und alles anrichten; Gargrad prüfen."];
+ const multi=found.length>1;
+ return sections.flatMap(sec=>{
+  const list=Array.isArray(sec.steps)?sec.steps:sec.text?String(sec.text).split(/\n+/):[];
+  return list.map((v,i)=>(multi&&i===0?String(sec.title||"")+": ":"")+String(v).trim()).filter(v=>v&&!/^(?:Noch keine|Zubereitung noch nicht hinterlegt)/i.test(v));
+ });
+}
+function photoCardCanvas(photo,qr,info,warnings){
  const cv=document.createElement("canvas");
  cv.width=PHOTO_CARD_WIDTH;cv.height=PHOTO_CARD_HEIGHT;
  const g=cv.getContext("2d");if(!g)throw Error("Kein Bildexport");
@@ -329,7 +343,12 @@ function photoCardCanvas(photo,qr){
  g.fillStyle="#fff";drawRounded(g,fx,894,246,246,14);g.fill();
  g.drawImage(qr,fx+16,910,214,214);
  g.fillStyle=green;g.font="bold 29px system-ui,sans-serif";
- g.fillText("Rezept scannen",fx+265,1010);
+ g.fillText("Rezept scannen",fx+265,995);
+ g.font="23px system-ui,sans-serif";
+ if(info.preview){g.fillStyle="#a34539";g.fillText("TEST · nicht bestellen",fx+265,1030);}
+ if(!info.standard){g.fillStyle=muted;g.fillText("Privat · Rezeptimport nötig",fx+265,info.preview?1060:1030);}
+ if(photo&&photoIsExample){g.fillStyle=muted;g.font="21px system-ui,sans-serif";g.fillText("Beispielfoto",fx+10,884);}
+
  const x=750,w=975;
  let titleLines,titleSize=62;
  for(;titleSize>=38;titleSize-=2){g.font="bold "+titleSize+"px Georgia,serif";titleLines=wrap(name,w);if(titleLines.length<=3)break;}
@@ -344,23 +363,32 @@ function photoCardCanvas(photo,qr){
  y+=49;g.font="bold 32px system-ui,sans-serif";g.fillStyle=green;g.fillText("Dafür brauchst du",x,y);y+=43;
  const items=(groups||[]).flatMap(group=>Array.isArray(group.items)?group.items:[]).map(v=>String(v).trim()).filter(Boolean);
  const available=1142-y;
- let chosen=null;
- for(let size=33;size>=19&&!chosen;size--){
-  g.font=size+"px system-ui,sans-serif";
-  for(const cols of [1,2]){
-   const gap=34,cw=(w-(cols-1)*gap)/cols,lh=Math.ceil(size*1.24),space=Math.ceil(size*.12);
-   const blocks=items.map(item=>wrap(item,cw-27));
-   const columns=[[]];let height=0,ok=true;
-   for(const lines of blocks){
-    const need=lines.length*lh+space;
-    if(height+need>available&&columns[columns.length-1].length){if(columns.length===cols){ok=false;break;}columns.push([]);height=0;}
-    if(need>available){ok=false;break;}
-    columns[columns.length-1].push(lines);height+=need;
+ const prep=prepLines();
+ if(!prep.length)warnings.push("Zubereitung fehlt.");
+ if(!groups.length||items.some(x=>/Noch keine Zutaten/.test(x)))warnings.push("Zutaten fehlen.");
+ function ingredientsFit(limit,minSize){
+  for(let size=33;size>=minSize;size--){
+   g.font=size+"px system-ui,sans-serif";
+   for(const cols of [1,2]){
+    const gap=34,cw=(w-(cols-1)*gap)/cols,lh=Math.ceil(size*1.24),space=Math.ceil(size*.12);
+    const blocks=items.map(item=>wrap(item,cw-27));
+    const columns=[[]],heights=[0];let ok=true;
+    for(const lines of blocks){
+     const need=lines.length*lh+space;
+     if(heights.at(-1)+need>limit&&columns.at(-1).length){if(columns.length===cols){ok=false;break;}columns.push([]);heights.push(0);}
+     if(need>limit){ok=false;break;}
+     columns.at(-1).push(lines);heights[heights.length-1]+=need;
+    }
+    if(ok)return {size,lh,space,cw,gap,columns,height:Math.max(...heights)};
    }
-   if(ok){chosen={size,lh,space,cw,gap,columns};break;}
   }
+  return null;
  }
+ let chosen=null;
+ if(prep.length){for(const reserve of [350,290,220,150]){chosen=ingredientsFit(available-reserve,24);if(chosen)break;}}
+ if(!chosen)chosen=ingredientsFit(available,24)||ingredientsFit(available,19);
  if(!chosen)throw Error("Alle Zutaten passen nicht lesbar auf 10 × 15 cm. Bitte A4-Rezept verwenden.");
+ if(chosen.size<24)warnings.push("Zutaten sehr klein – Druck prüfen.");
  g.font=chosen.size+"px system-ui,sans-serif";g.fillStyle=green;
  chosen.columns.forEach((column,i)=>{
   let yy=y;const xx=x+i*(chosen.cw+chosen.gap);
@@ -371,6 +399,30 @@ function photoCardCanvas(photo,qr){
    yy+=chosen.space;
   });
  });
+ if(prep.length){
+  const py=y+chosen.height+24,limit=1134-py-55;
+  let plan=null;
+  for(let size=29;size>=23;size--){
+   g.font=size+"px system-ui,sans-serif";
+   const lh=Math.ceil(size*1.25),gap=5,rows=prep.map(t=>wrap(t,w-28));
+   const height=rows.reduce((n,r)=>n+r.length*lh+gap,0);
+   if(height<=limit){plan={size,lh,gap,rows,partial:false};break;}
+  }
+  if(!plan&&limit>55){
+   const size=25,lh=32,gap=5;g.font=size+"px system-ui,sans-serif";
+   const rows=[];let h=0;
+   for(const line of prep){const row=wrap(line,w-28),n=row.length*lh+gap;if(h+n>limit-30)break;rows.push(row);h+=n;}
+   if(rows.length)plan={size,lh,gap,rows,partial:true};
+  }
+  if(plan){
+   g.strokeStyle="#c9d6c2";g.beginPath();g.moveTo(x,py-15);g.lineTo(x+w,py-15);g.stroke();
+   g.fillStyle=green;g.font="bold 29px system-ui,sans-serif";
+   g.fillText(plan.partial?"Kurz-Zubereitung · Auszug":"Kurz-Zubereitung",x,py+13);
+   let yy=py+52;g.font=plan.size+"px system-ui,sans-serif";g.fillStyle="#344938";
+   plan.rows.forEach((row,i)=>{g.fillText((i+1)+".",x,yy);row.forEach(line=>{g.fillText(line,x+28,yy);yy+=plan.lh});yy+=plan.gap});
+   if(plan.partial){g.font="23px system-ui,sans-serif";g.fillStyle=muted;g.fillText("Vollständige Zubereitung per QR-Code.",x,Math.min(1140,yy+3));warnings.push("Kurz-Zubereitung gekürzt; vollständig per QR.");}
+  }else warnings.push("Keine Kurz-Zubereitung platzierbar; vollständige Anleitung per QR.");
+ }
  return cv;
 }
 function fileNameForPhotoCard(){
@@ -378,53 +430,61 @@ function fileNameForPhotoCard(){
  .replace(/ß/g,"ss").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,65);
  return "Fotokarte-"+(base||"Rezept")+".jpg";
 }
-function downloadPhotoCanvas(cv){
- return new Promise((resolve,reject)=>{
-  cv.toBlob(blob=>{
-   if(!blob){reject(Error("JPG konnte nicht erzeugt werden"));return;}
-   const href=URL.createObjectURL(blob),a=document.createElement("a");
-   a.href=href;a.download=fileNameForPhotoCard();
-   document.body.appendChild(a);a.click();a.remove();
-   setTimeout(()=>URL.revokeObjectURL(href),30000);
-   resolve();
-  },"image/jpeg",.93);
+function photoBlob(cv){return new Promise((resolve,reject)=>cv.toBlob(blob=>blob?resolve(blob):reject(Error("JPG konnte nicht erzeugt werden")),"image/jpeg",.93))}
+let photoIsExample=false;
+function localPhoto(key){
+ if(publicOnly||!key)return Promise.resolve("");
+ return new Promise(resolve=>{
+  let finished=false;let database;
+  const done=v=>{if(finished)return;finished=true;clearTimeout(timer);if(database)database.close();resolve(v)};
+  const timer=setTimeout(()=>done(""),4000);
+  try{
+   const q=indexedDB.open("essenTracker.kitchen.images",1);
+   q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains("photos"))q.result.createObjectStore("photos")};
+   q.onerror=q.onblocked=()=>done("");
+   q.onsuccess=()=>{database=q.result;if(finished){database.close();return;}try{const read=database.transaction("photos","readonly").objectStore("photos").get(key);read.onsuccess=()=>done(read.result instanceof Blob?URL.createObjectURL(read.result):"");read.onerror=()=>done("");}catch(e){done("")}};
+  }catch(e){done("")}
  });
 }
+const photoReady=(async()=>{
+ if(!publicOnly){
+  for(const key of [photoKey,fallbackPhotoKey].filter(Boolean)){
+   const src=await localPhoto(key);
+   if(src){const img=await tools.loadImage(src);if(img){displayRecipePhoto(src);return img;}URL.revokeObjectURL(src);}
+  }
+  const diary=diaryMenuPhoto(planKey||"",name);if(diary){const img=await tools.loadImage(diary);if(img){displayRecipePhoto(diary);return img;}}
+ }
+ if(sampleUrl){const img=await tools.loadImage(sampleUrl);if(img){photoIsExample=true;displayRecipePhoto(sampleUrl,true,photoCard.imageSourceUrl,photoCard.imageCredit);return img;}}
+ const spriteId=r?.id||exactSingleRecipe?.id;
+ if(spriteId){
+  const img=await tools.spritePhoto(spriteId);
+  if(img){photoIsExample=true;displayRecipePhoto(img.src,true,"","Vorhandenes Lebensmittelmotiv");return img;}
+ }
+ return null;
+})().catch(()=>null);
+async function exportPhotoCard(){
+ const warnings=[],info=qrInfo(),image=await loadPhotoForCard(),qr=recipeQrCanvas(info);
+ if(!info.standard)warnings.push("Privates Rezept: auf dem Zielgerät vorher Rezepttransfer importieren.");
+ if(!image)warnings.push("Foto fehlt oder konnte nicht exportiert werden.");
+ let blob;
+ try{blob=await photoBlob(photoCardCanvas(image,qr,info,warnings));}
+ catch(e){if(!image||!["SecurityError","InvalidStateError"].includes(e?.name))throw e;warnings.push("Bild nicht exportierbar.");blob=await photoBlob(photoCardCanvas(null,qr,info,warnings));}
+ return {blob,filename:fileNameForPhotoCard(),warnings:[...new Set(warnings)],standard:info.standard,preview:info.preview,url:info.url};
+}
+window.MemyoExportPhotoCard=exportPhotoCard;
 photoCardButton.addEventListener("click",async()=>{
  photoCardButton.disabled=true;photoCardStatus.textContent="Fotokärtchen wird vorbereitet …";
  try{
-  const image=await loadPhotoForCard();
-  const qr=recipeQrCanvas();
-  let withoutPhoto=!image;
-  try{await downloadPhotoCanvas(photoCardCanvas(image,qr));}
-  catch(e){
-   if(!image)throw e;
-   withoutPhoto=true;
-   await downloadPhotoCanvas(photoCardCanvas(null,qr));
-  }
-  photoCardStatus.textContent=withoutPhoto
-   ?"Fotokärtchen mit QR-Code gespeichert; Beispielfoto nicht exportierbar, daher neutrale Bildfläche."
-   :"15 × 10 cm JPG mit QR-Code gespeichert. Beim Fotodruck Code nicht abschneiden.";
- }catch(e){
-  photoCardStatus.textContent=e?.message||"Export nicht möglich. Bitte die Rezeptkarte im normalen Handy-Browser öffnen.";
- }finally{photoCardButton.disabled=false;}
+  const result=await exportPhotoCard();tools.download(result.blob,result.filename);
+  photoCardStatus.textContent=(result.preview?"TESTKARTE – noch nicht bestellen. ":"")+"15 × 10 cm JPG gespeichert. "+result.warnings.join(" ");
+ }catch(e){photoCardStatus.textContent=e?.message||"Export nicht möglich.";}
+ finally{photoCardButton.disabled=false;}
 });
-if(photoKey){
- const diary=diaryMenuPhoto(planKey||"",name);
- if(diary)displayRecipePhoto(diary);
- else if(sampleUrl)displayRecipePhoto(sampleUrl,true,photoCard.imageSourceUrl,photoCard.imageCredit);
- try{
-  const q=indexedDB.open("essenTracker.kitchen.images",1);
-  q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains("photos"))q.result.createObjectStore("photos");};
-  q.onsuccess=()=>{
-   const store=q.result.transaction("photos","readonly").objectStore("photos");
-   const read=store.get(photoKey);
-   read.onsuccess=()=>{
-    if(read.result)displayRecipePhoto(URL.createObjectURL(read.result));
-    else if(fallbackPhotoKey){const alt=store.get(fallbackPhotoKey);alt.onsuccess=()=>{if(alt.result)displayRecipePhoto(URL.createObjectURL(alt.result));};}
-   };
-  };
- }catch(e){}
+if(targetKind){
+ const info=qrInfo();
+ const note=document.createElement("p");note.className="hint";
+ note.textContent=info.preview?"Testversion: QR führt zur Testadresse. Fotokarten noch nicht bestellen.":info.standard?"Standardrezept: QR ist geräteübergreifend abrufbar.":"Privates Rezept: vor dem Scannen auf dem anderen Gerät das Rezepttransfer-Paket importieren.";
+ document.querySelector(".toolbar")?.append(note);
 }
 const sourceHolder=el("recipeSources");
 const references=[...((m||photoMenu)?.sourceLinks||[])];

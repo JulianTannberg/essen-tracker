@@ -1,0 +1,154 @@
+/* MEMYO – zentraler Designvertrag. Keine Farbfilter auf Bildern, SVG oder Canvas. */
+.memyo-theme-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;border:0;padding:0;margin:12px 0}
+.memyo-theme-option{display:grid!important;grid-template-columns:20px 1fr;gap:8px;align-items:center;margin:0!important;padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--card);cursor:pointer;color:var(--ink)}
+.memyo-theme-option:has(input:checked){outline:2px solid var(--accent-dark,var(--accent));outline-offset:1px}
+.memyo-theme-option input{width:18px!important;height:18px!important;min-height:0!important;margin:0!important;accent-color:var(--accent-dark,var(--accent));grid-row:1/3}
+.memyo-theme-label{display:grid;gap:3px;grid-column:2;min-width:0}
+.memyo-theme-label small{color:var(--muted);font-size:11px}
+.memyo-preview{height:30px;display:grid;grid-template-columns:repeat(5,1fr);overflow:hidden;border:1px solid var(--line);border-radius:6px;grid-column:2}
+.memyo-preview-nature i:nth-child(1){background:#f4eee3}
+.memyo-preview-nature i:nth-child(2){background:#fbf6ee}
+.memyo-preview-nature i:nth-child(3){background:#aab396}
+.memyo-preview-nature i:nth-child(4){background:#6f7b5d}
+.memyo-preview-nature i:nth-child(5){background:#2f2d29}
+.memyo-preview-petrol i:nth-child(1){background:#10191C}
+.memyo-preview-petrol i:nth-child(2){background:#1E2B2E}
+.memyo-preview-petrol i:nth-child(3){background:#BCA27B}
+.memyo-preview-petrol i:nth-child(4){background:#D2B991}
+.memyo-preview-petrol i:nth-child(5){background:#EFE8D8}
+.memyo-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#memyoThemeStatus:empty{display:none}
+@media print{.memyo-appearance{display:none!important}}
+@media screen{
+  :root[data-memyo-theme="petrol"]{
+    --memyo-bg:#10191C;
+    --memyo-secondary:#172327;
+    --memyo-card:#1E2B2E;
+    --memyo-control:#263638;
+    --memyo-line:#40504F;
+    --memyo-nav:#142124;
+    --memyo-ink:#EFE8D8;
+    --memyo-muted:#B9C6C0;
+    --memyo-gold:#BCA27B;
+    --memyo-active:#D2B991;
+    --memyo-on-active:#132123;
+    --memyo-control-line:#788986;
+    --memyo-red-ink:#F1A8A4;
+    --memyo-red-bg:#422D30;
+    --memyo-red-line:#A16C70;
+    --memyo-purple-ink:#D7BFEF;
+    --memyo-purple-bg:#352D42;
+    --memyo-purple-peak:#4E3B61;
+    --memyo-purple-line:#8976A1;
+    --memyo-green-ink:#B4D3B0;
+    --memyo-green-bg:#293D35;
+    --memyo-green-line:#708C76;
+    --memyo-blue-ink:#AACFE4;
+    --memyo-blue-bg:#253943;
+    --memyo-blue-line:#7295A7;
+    --memyo-warn-bg:#3D3427;
+    --memyo-warn-ink:#E5C697;
+    --memyo-warn-line:#A48B63;
+    --memyo-shadow:rgba(0,0,0,.24);
+    --memyo-overlay:rgba(0,0,0,.55);
+    --memyo-clear:transparent;
+    --memyo-wash:rgba(188,162,123,.12);
+  }
+  :root[data-memyo-theme="petrol"]:not([data-memyo-page="recipe"]){color-scheme:dark}
+  :root[data-memyo-theme="petrol"]:not([data-memyo-page="recipe"]) body{background:var(--memyo-bg);color:var(--memyo-ink)}
+  :root[data-memyo-theme="petrol"] :is(.topbar,.bottom-nav,.app-bottom-nav,.top,.nav:not(button)){background:var(--memyo-nav)!important;border-color:var(--memyo-line)!important}
+  :root[data-memyo-theme="petrol"] :is(.primary-btn,.fab,.btn:not(.alt):not(.ghost):not(.warn),.sleep-mode-btn.primary){background:var(--memyo-active)!important;color:var(--memyo-on-active)!important;border-color:var(--memyo-active)!important}
+  :root[data-memyo-theme="petrol"] :is(.nav.active,.nav button.active,.weight-range-btn.active,.chip.active,.sleep-reason.active){background:var(--memyo-active)!important;color:var(--memyo-on-active)!important;border-color:var(--memyo-active)!important}
+  :root[data-memyo-theme="petrol"] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea){background:var(--memyo-control)!important;color:var(--memyo-ink)!important;border-color:var(--memyo-control-line)!important}
+  :root[data-memyo-theme="petrol"] :is(input,textarea)::placeholder{color:var(--memyo-muted);opacity:1}
+  :root[data-memyo-theme="petrol"] :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--memyo-active)!important;outline-offset:3px}
+  :root[data-memyo-theme="petrol"] :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--memyo-active)!important}
+  :root[data-memyo-theme="petrol"] dialog{background:var(--memyo-secondary)!important;color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"] .sleep-mode-card{background:var(--memyo-card)!important;color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"] .sleep-mode-card::after{color:var(--memyo-wash)!important}
+  :root[data-memyo-theme="petrol"] :is(.sleep-mode-chip,.sleep-mode-btn:not(.primary),.sleep-reason:not(.active)){background:var(--memyo-control)!important;color:var(--memyo-ink)!important;border-color:var(--memyo-line)!important}
+  :root[data-memyo-theme="petrol"] .sleep-mode-chip b{color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"] .memyo-theme-option{background:var(--memyo-card)!important;color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"] .memyo-theme-option:has(input:checked){outline-color:var(--memyo-active)}
+  :root[data-memyo-theme="petrol"][data-memyo-page="recipe"] body{background:var(--memyo-bg)}
+  :root[data-memyo-theme="petrol"][data-memyo-page="recipe"] .toolbar{background:var(--memyo-nav);color:var(--memyo-ink);color-scheme:dark}
+  :root[data-memyo-theme="petrol"][data-memyo-page="recipe"] .toolbar a{color:var(--memyo-gold)}
+  :root[data-memyo-theme="petrol"][data-memyo-page="recipe"] .toolbar :is(.hint,#photoCardStatus){color:var(--memyo-muted)}
+  :root[data-memyo-theme="petrol"][data-memyo-page="recipe"] .toolbar button{background:var(--memyo-active);color:var(--memyo-on-active)}
+  :root[data-memyo-theme="petrol"][data-memyo-page="recipe"] .toolbar #photoCardSave{background:var(--memyo-control);color:var(--memyo-ink);border-color:var(--memyo-control-line)}
+}
+
+/* Legacy cascade: scoped overrides for late, high-specificity UI rules only. */
+@media screen{
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"]{
+    --bg:var(--memyo-bg)!important;--paper:var(--memyo-secondary)!important;--card:var(--memyo-card)!important;
+    --ink:var(--memyo-ink)!important;--muted:var(--memyo-muted)!important;--line:var(--memyo-line)!important;--soft:var(--memyo-control)!important;
+    --accent:var(--memyo-gold)!important;--accent-dark:var(--memyo-active)!important;--accent-soft:var(--memyo-control)!important;
+    --sage:var(--memyo-gold)!important;--sage-soft:var(--memyo-secondary)!important;--cream-card:var(--memyo-card)!important;
+    --cream-card-2:var(--memyo-secondary)!important;--cream-border:var(--memyo-line)!important;
+    --period:var(--memyo-red-ink)!important;--period-soft:var(--memyo-red-bg)!important;--beer:var(--memyo-green-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.settings-card,.planner-card,.summary-card>div,.entry-card,.weight-card,.achievement-card,.pattern-card,.filter-card,.quick-btn,.review-panel,.herb-card,.entry-hydration-wrap){
+    background-color:var(--memyo-card)!important;border-color:var(--memyo-line)!important;color:var(--memyo-ink)
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.type-btn,.icon-btn,.secondary-btn,.file-label,.print-filter-option,.period-forecast-tools button,.period-manual button){
+    background-color:var(--memyo-control)!important;color:var(--memyo-ink)!important;border-color:var(--memyo-control-line)!important
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.entry-hydration-line,#thoughtDetailsCategory,#thoughtDetailsSpecial){color:var(--memyo-muted)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-window:not(.no-beer),.day.fertile-ovulation:not(.no-beer),.fertile-key){background-color:var(--memyo-purple-bg)!important;border-color:var(--memyo-purple-line)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-peak:not(.no-beer),.fertile-key.peak){background-color:var(--memyo-purple-peak)!important;border-color:var(--memyo-purple-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] :is(.day.fertile-window .day-num,.day.fertile-ovulation .day-num,.day.fertile-peak .day-num,.fertile-key-star ){color:var(--memyo-purple-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] .day.fertile-ovulation::after{color:var(--memyo-purple-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #weightTodayCard.weight-pending{background:var(--memyo-warn-bg)!important;border-color:var(--memyo-warn-line)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #weightTodayCard .weight-reminder{color:var(--memyo-warn-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="kitchen"] .app-bottom-nav a.active{background:var(--memyo-active);color:var(--memyo-on-active)}
+}
+
+/* Preview feedback 13.12: highest-specificity legacy light surfaces.
+   Screen only; no changes to artwork, canvas, layout or print. */
+@media screen{
+  :root[data-memyo-theme="petrol"]:not([data-memyo-page="recipe"]),
+  :root[data-memyo-theme="petrol"]:not([data-memyo-page="recipe"]) body{
+    background:var(--memyo-bg)!important;color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] main{
+    background-color:transparent!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard{
+    background:var(--memyo-card)!important;border-color:var(--memyo-line)!important;color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard :is(h3,.wellbeing-label,.wellbeing-item){
+    color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard .wellbeing-item{background:transparent!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard :is(.wellbeing-streak,.wellbeing-empty),
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard .wellbeing-item.done .wellbeing-label{
+    color:var(--memyo-muted)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard .wellbeing-check{
+    background:var(--memyo-control)!important;border-color:var(--memyo-control-line)!important;color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #wellbeingCard .wellbeing-item.done .wellbeing-check{
+    background:var(--memyo-active)!important;border-color:var(--memyo-active)!important;color:var(--memyo-on-active)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky{
+    background:var(--memyo-control)!important;color:var(--memyo-ink)!important;
+    box-shadow:0 10px 24px var(--memyo-shadow)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky::before{
+    background:var(--memyo-gold)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky #stickyTitle{color:var(--memyo-active)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky #dailyQuote{color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #dailySticky #thoughtTapHint{color:var(--memyo-muted)!important;opacity:1!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #thoughtDetails{background:var(--memyo-card)!important;color:var(--memyo-ink)!important;border-color:var(--memyo-line)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #thoughtDetailsText{color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #moonChip{
+    background:var(--memyo-card)!important;border-color:var(--memyo-line)!important;color:var(--memyo-ink)!important;
+  }
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #moonChip #moonPhaseName{color:var(--memyo-ink)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #moonChip #moonSignName,
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] #todayActualDate,
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] .section-title small{color:var(--memyo-muted)!important}
+  :root[data-memyo-theme="petrol"][data-memyo-page="tracker"] .section-title h2{color:var(--memyo-ink)!important}
+}
