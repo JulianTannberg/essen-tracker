@@ -105,7 +105,7 @@ select,button{min-height:36px}dialog{border:0;max-width:600px;width:calc(100% - 
 <div class="card"><input type="search" id="blockSearch" placeholder="Suchen, z. B. Kartoffeln"><div class="cols"><div><label for="blockCatFilter">Kategorie</label><select id="blockCatFilter"><option value="">Alle Kategorien</option></select></div><div><label for="blockSort">Sortieren</label><select id="blockSort"><option value="pinned">Angeheftet zuerst</option><option value="recent">Zuletzt verwendet</option><option value="alpha">Alphabetisch</option></select></div></div><p class="muted">♡ Anheften: bleibt oben. Mit ↑ und ↓ lässt sich die Reihenfolge ändern.</p></div>
 <p class="muted" id="catalogStatus" aria-live="polite"></p><div id="blockList"></div><div class="card soft"><h3>Bausteine übernehmen & sichern</h3><p class="small">Hier kannst du unsere bestätigte Liste als JSON-Datei importieren. Bereits vorhandene Bausteine werden nicht einfach gelöscht.</p><div class="wraprow"><label class="btn alt" for="importKitchen" style="margin:0;color:#334e3c">JSON importieren</label><input id="importKitchen" type="file" accept=".json,application/json" hidden><button class="btn alt" id="exportKitchen">Sicherung exportieren</button></div><p class="photo-note">Eigene Fotos liegen lokal im Bildspeicher. Eine umfassende Fotosicherung ergänzen wir gesondert.</p></div></section>
 <section id="menus" class="tab"><div class="sectionbar"><h2>Mein Kochbuch</h2></div><p class="muted">Einzelrezepte einmal speichern und für verschiedene Menüs wiederverwenden. Ganze Gerichte bestehen aus einem oder mehreren Rezepten. Wenn geeignet, bevorzugen wir den Airfryer.</p>
-<div class="sectionbar"><h2>Einzelrezepte</h2></div><div class="card soft"><h3>Rezeptkarten mit Fotos importieren</h3><p class="small">Rezeptpaket (JSON) aus ChatGPT auswählen. Rezepte und Bilder bleiben auf diesem Gerät. Vorhandene Rezepte, Bewertungen und Fotos werden nicht überschrieben.</p><label class="btn alt" for="importRecipePackage">Rezeptpaket importieren</label><input id="importRecipePackage" type="file" accept=".json,application/json" hidden></div><div class="cookbook-viewbar" role="group" aria-label="Kochbuchansicht"><button type="button" data-cookbook-view="list" aria-pressed="false">☰ Liste</button><button type="button" data-cookbook-view="gallery" aria-pressed="true">▦ Bilder</button><button type="button" data-cookbook-view="large" aria-pressed="false">▣ Groß</button></div><div id="recipeList"></div>
+<div class="sectionbar"><h2>Einzelrezepte</h2></div><div class="card soft"><h3>Rezeptkarten mit Fotos importieren</h3><p class="small">Rezeptpaket (JSON) aus ChatGPT auswählen. Rezepte und Bilder bleiben auf diesem Gerät. Vorhandene Rezepte, Bewertungen und Fotos werden nicht überschrieben.</p><label class="btn alt" for="importRecipePackage">Rezeptpaket importieren</label><input id="importRecipePackage" type="file" accept=".json,application/json" hidden></div><label for="cookbookSearch">Kochbuch durchsuchen</label><input id="cookbookSearch" type="search" placeholder="Rezept, Menü oder Zutat suchen"><div class="cookbook-viewbar" role="group" aria-label="Kochbuchansicht"><button type="button" data-cookbook-view="list" aria-pressed="false">☰ Liste</button><button type="button" data-cookbook-view="gallery" aria-pressed="true">▦ Bilder</button><button type="button" data-cookbook-view="large" aria-pressed="false">▣ Groß</button></div><div id="recipeList"></div>
 <div class="sectionbar"><h2>Zusammengestellte Menüs</h2></div>
 <div class="card"><label for="menuSort">Sortieren</label><select id="menuSort"><option value="count">Am häufigsten gekocht</option><option value="rated">Beste Bewertung</option><option value="recent">Zuletzt gekocht</option><option value="name">Name</option></select></div><div id="menuList"></div><div class="sectionbar"><h2>Ideen zum Ausprobieren</h2></div><p class="muted">Rezepte von Chefkoch und Rezeptwelt. Noch nicht von euch gekocht oder bewertet. Die Originalseiten enthalten die Anleitungen.</p><div id="recipeIdeas"></div><div class="sectionbar"><h2>Unsere Rezeptquellen</h2></div><p class="muted">Hier suchen wir gemeinsam passende Gerichte und übertragen erst die ausgewählten Rezepte in das Kochbuch. Externe Seiten öffnen separat; einzelne Quellen können kostenpflichtige Inhalte enthalten.</p><div class="card"><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.dm.de/tipps-und-trends/rezepte/vegane-rezepte-3630370" target="_blank" rel="noopener noreferrer"><strong>dm – vegane Rezepte</strong></a><p class="muted" style="margin:5px 0 0">Alltagstaugliche pflanzliche Gerichte; für eure gemeinsame Mahlzeit besonders interessant.</p></div><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.zaubertopf.de/rezepte/" target="_blank" rel="noopener noreferrer"><strong>mein ZauberTopf</strong></a><p class="muted" style="margin:5px 0 0">Thermomix-Rezepte und Ideen, auch mit Gemüse und für den Airfryer.</p></div><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.rezeptwelt.de/" target="_blank" rel="noopener noreferrer"><strong>Thermomix Rezeptwelt</strong></a><p class="muted" style="margin:5px 0 0">Community-Rezepte; auf das vorhandene Thermomix-Modell achten.</p></div><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://recipes.cookandgo.amc.info/de-de" target="_blank" rel="noopener noreferrer"><strong>AMC Cook &amp; Go</strong></a><p class="muted" style="margin:5px 0 0">Schritt-für-Schritt-Rezepte speziell für AMC-Töpfe und Navigenio; teils kostenlos.</p></div><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.chefkoch.de/" target="_blank" rel="noopener noreferrer"><strong>Chefkoch</strong></a><p class="muted" style="margin:5px 0 0">Weitere Anregungen für klassische und vegane Gerichte.</p></div></div></section>
 <section id="shopping" class="tab"><h2>Einkaufsübersicht</h2>
@@ -127,7 +127,7 @@ select,button{min-height:36px}dialog{border:0;max-width:600px;width:calc(100% - 
 </nav>
 <dialog id="planDialog"><div class="dialogtop"><h2 id="planTitle">Tag planen</h2><button class="btn ghost" data-close="planDialog">✕</button></div>
 <div class="plan-preview"><img id="planPreviewImage" alt="Foto des bereits eingetragenen Gerichts" style="display:none"><div><strong id="planPreviewName">Tagesmenü</strong><small id="planPreviewHint">Dein ausgewähltes Menü erscheint hier.</small></div></div>
-<label for="planMenu">Fertiges Menü auswählen (optional)</label><select id="planMenu"></select>
+<label for="planRecipeSearch">Rezepte und Menüs suchen</label><input type="search" id="planRecipeSearch" placeholder="z. B. Pizza, Tofu, Airfryer"><label for="planMenu">Fertiges Menü auswählen (optional)</label><select id="planMenu"></select>
 <label>Einzelrezepte für diesen Tag auswählen</label><div id="planRecipeChoices" class="recipe-choices"></div>
 <label class="checkrow" style="margin-top:9px"><input id="saveCompositeMenu" type="checkbox"> Diese Kombination als Menü im Kochbuch speichern</label>
 <p class="muted small" id="planMenuStatus"></p>
@@ -190,7 +190,7 @@ const KEY="essenTracker.kitchen.v1";
 const cats=["Fleisch, Fisch & Ei","Beilagen & Teigwaren","Gemüse & Salat","Milchprodukte & Alternativen","Kochzutaten & Soßen","Kräuter & Gewürze","Vorrat & Backen","Getränke","Obst & Snacks","Sonstiges"];
 const people=[["self","Ich"],["husband","Mann"],["daughter","Tochter"]];
 const names=["So","Mo","Di","Mi","Do","Fr","Sa"];
-const emojimap=[["kroket","🥔"],["kartoff","🥔"],["reis","🍚"],["lachs","🐟"],["garnel","🍤"],["schnitzel","🍗"],["hähn","🍗"],["möhr","🥕"],["karott","🥕"],["erbs","🫛"],["apfel","🍎"],["äpfel","🍎"],["champignon","🍄"],["pilz","🍄"],["milch","🥛"],["sahne","🥛"],["ei","🥚"],["bohne","🫛"],["salat","🥬"],["rucola","🥬"],["tomat","🍅"],["gurk","🥒"],["spaghetti","🍝"],["tortellini","🍝"],["wrap","🌯"],["wasser","💧"],["nugget","🍗"]];
+const emojimap=[["pizza","🍕"],["kroket","🥔"],["kartoff","🥔"],["reis","🍚"],["lachs","🐟"],["garnel","🍤"],["schnitzel","🍗"],["hähn","🍗"],["möhr","🥕"],["karott","🥕"],["erbs","🫛"],["apfel","🍎"],["äpfel","🍎"],["champignon","🍄"],["pilz","🍄"],["milch","🥛"],["sahne","🥛"],["ei","🥚"],["bohne","🫛"],["salat","🥬"],["rucola","🥬"],["tomat","🍅"],["gurk","🥒"],["spaghetti","🍝"],["tortellini","🍝"],["wrap","🌯"],["wasser","💧"],["nugget","🍗"]];
 const $=s=>document.querySelector(s);
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function id(){return (crypto.randomUUID?crypto.randomUUID():"id-"+Date.now()+"-"+Math.random().toString(36).slice(2));}
@@ -2442,6 +2442,27 @@ db.blocks=Array.isArray(db.blocks)?db.blocks:[];db.menus=Array.isArray(db.menus)
  db.garlicChiliPeanutsV1=true;
  save();
 })();
+// Pizza mit frischem Fertigteig: einmalig ergänzen, lokale Daten nicht überschreiben.
+(function installPizzaFertigteigV1(){
+ if(db.pizzaFertigteigV1)return;
+ const spec={
+  id:"pizza-selbstbelegt-fertigteig",name:"Selbstmachpizza mit fertigem Teig",shortName:"Selbstmachpizza",method:"Backofen",
+  card:{subtitle:"Pizza selbst belegen · frischer Teig aus dem Kühlregal",servings:"1 Blech (ca. 2–3 Portionen)",time:"Ca. 25–30 Minuten",category:"Backofen",
+   ingredients:[{title:"Grundpizza",items:["1 Rolle frischer Pizzateig aus dem Kühlregal (ca. 400 g)","150–200 g passierte Tomaten oder fertige Pizzasoße","150 g geriebener Käse oder vegane Käsealternative","1 TL Oregano, Salz nach Geschmack"]},{title:"Belag nach Wunsch",items:["z. B. Champignons, Paprika, Mais, Zwiebeln, Salami oder Schinken"]}],
+   sections:[{title:"Zubereitung",steps:["Backofen nach Teigpackung vorheizen (häufig 200–220 °C Ober-/Unterhitze). Teig samt geeignetem Backpapier auf dem Blech ausrollen.","Passierte Tomaten mit Oregano und etwas Salz vermischen oder fertige Pizzasoße verwenden. Dünn auf dem Teig verteilen.","Käse und Wunschbelag darauf verteilen. Bei verschiedenen Belägen das Blech in Bereiche aufteilen oder separate Pizzen backen.","Nach Packungsangabe backen (häufig 12–20 Minuten), bis der Teig durchgebacken und der Rand goldbraun ist."]}],
+   notes:["Für eine vegane Pizza den Teig auf vegane Zutaten prüfen und veganen Käse sowie rein pflanzlichen Belag verwenden. Bei gemeinsamer Zubereitung Beläge getrennt halten.","Wunschbelag und ggf. alternative Käse-/Soßensorte in der Wochenplanung ergänzen; die standardmäßige Einkaufsliste enthält nur die Grundzutaten. Für mehr Portionen ggf. zwei Teigrollen einplanen.","Backzeit und Temperatur richten sich nach dem verwendeten Fertigteig."]}
+ };
+ if(!db.recipes.some(r=>r.id===spec.id||nkey(r.name)===nkey(spec.name))){
+  const parts=[["Pizzateig (Kühlregal)","Beilagen & Teigwaren"],["Passierte Tomaten","Kochzutaten & Soßen"],["Käse","Milchprodukte & Alternativen"],["Oregano","Kräuter & Gewürze"],["Salz","Kräuter & Gewürze"]].map(([name,category])=>{
+   let b=db.blocks.find(row=>nkey(row.name)===nkey(name));
+   if(!b){b={id:id(),name,category,store:"Offen",stock:"unbekannt",pantry:"normal",note:"",pinned:false,lastUsed:0,origin:"pizza-fertigteig-2026"};db.blocks.push(b);}
+   return b.id;
+  });
+  db.recipes.push({...spec,parts:[...new Set(parts)],ratings:{},count:0,origin:"pizza-fertigteig-2026"});
+ }
+ db.pizzaFertigteigV1=true;
+ save();
+})();
 function weekCart(){const k=iso(focus);if(!db.shopWeeks[k])db.shopWeeks[k]={status:{},manual:[]};return db.shopWeeks[k];}
 function menuSignature(parts){return JSON.stringify([...(Array.isArray(parts)?parts:[])].sort());}
 let view="week",focus=weekStart(new Date()),planEditing="",planParts=[],planManualParts=[],planRecipeIds=[],menuParts=[],editingBlock="",editingMenu="",ratings={},menuPhotoFile=null,blockPhotoFile=null;
@@ -2809,9 +2830,25 @@ $("#weekJump").onchange=e=>{if(e.target.value){focus=weekStart(day(e.target.valu
 function partSearch(input,matches,target,renderParts){const term=input.value.trim().toLocaleLowerCase("de");if(!term){matches.hidden=true;return}const list=db.blocks.filter(b=>nkey(b.name).includes(term)&&!target.includes(b.id)).slice(0,12);matches.hidden=false;matches.innerHTML=list.map(b=>'<button type="button" data-id="'+esc(b.id)+'">'+emoji(b.name)+' '+esc(b.name)+'</button>').join("")||'<p class="empty">Nichts gefunden. Unter Bausteine neu anlegen.</p>';matches.querySelectorAll("button").forEach(b=>b.onclick=()=>{target.push(b.dataset.id);input.value="";matches.hidden=true;renderParts()});}
 function chips(target,el){el.innerHTML=target.map((x,i)=>{const b=block(x);return '<span class="chip">'+emoji(b?.name||"")+" "+label(b)+' <button type="button" data-i="'+i+'" aria-label="Entfernen">×</button></span>'}).join("")||'<span class="muted">Noch keine Bausteine ausgewählt.</span>';el.querySelectorAll("button").forEach(b=>b.onclick=()=>{target.splice(Number(b.dataset.i),1);chips(target,el)})}
 
+function cookbookSearchKey(value){
+ return String(value??"").toLocaleLowerCase("de").replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+}
+function matchesCookbook(item,query){
+ const terms=cookbookSearchKey(query).split(/\s+/).filter(Boolean);
+ if(!terms.length)return true;
+ const related=(item.recipeIds||[]).map(id=>db.recipes.find(r=>r.id===id)).filter(Boolean);
+ const fields=[item.name,item.shortName,item.method,item.card?.category,item.card?.subtitle,...(item.parts||[]).map(id=>block(id)?.name),...(item.card?.ingredients||[]).flatMap(g=>g.items||[]),...related.flatMap(r=>[r.name,r.shortName,r.method,...(r.parts||[]).map(id=>block(id)?.name),...(r.card?.ingredients||[]).flatMap(g=>g.items||[])])];
+ const hay=cookbookSearchKey(fields.filter(Boolean).join(" "));
+ return terms.every(t=>hay.includes(t));
+}
+function fillPlanMenuChoices(selected=$("#planMenu").value){
+ const q=$("#planRecipeSearch").value;
+ $("#planMenu").innerHTML='<option value="">Eigene Kombination zusammenstellen</option>'+db.menus.filter(m=>m.id===selected||matchesCookbook(m,q)).map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>').join("");
+ $("#planMenu").value=selected||"";
+}
 function fillPlanRecipeChoices(){
  const el=$("#planRecipeChoices");
- el.innerHTML=db.recipes.map(r=>'<label class="recipe-choice"><input type="checkbox" data-recipe="'+esc(r.id)+'" '+(planRecipeIds.includes(r.id)?"checked":"")+'><span><strong>'+esc(r.shortName||r.name)+'</strong><small>'+esc(r.method||"Zubereitung")+' · '+esc(r.card?.time||"")+'</small></span></label>').join("");
+ el.innerHTML=db.recipes.filter(r=>planRecipeIds.includes(r.id)||matchesCookbook(r,$("#planRecipeSearch").value)).map(r=>'<label class="recipe-choice"><input type="checkbox" data-recipe="'+esc(r.id)+'" '+(planRecipeIds.includes(r.id)?"checked":"")+'><span><strong>'+esc(r.shortName||r.name)+'</strong><small>'+esc(r.method||"Zubereitung")+' · '+esc(r.card?.time||"")+'</small></span></label>').join("")||'<p class="empty">Keine passenden Rezepte.</p>';
  el.querySelectorAll("[data-recipe]").forEach(x=>x.onchange=()=>{
   if(x.checked)planRecipeIds=[...new Set([...planRecipeIds,x.dataset.recipe])];
   else planRecipeIds=planRecipeIds.filter(r=>r!==x.dataset.recipe);
@@ -2852,8 +2889,8 @@ function editPlan(key){
  recomputePlanParts();
  $("#planTitle").textContent=day(key).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
  $("#planName").value=p.name||"";$("#planNote").value=p.note||"";
- $("#planMenu").innerHTML='<option value="">Eigene Kombination zusammenstellen</option>'+db.menus.map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>').join("");
- $("#planMenu").value=p.menuId||"";
+ $("#planRecipeSearch").value="";
+ fillPlanMenuChoices(p.menuId||"");
  $("#saveCompositeMenu").checked=false;$("#saveCompositeMenu").disabled=false;
  $("#planCooked").checked=!!p.cooked;
  people.forEach(([id])=>$("#person"+(id==="self"?"Self":id==="husband"?"Husband":"Daughter")).value=p.people?.[id]||(id==="daughter"?"selbst":"ganz"));
@@ -2863,6 +2900,7 @@ function editPlan(key){
  openDialog("#planDialog");
 }
 
+$("#planRecipeSearch").addEventListener("input",()=>{fillPlanMenuChoices();fillPlanRecipeChoices();});
 $("#planSearch").addEventListener("input",()=>partSearch($("#planSearch"),$("#planMatches"),planManualParts,()=>{recomputePlanParts();refreshPlanPreview();}));
 $("#planName").addEventListener("input",refreshPlanPreview);
 $("#planMenu").onchange=e=>{
@@ -3265,7 +3303,7 @@ function renderIdeas(){
   ).join("");
 }
 // Vollständige Gerichte sind zusätzlich Menüs, einzelne Bausteine bleiben Einzelrezepte.
-const completeDishIdsV1=new Set(["hf-sesam-suesskartoffelbowl","hf-miso-auberginenbowl","hf-cheesy-spinach-melt","hf-skandi-seelachs","hf-teriyaki-rindburger","dez-2026-tofu-kartoffelbowl","dez-2026-tofu-wraps","dez-2026-pilz-pasta","dez-2026-tofu-reis","dez-2026-lachs-airfryer","dez-2026-garnelen-reis","dez-2026-print-burger","dez-2026-print-sticky","dez-2026-print-pilze","dez-2026-print-doener","dez-2026-print-dill","dez-2026-print-kokos","dez-2026-print-bratkartoffeln","dez-2026-print-bolo","dez-2026-print-medbowl","dez-2026-print-proteinbowl","dez-2026-print-amc-risotto","dez-2026-print-tm-suppe","dez-2026-print-tm-bolo","dez-2026-print-tm-quinoa"]);
+const completeDishIdsV1=new Set(["pizza-selbstbelegt-fertigteig","hf-sesam-suesskartoffelbowl","hf-miso-auberginenbowl","hf-cheesy-spinach-melt","hf-skandi-seelachs","hf-teriyaki-rindburger","dez-2026-tofu-kartoffelbowl","dez-2026-tofu-wraps","dez-2026-pilz-pasta","dez-2026-tofu-reis","dez-2026-lachs-airfryer","dez-2026-garnelen-reis","dez-2026-print-burger","dez-2026-print-sticky","dez-2026-print-pilze","dez-2026-print-doener","dez-2026-print-dill","dez-2026-print-kokos","dez-2026-print-bratkartoffeln","dez-2026-print-bolo","dez-2026-print-medbowl","dez-2026-print-proteinbowl","dez-2026-print-amc-risotto","dez-2026-print-tm-suppe","dez-2026-print-tm-bolo","dez-2026-print-tm-quinoa"]);
 function ensureCompleteDishMenusV1(){
  let changed=false;
  for(const r of db.recipes){
@@ -3314,7 +3352,8 @@ function renderMenus(){
    sort==="rated"?stars(b.ratings)-stars(a.ratings):
    sort==="recent"?(b.lastCooked||"").localeCompare(a.lastCooked||""):
    a.name.localeCompare(b.name,"de");
- const rs=[...db.recipes].sort(cmp);
+ const q=$("#cookbookSearch").value;
+ const rs=db.recipes.filter(r=>matchesCookbook(r,q)).sort(cmp);
  const gallery=cookbookView!=="list";
  const galleryClass="cookbook-gallery"+(cookbookView==="large"?" large":"");
  document.querySelectorAll("[data-cookbook-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cookbookView===cookbookView)));
@@ -3324,19 +3363,22 @@ function renderMenus(){
   recipeCover(r)+
   '<div class="entrymain"><b>'+esc(r.name)+'</b><small>'+esc(r.method||"")+' · '+esc(r.card?.time||"")+' · '+(r.count||0)+'× gekocht</small></div>'+
   '<button class="btn alt tiny" data-recipecard="'+esc(r.id)+'">Ansehen</button></div>').join("")+'</div>';
+ if(!rs.length)$("#recipeList").innerHTML='<div class="card empty">Keine passenden Rezepte.</div>';
  $("#recipeList").querySelectorAll("[data-recipecard]").forEach(b=>b.onclick=()=>{location.href="./rezeptkarte.html?recipe="+encodeURIComponent(b.dataset.recipecard);});
- const ms=[...db.menus].sort(cmp);
+ const ms=db.menus.filter(m=>matchesCookbook(m,q)).sort(cmp);
  $("#menuList").innerHTML=gallery?ms.map(m=>cookbookTile(m,menuCover(m),"data-menu")).join("")||'<div class="card empty">Noch keine gespeicherten Menüs.</div>':ms.map(m=>'<div class="card entry">'+
   menuCover(m)+
   '<div class="entrymain"><b>'+esc(m.name)+'</b><small>'+esc((m.recipeIds||[]).length?m.recipeIds.map(id=>db.recipes.find(r=>r.id===id)?.shortName).filter(Boolean).join(" · "):m.parts.map(x=>block(x)?.name).filter(Boolean).join(" · "))+'</small>'+
   '<small>'+(m.count||0)+'× gekocht · '+(stars(m.ratings)?stars(m.ratings).toFixed(1).replace(".",",")+" ★":"Noch keine Bewertungen")+'</small></div>'+
   '<button class="btn alt tiny" data-menu="'+esc(m.id)+'">Ansehen</button></div>').join("")||
   '<div class="card empty">Noch keine gespeicherten Menüs.</div>';
+ if(!ms.length)$("#menuList").innerHTML='<div class="card empty">Keine passenden Menüs.</div>';
  $("#menuList").querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{location.href="./rezeptkarte.html?menu="+encodeURIComponent(b.dataset.menu);});
  document.querySelectorAll("#recipeList [data-example-photo], #menuList [data-example-photo]").forEach(img=>img.addEventListener("error",()=>{img.style.display="none";},{once:true}));
  applyPhotos();
 }
 $("#menuSort").onchange=renderMenus;
+$("#cookbookSearch").addEventListener("input",renderMenus);
 function editMenu(key){
   const m=db.menus.find(x=>x.id===key);
   if(!m)return;
