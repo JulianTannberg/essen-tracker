@@ -46,6 +46,18 @@ select,button{min-height:36px}dialog{border:0;max-width:600px;width:calc(100% - 
 .plan-preview small{display:block;margin-top:5px;color:var(--muted)}
 .plan-cooked-check{display:flex;align-items:center;gap:10px;padding:14px;margin:14px 0 5px;background:var(--mist);border-radius:14px;color:var(--deep);font-weight:700}
 .plan-cooked-check input{height:21px;width:21px;flex-shrink:0}
+/* Kochbuch: lokal wählbare, bildbetonte Ansichten */
+.cookbook-viewbar{display:flex;align-items:center;gap:6px;margin:12px 0;flex-wrap:wrap}
+.cookbook-viewbar button{flex:1;min-height:44px;background:white;border:1px solid var(--line);border-radius:11px;color:var(--deep);font-weight:650;padding:7px 9px}
+.cookbook-viewbar button[aria-pressed="true"]{background:#dce9d7;border-color:#a9c5a6;box-shadow:inset 0 0 0 1px #a9c5a6}
+.cookbook-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.cookbook-gallery.large{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cookbook-tile{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:14px;background:white;color:var(--deep);text-align:left;cursor:pointer}
+.cookbook-tile .foodicon{width:100%;height:auto;aspect-ratio:1;border-radius:0;font-size:48px;display:grid;place-items:center}
+.cookbook-tile .foodicon img{object-fit:contain;background:var(--mist)}
+.cookbook-tile .cookbook-name{display:block;font-size:14px;line-height:1.35;font-weight:700;padding:10px;overflow-wrap:anywhere}
+.cookbook-tile:focus-visible,.cookbook-viewbar button:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+@media(max-width:600px){.cookbook-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.cookbook-gallery.large{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -93,7 +105,7 @@ select,button{min-height:36px}dialog{border:0;max-width:600px;width:calc(100% - 
 <div class="card"><input type="search" id="blockSearch" placeholder="Suchen, z. B. Kartoffeln"><div class="cols"><div><label for="blockCatFilter">Kategorie</label><select id="blockCatFilter"><option value="">Alle Kategorien</option></select></div><div><label for="blockSort">Sortieren</label><select id="blockSort"><option value="pinned">Angeheftet zuerst</option><option value="recent">Zuletzt verwendet</option><option value="alpha">Alphabetisch</option></select></div></div><p class="muted">♡ Anheften: bleibt oben. Mit ↑ und ↓ lässt sich die Reihenfolge ändern.</p></div>
 <p class="muted" id="catalogStatus" aria-live="polite"></p><div id="blockList"></div><div class="card soft"><h3>Bausteine übernehmen & sichern</h3><p class="small">Hier kannst du unsere bestätigte Liste als JSON-Datei importieren. Bereits vorhandene Bausteine werden nicht einfach gelöscht.</p><div class="wraprow"><label class="btn alt" for="importKitchen" style="margin:0;color:#334e3c">JSON importieren</label><input id="importKitchen" type="file" accept=".json,application/json" hidden><button class="btn alt" id="exportKitchen">Sicherung exportieren</button></div><p class="photo-note">Eigene Fotos liegen lokal im Bildspeicher. Eine umfassende Fotosicherung ergänzen wir gesondert.</p></div></section>
 <section id="menus" class="tab"><div class="sectionbar"><h2>Mein Kochbuch</h2></div><p class="muted">Einzelrezepte einmal speichern und für verschiedene Menüs wiederverwenden. Ganze Gerichte bestehen aus einem oder mehreren Rezepten. Wenn geeignet, bevorzugen wir den Airfryer.</p>
-<div class="sectionbar"><h2>Einzelrezepte</h2></div><div class="card soft"><h3>Rezeptkarten mit Fotos importieren</h3><p class="small">Rezeptpaket (JSON) aus ChatGPT auswählen. Rezepte und Bilder bleiben auf diesem Gerät. Vorhandene Rezepte, Bewertungen und Fotos werden nicht überschrieben.</p><label class="btn alt" for="importRecipePackage">Rezeptpaket importieren</label><input id="importRecipePackage" type="file" accept=".json,application/json" hidden></div><div id="recipeList"></div>
+<div class="sectionbar"><h2>Einzelrezepte</h2></div><div class="card soft"><h3>Rezeptkarten mit Fotos importieren</h3><p class="small">Rezeptpaket (JSON) aus ChatGPT auswählen. Rezepte und Bilder bleiben auf diesem Gerät. Vorhandene Rezepte, Bewertungen und Fotos werden nicht überschrieben.</p><label class="btn alt" for="importRecipePackage">Rezeptpaket importieren</label><input id="importRecipePackage" type="file" accept=".json,application/json" hidden></div><div class="cookbook-viewbar" role="group" aria-label="Kochbuchansicht"><button type="button" data-cookbook-view="list" aria-pressed="false">☰ Liste</button><button type="button" data-cookbook-view="gallery" aria-pressed="true">▦ Bilder</button><button type="button" data-cookbook-view="large" aria-pressed="false">▣ Groß</button></div><div id="recipeList"></div>
 <div class="sectionbar"><h2>Zusammengestellte Menüs</h2></div>
 <div class="card"><label for="menuSort">Sortieren</label><select id="menuSort"><option value="count">Am häufigsten gekocht</option><option value="rated">Beste Bewertung</option><option value="recent">Zuletzt gekocht</option><option value="name">Name</option></select></div><div id="menuList"></div><div class="sectionbar"><h2>Ideen zum Ausprobieren</h2></div><p class="muted">Rezepte von Chefkoch und Rezeptwelt. Noch nicht von euch gekocht oder bewertet. Die Originalseiten enthalten die Anleitungen.</p><div id="recipeIdeas"></div><div class="sectionbar"><h2>Unsere Rezeptquellen</h2></div><p class="muted">Hier suchen wir gemeinsam passende Gerichte und übertragen erst die ausgewählten Rezepte in das Kochbuch. Externe Seiten öffnen separat; einzelne Quellen können kostenpflichtige Inhalte enthalten.</p><div class="card"><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.dm.de/tipps-und-trends/rezepte/vegane-rezepte-3630370" target="_blank" rel="noopener noreferrer"><strong>dm – vegane Rezepte</strong></a><p class="muted" style="margin:5px 0 0">Alltagstaugliche pflanzliche Gerichte; für eure gemeinsame Mahlzeit besonders interessant.</p></div><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.zaubertopf.de/rezepte/" target="_blank" rel="noopener noreferrer"><strong>mein ZauberTopf</strong></a><p class="muted" style="margin:5px 0 0">Thermomix-Rezepte und Ideen, auch mit Gemüse und für den Airfryer.</p></div><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.rezeptwelt.de/" target="_blank" rel="noopener noreferrer"><strong>Thermomix Rezeptwelt</strong></a><p class="muted" style="margin:5px 0 0">Community-Rezepte; auf das vorhandene Thermomix-Modell achten.</p></div><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://recipes.cookandgo.amc.info/de-de" target="_blank" rel="noopener noreferrer"><strong>AMC Cook &amp; Go</strong></a><p class="muted" style="margin:5px 0 0">Schritt-für-Schritt-Rezepte speziell für AMC-Töpfe und Navigenio; teils kostenlos.</p></div><div style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.chefkoch.de/" target="_blank" rel="noopener noreferrer"><strong>Chefkoch</strong></a><p class="muted" style="margin:5px 0 0">Weitere Anregungen für klassische und vegane Gerichte.</p></div></div></section>
 <section id="shopping" class="tab"><h2>Einkaufsübersicht</h2>
@@ -3282,6 +3294,19 @@ function menuCover(m){
  const valid=!m.photoSig||m.photoSig===menuSignature(m.parts);
  return cardCover(m.name,"menu:"+m.id,valid?(m.card?.image||recipe?.card?.image):null,valid);
 }
+const cookbookViewKey="essenTracker.kitchen.cookbookView.v1";
+let cookbookView="gallery";
+try{const saved=localStorage.getItem(cookbookViewKey);if(["list","gallery","large"].includes(saved))cookbookView=saved;}catch(_){}
+function cookbookTile(item,cover,attribute){
+ return '<button type="button" class="cookbook-tile" '+attribute+'="'+esc(item.id)+'" aria-label="'+esc(item.name)+' ansehen">'+cover+'<span class="cookbook-name">'+esc(item.name)+'</span></button>';
+}
+function setCookbookView(next){
+ if(!["list","gallery","large"].includes(next))return;
+ cookbookView=next;
+ try{localStorage.setItem(cookbookViewKey,next);}catch(_){}
+ renderMenus();
+}
+document.querySelectorAll("[data-cookbook-view]").forEach(b=>b.onclick=()=>setCookbookView(b.dataset.cookbookView));
 function renderMenus(){
  ensureCompleteDishMenusV1();
  const sort=$("#menuSort").value;
@@ -3290,13 +3315,18 @@ function renderMenus(){
    sort==="recent"?(b.lastCooked||"").localeCompare(a.lastCooked||""):
    a.name.localeCompare(b.name,"de");
  const rs=[...db.recipes].sort(cmp);
- $("#recipeList").innerHTML='<div class="card">'+rs.map(r=>'<div class="recipe-entry">'+
+ const gallery=cookbookView!=="list";
+ const galleryClass="cookbook-gallery"+(cookbookView==="large"?" large":"");
+ document.querySelectorAll("[data-cookbook-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cookbookView===cookbookView)));
+ $("#recipeList").className=gallery?galleryClass:"";
+ $("#menuList").className=gallery?galleryClass:"";
+ $("#recipeList").innerHTML=gallery?(rs.length?rs.map(r=>cookbookTile(r,recipeCover(r),"data-recipecard")).join(""):'<div class="card empty">Noch keine Rezepte.</div>'):'<div class="card">'+rs.map(r=>'<div class="recipe-entry">'+
   recipeCover(r)+
   '<div class="entrymain"><b>'+esc(r.name)+'</b><small>'+esc(r.method||"")+' · '+esc(r.card?.time||"")+' · '+(r.count||0)+'× gekocht</small></div>'+
   '<button class="btn alt tiny" data-recipecard="'+esc(r.id)+'">Ansehen</button></div>').join("")+'</div>';
  $("#recipeList").querySelectorAll("[data-recipecard]").forEach(b=>b.onclick=()=>{location.href="./rezeptkarte.html?recipe="+encodeURIComponent(b.dataset.recipecard);});
  const ms=[...db.menus].sort(cmp);
- $("#menuList").innerHTML=ms.map(m=>'<div class="card entry">'+
+ $("#menuList").innerHTML=gallery?ms.map(m=>cookbookTile(m,menuCover(m),"data-menu")).join("")||'<div class="card empty">Noch keine gespeicherten Menüs.</div>':ms.map(m=>'<div class="card entry">'+
   menuCover(m)+
   '<div class="entrymain"><b>'+esc(m.name)+'</b><small>'+esc((m.recipeIds||[]).length?m.recipeIds.map(id=>db.recipes.find(r=>r.id===id)?.shortName).filter(Boolean).join(" · "):m.parts.map(x=>block(x)?.name).filter(Boolean).join(" · "))+'</small>'+
   '<small>'+(m.count||0)+'× gekocht · '+(stars(m.ratings)?stars(m.ratings).toFixed(1).replace(".",",")+" ★":"Noch keine Bewertungen")+'</small></div>'+
