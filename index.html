@@ -3844,6 +3844,7 @@ body{padding-bottom:78px!important}
           </div>
         </div>
         <canvas id="weightChart" height="175"></canvas>
+        <div id="weightPeriodLegend" class="calendar-legend" hidden><span><i class="dot period"></i> Messung während eingetragener Periode</span></div>
       </div>
       <div id="monthList" class="month-list"></div>
     </section>
@@ -5745,6 +5746,14 @@ function drawWeightChart(canvas,pts,height=175){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,w,h);
 
+  const periodDates=new Set(state.entries.filter(e=>e.type==="period").map(e=>e.date));
+  const periodLegend=canvas.id==="weightChart"?document.getElementById("weightPeriodLegend"):null;
+  if(periodLegend){
+    const hasPeriod=pts.some(p=>periodDates.has(p.date));
+    periodLegend.hidden=!hasPeriod;
+    periodLegend.style.display=hasPeriod?"":"none";
+  }
+
   if(!pts.length){
     ctx.font="12px system-ui";
     ctx.fillStyle="#777";
@@ -5797,11 +5806,13 @@ function drawWeightChart(canvas,pts,height=175){
   });
   ctx.stroke();
 
-  ctx.fillStyle="#2f6555";
   const pointRadius=pts.length>90?1.7:pts.length>45?2.2:3.2;
+  const periodColor=getComputedStyle(canvas).getPropertyValue("--period").trim()||"#b45454";
   pts.forEach((p,i)=>{
+    const isPeriod=periodDates.has(p.date);
+    ctx.fillStyle=isPeriod?periodColor:"#2f6555";
     ctx.beginPath();
-    ctx.arc(x(i),y(Number(p.weightKg)),pointRadius,0,Math.PI*2);
+    ctx.arc(x(i),y(Number(p.weightKg)),isPeriod?Math.max(pointRadius,2.6):pointRadius,0,Math.PI*2);
     ctx.fill();
   });
 
@@ -6693,7 +6704,7 @@ document.querySelector("#saveCalendarSettings").onclick=()=>{const c=state.setti
 window.addEventListener("resize",()=>{if(document.querySelector("#monthView")?.classList.contains("active"))renderWeightChart();renderMoon()});
 
 async function initServiceWorker(){
-  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=117",{updateViaCache:"none"});await reg.update()}catch(e){}
+  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=118",{updateViaCache:"none"});await reg.update()}catch(e){}
 }
 async function requestPersistentStorage(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
 document.querySelector("#dailySticky")?.addEventListener("click",toggleDailyThought);
