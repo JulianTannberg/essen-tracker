@@ -3853,15 +3853,6 @@ body{padding-bottom:78px!important}
       </div>
       <div class="calendar-head"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
       <div id="calendar" class="calendar"></div>
-      <div class="calendar-legend">
-        <span><i class="dot period"></i> Periode eingetragen</span>
-        <span><i class="dot period-forecast"></i> Periode voraussichtlich</span>
-        <div id="fertilityLegend" hidden><span><i class="fertile-key"></i> Fruchtbare Tage (geschätzt)</span><span><i class="fertile-key peak"></i> Vermutlich besonders fruchtbar</span><span><i class="fertile-key-star">✦</i> Eisprung (geschätzt)</span></div>
-        <span><i class="bowel-indicator recorded">✓</i> Stuhlgang</span>
-        <span><i class="bowel-indicator missing">–</i> kein Eintrag seit Beginn</span>
-        <span><i style="width:10px;height:10px;border-radius:3px;background:#e9f4ec;border:1px solid #bfd9c6"></i> <span id="calendarFreeLegend">bierfreier Tag</span></span>
-      </div>
-      <div class="calendar-legend bowel-symbol-legend"><span>! Entleerungsprobleme</span><span>≈ Durchfall</span><span>ϟ Bauchschmerzen</span><span>▰ Abführmittel</span><span>♦ Blut beim Stuhlgang</span></div><p id="fertilityCalendarNote" hidden></p>
       <div class="weight-month-card">
         <div class="weight-month-head">
           <div><h3>Gewichtsverlauf</h3><small id="weightMonthSummary">Nur Morgenmessungen vor 12:00 Uhr.</small></div>
@@ -3874,6 +3865,15 @@ body{padding-bottom:78px!important}
         <div id="weightPeriodLegend" class="calendar-legend" hidden><span><i class="dot period"></i> Messung während eingetragener Periode</span></div>
       </div>
       <div id="monthList" class="month-list"></div>
+      <div class="calendar-legend">
+        <span><i class="dot period"></i> Periode eingetragen</span>
+        <span><i class="dot period-forecast"></i> Periode voraussichtlich</span>
+        <div id="fertilityLegend" hidden><span><i class="fertile-key"></i> Fruchtbare Tage (geschätzt)</span><span><i class="fertile-key peak"></i> Vermutlich besonders fruchtbar</span><span><i class="fertile-key-star">✦</i> Eisprung (geschätzt)</span></div>
+        <span><i class="bowel-indicator recorded">✓</i> Stuhlgang</span>
+        <span><i class="bowel-indicator missing">–</i> kein Eintrag seit Beginn</span>
+        <span><i style="width:10px;height:10px;border-radius:3px;background:#e9f4ec;border:1px solid #bfd9c6"></i> <span id="calendarFreeLegend">bierfreier Tag</span></span>
+      </div>
+      <div class="calendar-legend bowel-symbol-legend"><span>! Entleerungsprobleme</span><span>≈ Durchfall</span><span>ϟ Bauchschmerzen</span><span>▰ Abführmittel</span><span>♦ Blut beim Stuhlgang</span></div><p id="fertilityCalendarNote" hidden></p>
     </section>
 
     <section id="herbView" class="view herb-view">
@@ -6757,7 +6757,7 @@ document.querySelector("#saveCalendarSettings").onclick=()=>{const c=state.setti
 window.addEventListener("resize",()=>{if(document.querySelector("#monthView")?.classList.contains("active"))renderWeightChart();renderMoon()});
 
 async function initServiceWorker(){
-  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=122",{updateViaCache:"none"});await reg.update()}catch(e){}
+  if(!("serviceWorker" in navigator))return;try{const reg=await navigator.serviceWorker.register("./sw.js?v=123",{updateViaCache:"none"});await reg.update()}catch(e){}
 }
 async function requestPersistentStorage(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
 document.querySelector("#dailySticky")?.addEventListener("click",toggleDailyThought);
